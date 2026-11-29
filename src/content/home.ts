@@ -73,7 +73,7 @@ const TITRE_ACCUEIL = LIGNES_TITRE.join(" ");
  * un dirigeant. Aucun chiffre promis.
  */
 const COMMENT =
-  "Une agence a déjà sa réputation. La mienne se joue sur votre projet : il doit vous amener des clients ou rendre des heures à votre équipe.";
+  "Un site qui amène des clients, un logiciel qui rend des heures à votre équipe. Une agence a déjà sa réputation, la mienne se joue sur votre projet.";
 
 
 /**
