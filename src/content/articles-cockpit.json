@@ -1,5 +1,21 @@
 [
   {
+    "slug": "formulaire-devis-en-ligne",
+    "title": "Un formulaire de devis en ligne qui trie les demandes",
+    "date": "2026-11-29",
+    "category": "Conversion",
+    "description": "Vous rappelez chaque demande reçue par votre site sans savoir si c’est un vrai projet ? Quelques questions bien posées font le tri avant votre premier appel.",
+    "readingTime": "7 min de lecture",
+    "tags": [
+      "formulaire de demande de devis en ligne",
+      "formulaire devis en ligne",
+      "prise de rendez vous en ligne site",
+      "qualification des leads"
+    ],
+    "alt": "Des enveloppes tombent dans un casier de tri de douze cases ; une seule case, au centre, est cerclée de vert avec son enveloppe",
+    "validationId": "caf5f4fb-05c0-4f95-ace1-69d9744cdc06"
+  },
+  {
     "slug": "ia-repondre-aux-mails",
     "title": "Laisser l’IA répondre à vos mails clients, et garder la main",
     "date": "2026-11-28",

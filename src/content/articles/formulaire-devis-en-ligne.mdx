@@ -1,0 +1,87 @@
+Un formulaire de devis en ligne qui trie les demandes pose, avant l’envoi, les trois ou quatre questions que vous poseriez au téléphone : de quoi il s’agit, pour quelle taille, pour quand, et ce qui existe déjà. Les réponses se cliquent, une question à la fois. La demande vous arrive rangée, parfois avec un créneau de rappel déjà réservé, et vous rappelez d’abord celles qui correspondent à ce que vous faites le mieux.
+
+Je construis des sites qui ramènent des demandes et les outils qui les traitent derrière, du formulaire jusqu’à la fiche client. Si votre site reçoit des messages que vous ne savez pas par quel bout prendre, [prenons 30 minutes en visio](/rdv?sujet=site) : montrez-moi trois demandes reçues, je vous dis quelles questions les auraient triées.
+
+## Pourquoi « nom, e-mail, message » vous coûte des rappels ?
+
+Le formulaire le plus répandu tient en trois champs et un bouton. Il laisse le visiteur écrire ce qu’il veut, et il écrit souvent « Bonjour, je voudrais un devis, merci de me rappeler ». Vous rappelez sans savoir s’il s’agit d’un chantier de trois jours ou d’une réparation de dix minutes, d’un particulier ou d’une entreprise, d’une urgence ou d’un projet pour l’an prochain.
+
+Le premier appel sert alors à poser les questions que le formulaire aurait pu poser. Il faut parfois un deuxième échange pour obtenir une photo, une surface ou une adresse, et le devis part plusieurs jours après la demande. Pendant ce temps, rien n’empêche le visiteur d’écrire à d’autres.
+
+<Figure src="/images/blog/corps/formulaire-devis-en-ligne-1.jpg" alt="En haut, deux points reliés par quatre arcs gris qui vont et viennent ; en bas, les deux mêmes points reliés par un seul arc vert" caption="Sans questions, il faut plusieurs allers-retours pour savoir de quoi il s’agit ; avec, le premier appel commence par le sujet." />
+
+## Quelles questions poser, et lesquelles laisser de côté ?
+
+Gardez une règle : une question n’a sa place que si sa réponse change ce que vous faites ensuite. Si vous rappelez de la même façon quel que soit le choix du visiteur, la question est en trop.
+
+| La question | Ce qu’elle vous apprend | Sa forme |
+| --- | --- | --- |
+| Quel est votre projet ? | Le type de demande, et donc qui rappelle et avec quels éléments | Trois à cinq boutons dans vos mots, plus « autre chose » |
+| Quelle taille ? | Surface, quantité, nombre de personnes : de quoi estimer l’ordre de grandeur | Des tranches à cliquer |
+| Pour quand ? | L’urgence, et donc l’ordre de rappel | « Cette semaine », « ce mois-ci », « plus tard » |
+| Qu’avez-vous aujourd’hui ? | Ce qui existe déjà et ce qui a été tenté | Des boutons, avec une ligne libre facultative |
+| Comment vous joindre ? | Le nom, le téléphone ou le mail, rien de plus | Deux champs, à la fin |
+
+Mettez les coordonnées à la fin, après les questions sur le projet. Le visiteur qui a déjà répondu à trois questions sur son besoin a une raison de finir.
+
+Ce que vous ne demandez pas compte autant. Le RGPD limite la collecte à ce qui est nécessaire : ni date de naissance, ni adresse complète si un code postal suffit à savoir si vous intervenez dans le secteur. Un champ obligatoire en trop peut aussi faire abandonner un visiteur qui voulait vous écrire.
+
+Le budget est le cas délicat. Un client qui ne connaît pas le sien choisit une tranche au hasard, et sa réponse ne vous apprend rien. Quand votre prix dépend de règles simples, comme une surface ou un nombre de pièces, il vaut mieux leur afficher une fourchette indicative que leur demander la leur.
+
+## Ce que j’ai construit sur mon propre site
+
+Mon site fonctionne de cette façon, et vous pouvez l’essayer. La page [estimation](/estimation) pose quatre questions qui se cliquent : quel projet vous avez en tête, combien de personnes travaillent dans l’entreprise, avec quoi vous travaillez aujourd’hui, et pour quand vous en avez besoin. Elle rend une fourchette indicative ; le prix ferme vient au devis.
+
+La page de rendez-vous suit la même logique. Le visiteur choisit son sujet par un bouton, logiciel, site, IA ou « à voir ensemble », puis la durée de l’échange et son créneau. Ses réponses à quelques questions partent avec la réservation. Dans mon outil de gestion, le rendez-vous arrive avec son sujet dans le titre de l’agenda et une fiche à son nom : quand j’ouvre l’appel, je sais déjà de quoi nous allons parler.
+
+<Figure src="/images/blog/corps/formulaire-devis-en-ligne-2.jpg" alt="De gauche à droite : un cercle, quatre boutons arrondis dont un vert, trois lignes de cases à cocher, une grille de créneaux avec une case verte, puis une fiche rectangulaire" caption="Le visiteur choisit son sujet, répond à quelques questions et réserve un créneau ; la demande arrive sur une fiche déjà remplie." />
+
+Je mesure aussi chaque formulaire : combien de visiteurs le commencent, combien l’envoient. L’écart entre les deux montre la question qui fait abandonner, et c’est elle qu’on corrige en premier.
+
+## Rendez-vous, devis instantané ou demande qualifiée : lequel choisir ?
+
+Les trois se combinent, mais chacun a son terrain.
+
+| Votre activité | Le bon formulaire | Pourquoi |
+| --- | --- | --- |
+| Une prestation qui demande d’abord un échange (conseil, projet sur mesure, travaux à voir) | La prise de rendez-vous en ligne, précédée de deux ou trois questions | Le client choisit son créneau, vous arrivez préparé |
+| Un prix qui se calcule par règles (surface, quantité, option) | Le devis en ligne, qui affiche une fourchette ou un prix | Le client a sa réponse tout de suite, vous recevez les demandes sérieuses |
+| Une demande trop variable pour un calcul (dépannage, demandes mixtes) | La demande qualifiée, rappelée dans l’ordre de l’urgence | Vous triez avant d’appeler |
+
+Un artisan du bâtiment peut ainsi proposer un devis indicatif pour les travaux courants et un rendez-vous pour les chantiers à visiter, sur le même formulaire, selon le bouton choisi à la première question.
+
+## Que doit-il se passer après l’envoi ?
+
+Le formulaire ne fait que la moitié du travail. La demande doit ensuite arriver au bon endroit, sans que personne ne la recopie.
+
+<Steps items={[
+  "Le visiteur reçoit un accusé de réception qui reprend sa demande et dit quand vous le rappelez.",
+  "La demande crée une fiche dans votre outil, avec ses réponses rangées, au lieu d’un mail de plus dans la boîte.",
+  "Une demande urgente ou dans votre cœur de métier vous alerte tout de suite sur votre téléphone.",
+  "Une demande sans créneau réservé reçoit une relance si personne ne l’a traitée.",
+  "Chaque fin de mois, vous voyez combien de demandes sont arrivées, par type, et combien sont devenues des devis."
+]} />
+
+<Figure src="/images/blog/corps/formulaire-devis-en-ligne-3.jpg" alt="Une colonne de petites enveloppes grises tombe dans trois casiers de largeur égale ; le casier de gauche, rempli, est souligné en vert" caption="Les réponses rangent chaque demande dans son casier ; celui des demandes à rappeler aujourd’hui se traite en premier." />
+
+C’est cette partie que j’automatise pour les entreprises qui reçoivent des demandes : le formulaire, la fiche, l’alerte et la relance. La page [intégration d’IA et automatisation](/services/automatisation) montre ce qu’un outil peut traiter seul une fois la demande arrivée. Si votre site lui-même est à refaire, la méthode pour le faire sans perdre votre référencement est dans [refonte de site internet](/blog/refonte-site-internet-pme).
+
+## Questions fréquentes
+
+### Combien de questions faut-il poser au maximum ?
+
+Celles dont la réponse change votre façon de rappeler, et pas une de plus. Pour la plupart des entreprises, cela fait trois à cinq questions avant les coordonnées.
+
+### Un formulaire en plusieurs étapes fait-il fuir les visiteurs ?
+
+Un formulaire d’une question par écran, avec des réponses à cliquer, se remplit vite. Mesurez-le sur votre site : comptez les formulaires commencés et les formulaires envoyés, et regardez l’étape où les visiteurs s’arrêtent.
+
+### Faut-il demander le budget ?
+
+Seulement si vos clients le connaissent. Sinon, affichez une fourchette indicative quand votre prix se calcule, et posez la question du budget au téléphone.
+
+### Que dit le RGPD sur un formulaire de contact ?
+
+Collectez seulement ce qui sert à traiter la demande, dites à quoi servent les données et combien de temps vous les gardez, et ne cochez jamais d’avance une case d’inscription à une lettre d’information.
+
+Votre site reçoit des demandes mais vous passez vos appels à deviner ce qu’elles veulent ? [Réservez 30 minutes](/rdv?sujet=site), nous écrivons ensemble les questions de votre formulaire.
