@@ -1,0 +1,92 @@
+Vous pouvez faire traiter des données personnelles par une IA, à quatre conditions : savoir à quoi le traitement sert, n’envoyer au modèle que ce dont il a besoin, avoir avec le fournisseur un contrat qui dit ce qu’il fait de vos données, et laisser une personne valider ce qui engage quelqu’un. Dès que vous mettez un nom, une adresse ou un mail client dans un outil d’IA, vous devenez responsable de ce traitement au sens du RGPD, comme le rappelle la [fiche de la CNIL et de l’État destinée aux TPE et PME](https://cnil.fr/sites/cnil/files/2025-03/tpe_pme_ficheia_4_les_precautions_0.pdf). Les amendes prévues par l’article 83 du règlement vont jusqu’à 20 millions d’euros ou 4 % du chiffre d’affaires mondial annuel.
+
+J’intègre l’IA dans les outils de PME pour reprendre le travail répétitif : trier les mails, préparer les réponses, lire les documents entrants. Chaque fois, la question des données se règle avant la première ligne de code. Si vous avez une tâche en tête, [parlons-en 30 minutes en visio](/rdv?sujet=decouverte) : je vous dis quelles données l’IA doit voir, et lesquelles elle n’a pas à connaître.
+
+## Qui est responsable quand une IA traite vos données ?
+
+Vous. Le RGPD distingue celui qui décide pourquoi et comment des données sont traitées, le responsable de traitement, et celui qui les traite pour son compte, le sous-traitant. Quand votre équipe colle des mails clients dans un assistant d’IA, l’entreprise décide : elle est responsable. Le fournisseur du modèle, lui, est en général sous-traitant.
+
+L’[article 28 du RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra) impose alors un contrat entre vous deux. Ce contrat, souvent appelé accord de traitement des données, doit dire au minimum :
+
+- que le fournisseur ne traite vos données que sur vos instructions ;
+- que les personnes qui y accèdent sont tenues à la confidentialité ;
+- quelles mesures de sécurité il applique ;
+- s’il fait appel à d’autres prestataires, et avec votre accord ;
+- ce que deviennent les données à la fin du contrat, supprimées ou rendues.
+
+Si les données quittent l’Union européenne, le chapitre V du règlement s’ajoute : le transfert doit reposer sur une décision d’adéquation ou sur des garanties écrites, comme les clauses contractuelles types de la Commission.
+
+<Figure src="/images/blog/corps/ia-et-rgpd-1.jpg" alt="Un carré à gauche relié à un cercle à droite par une ligne qui traverse une feuille de contrat verte au centre ; une frontière verticale en pointillés sépare le cercle du reste" caption="Votre entreprise reste responsable des données ; le contrat de sous-traitance encadre ce que le fournisseur en fait, y compris quand elles passent la frontière de l’Union." />
+
+## Compte gratuit ou offre professionnelle : qu’est-ce qui change ?
+
+La différence se lit dans les conditions d’utilisation, pas dans la qualité des réponses. La fiche de la CNIL le dit sans détour : ce que vous tapez dans un outil grand public en ligne peut servir à entraîner le modèle, et il ne faut y mettre aucune donnée confidentielle, personnelle ou stratégique.
+
+| Critère | Compte grand public | Offre professionnelle avec contrat | Modèle hébergé chez vous ou chez votre hébergeur |
+| --- | --- | --- | --- |
+| Vos requêtes servent à entraîner le modèle | Possible, selon les réglages et les conditions | Exclu par le contrat, à vérifier noir sur blanc | Non, le modèle ne part nulle part |
+| Contrat de sous-traitance | Absent | Proposé par l’éditeur | Avec votre hébergeur |
+| Lieu de traitement | Celui de l’éditeur | Indiqué au contrat, parfois au choix | Celui que vous choisissez |
+| Comptes et droits par salarié | Chacun le sien, hors de votre contrôle | Gérés par l’entreprise | Gérés par l’entreprise |
+| Usage sur des données clients | À proscrire | Possible, avec finalité et minimisation | Possible, avec finalité et minimisation |
+
+Héberger le modèle soi-même ne règle pas tout. La finalité, la durée de conservation et les droits des personnes restent à votre charge, où que tourne le modèle.
+
+## Que faut-il retirer d’un texte avant de l’envoyer au modèle ?
+
+Tout ce qui identifie quelqu’un et qui ne sert pas la tâche. C’est le principe de minimisation de l’article 5 : les données doivent être limitées à ce qui est nécessaire.
+
+Je l’applique dans mon propre outil de gestion. Chaque mail qui arrive dans ma boîte est classé par un modèle d’IA : intérêt, refus, demande d’arrêt, renvoi vers un collègue, message d’absence. Pour classer, le modèle a besoin de ce que la personne répond. Il n’a besoin ni de son nom, ni de son téléphone. Avant l’envoi, le code fait donc trois choses :
+
+1. Il coupe l’historique cité et la signature, pour ne garder que le nouveau message.
+2. Il remplace les adresses mail, les numéros de téléphone, les liens, les adresses postales, les codes postaux suivis d’une ville, le nom de l’expéditeur et le mien par des marques neutres : `[EMAIL]`, `[TEL]`, `[ADRESSE]`, `[NOM]`.
+3. Il tronque le texte à 1 200 caractères.
+
+Le classement reste juste, puisque le sens du message est intact. Le fournisseur du modèle, lui, ne reçoit plus que des phrases sans propriétaire évident.
+
+<Figure src="/images/blog/corps/ia-et-rgpd-2.jpg" alt="Deux blocs de lignes de texte côte à côte : à gauche, des segments gris pleins mêlés au texte ; à droite, le même texte où ces segments sont devenus des cadres verts vides, et le bas du bloc coupé" caption="Avant l’envoi au modèle, les noms, mails, téléphones et adresses deviennent des marques neutres, et la signature et l’historique sont coupés." />
+
+Une réserve : un texte pseudonymisé reste une donnée personnelle au sens du RGPD, tant qu’on peut retrouver la personne en le recoupant. La pseudonymisation réduit le risque, elle ne vous sort pas du règlement.
+
+## Quand l’IA peut-elle décider seule ?
+
+Rarement, dès que la décision touche une personne. L’article 22 du RGPD donne à chacun le droit de ne pas faire l’objet d’une décision fondée uniquement sur un traitement automatisé qui produit sur lui des effets juridiques ou l’affecte de manière significative. Refuser un candidat, un crédit, un dossier client sur la seule foi d’un score entre dans ce cadre.
+
+La règle pratique tient en une phrase : l’IA prépare, une personne valide. Dans mon outil, aucun mail ni message rédigé par l’IA ne part sans que je l’aie relu et validé. Le temps repris vient du tri et du premier jet ; la décision reste humaine.
+
+<Figure src="/images/blog/corps/ia-et-rgpd-3.jpg" alt="Une file de petits carrés gris entre dans un grand rectangle, en ressort en file ordonnée et s’arrête devant une barrière verte verticale ; seuls quelques carrés passent de l’autre côté" caption="L’IA trie et prépare toute la file ; rien ne sort vers un client sans passer la validation d’une personne." />
+
+Le règlement européen sur l’IA ajoute deux obligations simples pour une PME qui déploie un outil. Une personne qui échange avec un assistant conversationnel doit savoir qu’elle parle à une IA. Et l’entreprise doit veiller à ce que les salariés qui s’en servent en connaissent le fonctionnement et les limites. Dans une entreprise d’au moins cinquante salariés, l’introduction d’une nouvelle technologie fait aussi partie des sujets sur lesquels le comité social et économique est consulté.
+
+## Les six vérifications avant de brancher l’IA sur vos données
+
+<Steps items={[
+  "Écrivez la finalité en une phrase : « classer les mails entrants pour répondre plus vite », pas « utiliser l’IA ».",
+  "Listez les données que l’outil recevra, puis retirez toutes celles dont la tâche se passe.",
+  "Lisez le contrat du fournisseur : sous-traitance, entraînement sur vos données, lieu de traitement, durée de conservation.",
+  "Inscrivez le traitement à votre registre et mettez à jour l’information donnée à vos clients ou salariés.",
+  "Nommez la personne qui valide ce que l’IA produit avant que cela parte.",
+  "Pour des données de santé, une évaluation de personnes ou un suivi systématique, faites une analyse d’impact avant de démarrer."
+]} />
+
+La page [intégration d’IA et automatisation](/services/automatisation) montre les tâches que je confie à l’IA dans une PME et la façon dont les données y sont tenues.
+
+## Questions fréquentes
+
+### Peut-on mettre des données clients dans ChatGPT ?
+
+Pas dans un compte gratuit ou personnel. Avec une offre professionnelle qui exclut l’entraînement sur vos données et fournit un contrat de sous-traitance, c’est possible pour une finalité écrite, en retirant ce qui ne sert pas la tâche.
+
+### Faut-il une analyse d’impact pour utiliser l’IA ?
+
+Seulement si le traitement présente un risque élevé pour les personnes : données de santé, évaluation ou notation, surveillance systématique, données de personnes vulnérables. Un tri de mails commerciaux pseudonymisés n’en demande en général pas, mais il s’inscrit au registre.
+
+### Les salariés peuvent-ils utiliser leurs propres comptes d’IA ?
+
+C’est un risque à traiter avant tout le reste. La CNIL recommande un document d’usage qui dit à chacun ce qu’il peut faire avec l’outil, comment vérifier les résultats et quelles données ne jamais y mettre. Un compte d’entreprise géré centralement règle le reste.
+
+### Un modèle open source hébergé en France suffit-il ?
+
+Il règle la question du transfert et de l’entraînement. La finalité, la minimisation, la durée de conservation et les droits des personnes restent à tenir.
+
+Une tâche répétitive vous prend des heures et vous hésitez à la confier à l’IA à cause des données ? [Réservez 30 minutes](/rdv?sujet=decouverte), nous regardons ensemble ce que l’outil verrait.

@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ia-et-rgpd",
+    "title": "IA et RGPD : quelles données confier à un outil d’IA ?",
+    "date": "2026-11-30",
+    "category": "Méthode",
+    "description": "Vous voulez confier vos mails ou dossiers clients à une IA sans enfreindre le RGPD ? Qui est responsable, que masquer, et quoi vérifier avant de brancher l’IA.",
+    "readingTime": "8 min de lecture",
+    "tags": [
+      "ia et rgpd",
+      "rgpd ia",
+      "chatgpt entreprise rgpd",
+      "agent ia et rgpd"
+    ],
+    "alt": "Des lignes de texte traversent une fente verticale ; avant elle, des passages blancs pleins, après elle, les mêmes passages devenus des cadres verts vides",
+    "validationId": "9b992818-ef0b-44b0-921f-220f9cd1fcf5"
+  },
+  {
     "slug": "formulaire-devis-en-ligne",
     "title": "Un formulaire de devis en ligne qui trie les demandes",
     "date": "2026-11-29",
