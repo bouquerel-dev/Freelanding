@@ -1,5 +1,20 @@
 [
   {
+    "slug": "ia-garage-automobile",
+    "title": "Ce que l’IA peut reprendre dans un garage automobile",
+    "date": "2026-12-01",
+    "category": "Outils métier",
+    "description": "Le téléphone sonne pendant une vidange et les relances de contrôle technique ne partent jamais : ce que l’IA reprend au garage, et ce qu’elle ne touche pas.",
+    "readingTime": "8 min de lecture",
+    "tags": [
+      "ia pour garage automobile",
+      "ia pour garage",
+      "relance contrôle technique"
+    ],
+    "alt": "Une roue de voiture vue de face, jante à cinq branches ; sur l'anneau intérieur du pneu, quarante-huit graduations de mois dont les six dernières et leur arc sont en vert",
+    "validationId": "2bde676c-0f75-486e-82cc-51d49dec8590"
+  },
+  {
     "slug": "ia-et-rgpd",
     "title": "IA et RGPD : quelles données confier à un outil d’IA ?",
     "date": "2026-11-30",

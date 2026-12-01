@@ -1,0 +1,82 @@
+Dans un garage automobile, l’IA reprend le travail qui tient le mécanicien loin du pont : noter la demande d’un client qui appelle pendant une vidange, lire une carte grise pour préparer le devis, relancer les clients dont le contrôle technique arrive, retrouver dans l’historique ce qui a été fait sur une voiture. Elle ne diagnostique pas à votre place et ne fixe pas le prix d’une réparation. Elle prépare, vous validez, et chaque action reste tracée.
+
+Je conçois et je code seul des outils pour des PME, de l’automatisation d’une tâche jusqu’au logiciel complet. Pendant [un appel en visio](/rdv?sujet=ia), dites-moi ce qui vous interrompt le plus dans une journée d’atelier : je vous dis ce qu’une IA peut en reprendre, et ce qu’elle ne doit pas toucher.
+
+## Où part le temps qui ne passe pas sous le capot ?
+
+Une heure de mécanicien est devenue rare. Dans l’enquête Besoins en main-d’œuvre 2026 de France Travail, 72,4 % des projets de recrutement d’ouvriers mécaniciens de véhicules sont jugés difficiles, contre 43,8 % tous métiers confondus ([France Travail, enquête BMO 2026](https://www.francetravail.fr/candidat/decouvrir-le-marche-du-travail/besoins-en-main-doeuvre.html)). Si vous ne trouvez pas le mécanicien de plus, chaque heure que l’équipe passe au téléphone ou sur un clavier se retire de l’atelier.
+
+Les petites entreprises s’y mettent : d’après le baromètre France Num 2026 de la Direction générale des entreprises, 40 % des TPE et PME utilisent une solution d’intelligence artificielle, 14 points de plus en un an. Dans un garage, l’usage se résume encore souvent à un assistant de conversation ouvert sur un téléphone. L’IA rapporte davantage quand elle travaille sur vos propres données : vos clients, leurs voitures, vos devis.
+
+| Tâche | Aujourd’hui, à la main | Avec une IA branchée sur vos données | Qui décide |
+| --- | --- | --- | --- |
+| Appel pendant une intervention | Le mécanicien pose ses outils, ou l’appel est perdu | La demande est notée, le client reçoit un créneau proposé par SMS | Vous confirmez le créneau |
+| Préparer un devis | Recopier la carte grise, chercher les références | La photo de la carte grise remplit la fiche du véhicule | Le mécanicien chiffre |
+| Contrôle technique et entretien | Rien, ou un tableur rarement relu | Chaque échéance est calculée et la relance part au bon moment | Vous choisissez le message |
+| Question d’un client sur sa facture | Chercher dans le classeur ou le logiciel | L’historique du véhicule répond en une recherche | Vous répondez |
+
+## Relancer le contrôle technique sans tableur
+
+C’est le chantier où l’IA a le plus de matière, parce que la règle est fixe. Une voiture particulière passe son premier contrôle technique dans les six mois qui précèdent le quatrième anniversaire de sa première mise en circulation, puis tous les deux ans ; une contre-visite se fait dans les deux mois ([service-public.fr, fiche F33354, vérifiée le 1er janvier 2026](https://www.service-public.gouv.fr/particuliers/vosdroits/F33354), article R. 323-22 du code de la route).
+
+Prenons une voiture mise en circulation le 14 mars 2023. Sa fenêtre de premier contrôle va du 14 septembre 2026 au 14 mars 2027. Si elle passe le 10 janvier 2027, le suivant tombe avant le 10 janvier 2029. Un garage qui envoie un SMS six semaines avant l’ouverture de la fenêtre, puis un rappel un mois avant sa fermeture, fait revenir le client chez lui au lieu de le laisser chercher un centre et un garage ailleurs.
+
+<Figure src="/images/blog/corps/ia-garage-automobile-1.jpg" alt="Une ligne de temps : une barre grise de quatre ans, une fenêtre verte de six mois, puis deux barres grises de deux ans ; deux repères verts avant et dans la fenêtre" caption="Quatre ans, une fenêtre de six mois, puis tous les deux ans : la date se calcule depuis la carte grise, et la relance part avant que le client y pense." />
+
+Le calcul n’a rien de difficile. Le vrai frein, c’est la saisie : il faut la date de première mise en circulation de chaque voiture, et personne n’a le temps de la recopier. C’est là que l’IA sert. À la réception, le client ou l’accueil photographie la carte grise ; l’IA lit la date (case B), l’immatriculation et le modèle, et remplit la fiche. Le calcul et la relance, eux, restent un programme simple qui donne le même résultat à chaque fois. Le même circuit relance la vidange ou la distribution, à partir du kilométrage noté à la dernière visite.
+
+## Le devis, les pièces de réemploi et la trace
+
+Depuis 2022, un garagiste doit permettre à son client de choisir, pour certaines catégories de pièces, une pièce issue de l’économie circulaire à la place d’une pièce neuve, et en cas de litige c’est au professionnel de prouver qu’il l’a fait (article L. 224-67 du code de la consommation). Si cette proposition se fait à l’oral au comptoir, vous n’avez rien à montrer le jour où on vous la demande.
+
+Un outil qui prépare le devis peut porter cette ligne d’office : pour chaque pièce concernée, l’option réemploi apparaît avec son prix, le client coche ou refuse, et le choix reste attaché au devis signé. L’IA ajoute deux choses : elle retrouve la référence de la pièce à partir du modèle lu sur la carte grise, et elle rédige l’explication du devis en phrases que le client comprend, que vous relisez avant l’envoi.
+
+<Figure src="/images/blog/corps/ia-garage-automobile-2.jpg" alt="Quatre blocs gris alignés de gauche à droite et reliés par des flèches ; le deuxième bloc est vert ; sous le troisième, une petite case cochée descend vers une pile de feuilles qui garde la trace" caption="La photo de la carte grise, la fiche remplie par l’IA, le devis validé par le mécanicien, puis la signature : le choix de la pièce de réemploi reste attaché au devis." />
+
+## Ce que l’IA ne doit pas faire dans votre garage
+
+- **Le diagnostic.** Les outils de diagnostic des constructeurs et la valise restent les vôtres. Une IA générale qui « devine » une panne à partir d’une description au téléphone donne une piste, jamais un ordre de réparation.
+- **Le prix final.** Elle prépare la liste des pièces et le temps barème ; le chiffre qui part chez le client, c’est vous qui le validez.
+- **Parler seule au client sur un litige.** Une réclamation passe par vous. L’IA peut la résumer et retrouver l’historique du véhicule, pas répondre à votre place.
+
+## Ce que j’ai construit pour moi, et ce que j’en retire
+
+Je n’ai pas encore livré d’outil à un garage. Le circuit que je vous décris, je le fais tourner chaque jour dans le cockpit qui pilote mon activité. Il calcule les dates de relance de chaque prospect selon des règles fixes, prépare le message avec une IA, et rien ne part sans que je l’aie validé d’un geste. Les messages entrants sont relevés, rangés sur la bonne fiche et classés par une IA.
+
+Ce que ça m’a appris tient en une règle : l’IA lit et rédige, le programme calcule, et la personne valide. Une IA à qui l’on demande d'« estimer » une date d’échéance peut se tromper sans rien signaler, et un client relancé pour rien cesse de lire vos messages. Une date calculée par un programme à partir d’une carte grise lue par l’IA, puis vérifiée à la réception, ne se trompe pas.
+
+## Abonnement de garage ou outil construit autour de votre atelier ?
+
+| Critère | Logiciel de garage du marché | Outil construit pour votre garage |
+| --- | --- | --- |
+| Prix | Un abonnement mensuel par poste | Un prix fixé au devis, payé une fois |
+| Relances | Celles que l’éditeur a prévues | Vos règles : contrôle technique, vidange, pneus d’hiver, garantie |
+| IA | Les fonctions du catalogue de l’éditeur | Branchée sur vos fiches, vos devis et votre historique |
+| Données | Chez l’éditeur | Dans votre base, export libre |
+
+Si votre logiciel de garage fait déjà le devis et la facture, il n’est pas question de le remplacer. Je branche l’IA et les relances à côté, sur les données que vous avez. Si vous travaillez encore sur papier et tableur, l’outil complet se construit par étapes, en commençant par la fiche véhicule. Une agence facture couramment de 8 000 à 10 000 € HT un premier outil sur mesure (La Fabrique du Net, ordres de grandeur relevés le 15 octobre 2026) ; je fais le même travail pour environ deux fois moins, et vous parlez directement à la personne qui conçoit et qui code. Le détail est sur la page [Automatisation et intégration d’IA](/services/automatisation).
+
+## Par où commencer ?
+
+<Steps items={[
+  "**Comptez pendant une semaine les appels pris en plein travail** et ceux que personne n’a décrochés.",
+  "**Listez vos relances actuelles** : contrôle technique, vidange, pneus. Notez celles qui ne partent jamais.",
+  "**Regardez où vit la date de mise en circulation** de vos clients : sur papier, dans le logiciel, nulle part.",
+  "**Prenez une heure en visio** avec ces trois listes : vous repartez avec ce que l’IA peut reprendre en premier, et un ordre de prix."
+]} />
+
+## Questions fréquentes
+
+**L’IA peut-elle répondre au téléphone à ma place ?**
+Elle peut prendre la demande hors des heures ou quand personne ne décroche, et proposer un créneau que vous confirmez. Pour un client qui a besoin de parler à quelqu’un, le rappel reste le vôtre.
+
+**Faut-il changer de logiciel de garage ?**
+Non. L’IA se branche à côté de l’outil que vous utilisez, tant qu’il permet d’exporter vos fiches clients et véhicules.
+
+**Mes données clients sont-elles envoyées n’importe où ?**
+Non. La base reste à votre nom, et l’IA ne reçoit que ce dont elle a besoin pour une tâche, par exemple la photo d’une carte grise.
+
+**Combien de temps pour une première version ?**
+Les relances de contrôle technique à partir de la carte grise se mettent en place en quelques semaines. Le reste s’ajoute ensuite, tâche par tâche.
+
+Pour regarder votre cas, [prenez rendez-vous en visio](/rdv?sujet=ia) avec la liste des appels de la semaine.
