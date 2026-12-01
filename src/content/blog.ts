@@ -626,9 +626,9 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "synchroniser-catalogue-stock-et-commandes",
-    title: "Connecter son ERP et son site e-commerce sans écart de stock",
+    title: "Connecteur ERP e-commerce sur mesure : quand et comment le faire",
     date: "2026-08-28",
-    updated: "2026-10-16",
+    updated: "2026-12-01",
     dateSource: "editorial",
     listedInIndex: true,
     category: "Outils métier",
@@ -665,15 +665,16 @@ export const blogPosts: BlogPost[] = [
       },
     },
     excerpt:
-      "Votre ERP et votre boutique ne disent pas le même stock tant que personne n’a décidé lequel a raison. La table à écrire, et ce qui fait tenir la synchronisation.",
-    readingTime: "7 min de lecture",
-    tags: ["synchronisation", "catalogue", "outil métier"],
+      "Quand un connecteur ERP e-commerce du marché suffit, quand il faut du sur mesure, les flux à relier et ce que coûte un envoi référence par référence.",
+    readingTime: "10 min de lecture",
+    tags: ["connecteur ERP", "synchronisation", "outil métier"],
     seo: {
-      // Réécrit le 2026-10-16 sur « connecter erp et site e-commerce » (fiche
-      // `blog-etat-articles.md`, n° 12) ; le slug garde l'ancienne requête.
-      title: "Connecter ERP et site e-commerce : stock et commandes",
+      // Repris le 2026-12-01 vers le top 3 sur « connecteur erp e-commerce sur
+      // mesure » (fiche `blog-etat-articles.md`, n° 12) ; le slug garde
+      // l'ancienne requête, sans redirection.
+      title: "Connecteur ERP e-commerce sur mesure : quand et comment",
       description:
-        "Votre site, votre ERP et vos commandes ne disent pas le même stock ? La source de vérité à choisir, pourquoi les connecteurs cassent, et ce qui tient.",
+        "Connecteur ERP e-commerce sur mesure ou du marché ? Les flux à relier, le temps réel, ce qu’il doit tenir et quand il vous coûte moins cher qu’un abonnement.",
       ogImage: {
         src: "/images/og-blog-synchroniser-catalogue-stock-et-commandes.jpg",
         alt: "Travée de rayonnage métallique chargée de cartons dans un entrepôt",
