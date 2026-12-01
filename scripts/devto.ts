@@ -92,7 +92,7 @@ function charge(post: BlogPost) {
 
 const attendre = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
-async function publier(entetes: Record<string, string>, post: BlogPost): Promise<"publie" | "limite"> {
+async function publier(entetes: Record<string, string>, post: BlogPost): Promise<"publie" | "limite" | "refuse"> {
   const corps = JSON.stringify(charge(post));
   for (;;) {
     const r = await fetch(`${API}/articles`, { method: "POST", headers: entetes, body: corps });
@@ -110,7 +110,9 @@ async function publier(entetes: Record<string, string>, post: BlogPost): Promise
       await attendre(delai);
       continue;
     }
-    throw new Error(`dev.to refuse ${post.slug} : HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
+    // Un article refusé ne bloque pas les suivants ; le passage finit en échec pour qu'on le voie.
+    console.error(`dev.to refuse ${post.slug} : HTTP ${r.status} ${(await r.text()).slice(0, 300)}`);
+    return "refuse";
   }
 }
 
@@ -137,10 +139,12 @@ for (const post of aPublier) {
     console.log(`partirait : ${post.slug} [${article.tags.join(", ")}] ${article.body_markdown.length} caractères`);
     continue;
   }
-  if ((await publier(entetes, post)) === "limite") {
+  const issue = await publier(entetes, post);
+  if (issue === "limite") {
     console.log("limite dev.to atteinte : le passage suivant reprend");
     break;
   }
-  publies++;
+  if (issue === "refuse") process.exitCode = 1;
+  else publies++;
 }
 console.log(`${publies} article(s) publié(s), ${presentes.size} déjà sur dev.to`);
