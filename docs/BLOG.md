@@ -103,6 +103,24 @@ Indexing API ne vaut que pour les offres d'emploi et les diffusions en direct) :
 il découvre l'article par le sitemap. Une demande d'indexation à la main dans
 la Search Console reste possible, jamais nécessaire.
 
+### La copie sur dev.to
+
+Depuis le 2026-12-01, chaque article en ligne est republié sur dev.to
+(compte `eliottbouquerel`) par `scripts/devto.ts`, que le même travail lance
+après la publication. La copie porte `canonical_url` vers l'article du site :
+Google la lit comme une copie et garde l'original. Elle rapporte des liens
+vers le site depuis un domaine fort, ceux du corps (chemins du site rendus
+absolus par `scripts/devto-markdown.ts`) et celui du profil.
+
+Le script ne garde aucun état : il lit les `canonical_url` déjà publiées sur le
+compte et ne crée que les articles qui manquent, s'ils répondent en ligne. Les
+blocs de la palette deviennent du markdown (`<Steps>` en liste numérotée,
+`<Stat>` et `<Callout>` en citation, `<Figure>` en image), les tags passent au
+format de dev.to (quatre, minuscules, sans espace ni accent). Une réécriture
+de l'article sur le site ne met pas la copie à jour. Clé : secret GitHub
+`DEVTO_API_KEY`, `secret get devto` en local. À la main :
+`bun scripts/devto.ts --essai` montre ce qui partirait.
+
 ## L'aperçu dans le cockpit
 
 La carte d'un article au cockpit montre la page telle qu'elle sera publiée,

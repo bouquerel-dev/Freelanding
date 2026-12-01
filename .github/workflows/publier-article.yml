@@ -48,3 +48,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           bun scripts/publier-articles.ts --auto
+      # Chaque article en ligne qui manque sur dev.to y part, URL canonique vers le
+      # site (scripts/devto.ts). Tourne aussi quand la publication a échoué : il
+      # rattrape les articles des jours précédents.
+      - name: Republier sur dev.to
+        if: success() || failure()
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: bun scripts/devto.ts
