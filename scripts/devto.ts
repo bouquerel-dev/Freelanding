@@ -16,8 +16,9 @@
  * le lance après chaque publication : un article validé au cockpit part donc
  * sur dev.to dans l'heure qui suit sa mise en ligne.
  *
- * dev.to limite la création d'articles : sur un refus 429, le script attend le
- * délai demandé (borné), puis s'arrête proprement ; le passage suivant reprend.
+ * dev.to limite la création d'articles (un toutes les cinq minutes sur un compte
+ * neuf) : sur un refus 429, le script attend le délai demandé, dans un budget
+ * d'attente par passage, puis s'arrête proprement ; le passage suivant reprend.
  *
  * Clé : `DEVTO_API_KEY`, sinon `secret get devto`.
  */
@@ -31,8 +32,9 @@ import { enMarkdown, tagsDevto } from "./devto-markdown";
 const RACINE = join(import.meta.dirname, "..");
 const SITE = "https://eliottbouquerel.fr";
 const API = "https://dev.to/api";
-/** Au-delà, on laisse le passage suivant reprendre plutôt que de tenir le runner. */
-const ATTENTE_MAX_MS = 6 * 60_000;
+/** Attente totale permise par passage : au-delà, le passage suivant reprend plutôt que de tenir le runner. */
+const ATTENTE_MAX_MS = Number(process.env.DEVTO_ATTENTE_MAX_MIN ?? 20) * 60_000;
+let attenteTotale = 0;
 
 function cle(): string {
   const env = process.env.DEVTO_API_KEY;
@@ -92,7 +94,6 @@ const attendre = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 async function publier(entetes: Record<string, string>, post: BlogPost): Promise<"publie" | "limite"> {
   const corps = JSON.stringify(charge(post));
-  let attenteTotale = 0;
   for (;;) {
     const r = await fetch(`${API}/articles`, { method: "POST", headers: entetes, body: corps });
     if (r.ok) {
