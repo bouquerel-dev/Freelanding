@@ -97,7 +97,7 @@ export const blogPosts: BlogPost[] = [
     slug: "etat-des-sites-des-entreprises-normandes-2026",
     title: "Entreprises sans site internet en Normandie : chiffres 2026",
     date: "2026-10-02",
-    updated: "2026-12-01",
+    updated: "2026-12-02",
     dateSource: "editorial",
     listedInIndex: true,
     category: "Étude",
@@ -130,13 +130,13 @@ export const blogPosts: BlogPost[] = [
       },
     },
     excerpt:
-      "Combien d’entreprises n’ont pas de site internet ? 25 736 fiches Google Maps et 6 631 sites relevés dans 35 villes normandes, par secteur, par département et face aux chiffres nationaux.",
-    readingTime: "12 min de lecture",
+      "J’ai relevé 25 736 fiches Google Maps et 6 631 sites dans 35 villes normandes : qui n’a pas de site, dans quels métiers, et ce que vous pouvez y faire.",
+    readingTime: "4 min de lecture",
     tags: ["étude", "Normandie", "site internet", "Google Maps"],
     seo: {
       title: "Entreprises sans site internet en Normandie : chiffres 2026",
       description:
-        "Entreprises sans site internet en Normandie : 29,65 % des 25 736 fiches Google Maps n’ont aucun site. Découvrez les chiffres 2026 par secteur et département.",
+        "Près de trois entreprises normandes sur dix sont sans site internet sur leur fiche Google. Chiffres 2026 par secteur et département, sur 25 736 fiches.",
       ogImage: {
         src: "/images/og-blog-etat-des-sites-des-entreprises-normandes-2026.jpg",
         alt: "Un champ de points sur fond noir, un par fiche Google Maps : près de trois sur dix sont en vert, la part des fiches sans site renseigné",
