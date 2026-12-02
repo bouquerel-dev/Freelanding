@@ -333,9 +333,9 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "site-sur-mesure-ou-wordpress",
-    title: "WordPress ou site sur mesure : comment choisir",
+    title: "Refaire son site WordPress ou passer au sur mesure ?",
     date: "2026-10-02",
-    updated: "2026-10-16",
+    updated: "2026-12-02",
     dateSource: "editorial",
     listedInIndex: true,
     category: "Méthode",
@@ -368,16 +368,16 @@ export const blogPosts: BlogPost[] = [
       },
     },
     excerpt:
-      "WordPress achète l’autonomie sur vos textes, le sur mesure un site rapide qui ne ressemble qu’à vous. Sur 3 ans, l’entretien pèse autant que la création.",
+      "Un tiers des WordPress normands ont du retard de version. Avant de refaire le vôtre, comparez WordPress et sur mesure sur 3 ans, entretien et référencement compris.",
     readingTime: "6 min de lecture",
     tags: ["WordPress", "Next.js", "site sur mesure"],
     seo: {
-      // Réécrit le 2026-10-16 sur « wordpress ou site sur mesure » (fiche
-      // `blog-etat-articles.md`, n° 9). L'entretien WordPress est laissé à
-      // l'article Maintenance, qui le vise : une phrase et un lien ici.
-      title: "WordPress ou site sur mesure : le coût réel sur 3 ans",
+      // Repris le 2026-12-02 (A ter, article sans impressions) : cible
+      // « refonte site wordpress ou sur mesure », relevé des versions WordPress
+      // de l'étude normande (fiche `blog-etat-articles.md`, n° 9).
+      title: "Refonte WordPress ou site sur mesure : coût et chiffres",
       description:
-        "WordPress ou site sur mesure : extensions, sécurité, vitesse et coût sur 3 ans entretien compris, avec les cas où WordPress reste le bon choix pour vous.",
+        "Votre site WordPress vieillit ? Le refaire sur WordPress ou passer au sur mesure : coût sur 3 ans, référencement, et la version de 1 247 WordPress normands.",
       ogImage: {
         src: "/images/og-blog-site-sur-mesure-ou-wordpress.jpg",
         alt: "Sur fond noir, un bloc unique cerné de vert face à une pile de petits blocs gris",
