@@ -496,7 +496,9 @@ describe("l'accordéon porte l'offre unique", () => {
  * json et mdx, commentaires des ts retirés, et refuse phrase par phrase le retour
  * d'un prix d'Eliott : son ancien plancher et ses formes, le minimum et le taux
  * du suivi. Une phrase qui cite un repère d'agence reste permise : La Fabrique
- * du Net relève aussi une médiane de 6 000 € pour un site de PME.
+ * du Net relève aussi une médiane de 6 000 € pour un site de PME. Une phrase qui
+ * cite un barème public aussi : montant d'aide ou seuil de dépense de la Région,
+ * d'AD Normandie ou de Bpifrance (article sur l'aide Impulsion Transition).
  *
  * `legal.ts` en sort : les CGV ne se réécrivent pas ici.
  */
@@ -510,6 +512,9 @@ describe("aucun prix d'Eliott dans src/content", () => {
   const SUIVI = /(?<![\d])125[\s\u00A0\u202F]?€|(?<![\d,])18[\s\u00A0\u202F]?%\s+du prix/u;
   const FORME = /(?:à partir de|dès|démarre à|commencent? à)[\s\u00A0\u202F]+\d[\d\s\u00A0\u202F]*(?:€|euros)|prix (?:plancher|de départ)/iu;
   const REPERE = /Fabrique du Net|\bagences?\b/iu;
+  const SOURCE = /\bR[ée]gions?\b|AD Normandie|Impulsion|Bpifrance|\b[Aa]ides?\b|[Ss]ubventions?|[Bb]arèmes?|[Dd]écrets?|service-public/u;
+  const prixEliott = (phrase) =>
+    (PLANCHER.test(phrase) && !REPERE.test(phrase) && !SOURCE.test(phrase)) || SUIVI.test(phrase);
 
   const phrasesDe = (f) => {
     const brut = readFileSync(join(racine, f), "utf8");
@@ -529,8 +534,7 @@ describe("aucun prix d'Eliott dans src/content", () => {
     const fautifs = [];
     for (const f of fichiers) {
       for (const phrase of phrasesDe(f)) {
-        const chiffre = (PLANCHER.test(phrase) && !REPERE.test(phrase)) || SUIVI.test(phrase);
-        if (chiffre || FORME.test(phrase)) fautifs.push(`${f} : ${phrase.trim().slice(0, 120)}`);
+        if (prixEliott(phrase) || FORME.test(phrase)) fautifs.push(`${f} : ${phrase.trim().slice(0, 120)}`);
       }
     }
     expect(fautifs).toEqual([]);
@@ -543,6 +547,9 @@ describe("aucun prix d'Eliott dans src/content", () => {
     expect(SUIVI.test("18\u202F% du prix du projet")).toBe(true);
     expect(FORME.test("dès 6\u00A0000\u00A0€ HT")).toBe(true);
     expect(FORME.test("à partir de 3 500 €")).toBe(true);
+    expect(prixEliott("La Région finance 50 % des dépenses, avec une aide plafonnée à 6\u00A0000\u00A0€.")).toBe(false);
+    expect(prixEliott("Un logiciel coûte 6\u00A0000\u00A0€ HT.")).toBe(true);
+    expect(prixEliott("Comptez 6 000 € pour votre logiciel, suivi à 125 € par mois.")).toBe(true);
   });
 
   test("le texte rendu ne les porte pas non plus", () => {
