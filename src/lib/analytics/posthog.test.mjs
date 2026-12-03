@@ -143,6 +143,28 @@ describe("startAnalytics, les deux régimes", () => {
     expect(sdk.appels).toEqual([]);
   });
 
+  it("ne mesure pas un navigateur piloté (Playwright, Selenium)", async () => {
+    navigateur({ webdriver: true });
+    expect(await mesure.startAnalytics(accord, charger, CLE)).toBeNull();
+    expect(sdk.appels).toEqual([]);
+  });
+
+  it("ne mesure pas un scanner de messagerie réglé sur Los Angeles ou UTC", async () => {
+    for (const fuseau of ["America/Los_Angeles", "UTC"]) {
+      const faux = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: fuseau }) }) };
+      navigateur({}, { Intl: faux });
+      expect(mesure.visiteAutomatisee()).toBe(true);
+      expect(await mesure.startAnalytics(refus, charger, CLE)).toBeNull();
+    }
+    expect(sdk.appels).toEqual([]);
+  });
+
+  it("mesure un visiteur réglé sur Paris", () => {
+    const faux = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Europe/Paris" }) }) };
+    navigateur({}, { Intl: faux });
+    expect(mesure.visiteAutomatisee()).toBe(false);
+  });
+
   it("sans réponse, démarre en comptage sans cookie, filtre posé", async () => {
     navigateur();
     const vus = [];
