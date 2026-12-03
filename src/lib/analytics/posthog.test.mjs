@@ -149,8 +149,8 @@ describe("startAnalytics, les deux régimes", () => {
     expect(sdk.appels).toEqual([]);
   });
 
-  it("ne mesure pas un scanner de messagerie réglé sur Los Angeles ou UTC", async () => {
-    for (const fuseau of ["America/Los_Angeles", "UTC"]) {
+  it("ne mesure pas un scanner de messagerie réglé sur Los Angeles ou un fuseau inconnu", async () => {
+    for (const fuseau of ["America/Los_Angeles", "Etc/Unknown"]) {
       const faux = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: fuseau }) }) };
       navigateur({}, { Intl: faux });
       expect(mesure.visiteAutomatisee()).toBe(true);

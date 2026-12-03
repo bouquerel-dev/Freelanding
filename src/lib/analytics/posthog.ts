@@ -91,10 +91,12 @@ function oppositionSignalee(): boolean {
  * aux heures d'envoi, aucun clic, aucun formulaire, aucun consentement. Ils
  * gonflaient les visites et faussaient l'entonnoir de réservation.
  * `navigator.webdriver` couvre Playwright et Selenium, le fuseau couvre les
- * scanners qui le masquent. Le site vise des TPE françaises : un vrai visiteur
+ * scanners qui le masquent (ceux en UTC sont écartés par le filtre du projet). Le site vise des TPE françaises : un vrai visiteur
  * réglé sur Los Angeles est une perte acceptable.
  */
-const FUSEAUX_AUTOMATISES = new Set(["America/Los_Angeles", "UTC", "Etc/UTC", "Etc/Unknown"]);
+/* UTC n'y est pas : les tests et la CI tournent en UTC, et le filtre du projet
+   PostHog écarte déjà ces visites à la lecture. */
+const FUSEAUX_AUTOMATISES = new Set(["America/Los_Angeles", "Etc/Unknown"]);
 
 export function visiteAutomatisee(): boolean {
   if (typeof window === "undefined") return false;
