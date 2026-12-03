@@ -1,0 +1,75 @@
+Pour un agent immobilier, l’IA qui rapporte est celle qui travaille sur vos propres dossiers : elle rédige l’annonce à partir de vos notes de visite, vérifie qu’aucune mention obligatoire ne manque, trie les demandes d’acquéreurs qui arrivent des portails et prépare votre avis de valeur à partir des ventes réelles du quartier. Un assistant de conversation ouvert dans un onglet fait une partie de ce travail, sans connaître vos mandats ni vos acquéreurs. Branchée sur eux, l’IA vous rend les heures de bureau et vous laisse les visites, la négociation et la relation avec le vendeur.
+
+Je conçois et je code seul des outils pour des PME, de l’automatisation d’une tâche au logiciel complet. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi une annonce et la boîte de réception d’une journée de votre agence : je vous dis ce qu’une IA peut reprendre, et ce qui doit rester chez vous.
+
+## Quatre tâches d’agence où l’IA a de la matière
+
+Le marché a repris un peu de volume : 951 000 ventes de logements anciens sur les douze mois à fin août 2026, 3,6 % de plus en un an (Notaires de France, note de conjoncture n° 73, octobre 2026). Plus de mandats, c’est aussi plus d’annonces à écrire et plus d’acquéreurs à rappeler, avec la même équipe.
+
+| Tâche | Ce que l’IA prépare | Ce que vous gardez |
+| --- | --- | --- |
+| Annonce | Le texte, à partir des notes de visite et des photos, avec toutes les mentions obligatoires | La relecture et le style de l’agence |
+| Demandes d’acquéreurs | Le tri, le rapprochement avec vos biens, un brouillon de réponse | L’appel, la visite |
+| Avis de valeur | Les ventes comparables du secteur, le calcul et la première rédaction | Le prix que vous défendez devant le vendeur |
+| Comptes rendus | Le compte rendu de visite pour le vendeur, à partir de votre note vocale | Ce que vous choisissez de lui dire |
+
+## L’annonce : le texte, et surtout les mentions qu’on oublie
+
+Écrire une description, une IA le fait en quelques secondes. Ce qui coûte, c’est la liste des mentions qu’une annonce de vente doit porter, et un oubli expose l’agence au premier contrôle de la DGCCRF. L’arrêté du 10 janvier 2017 impose le prix honoraires inclus et exclus, les honoraires en pourcentage TTC du prix hors honoraires, et la partie qui les paie. Il faut y ajouter les classes énergie et climat en couleur, le montant estimé des dépenses annuelles d’énergie avec l’année de référence des prix, et pour un lot en copropriété le nombre de lots, les charges annuelles moyennes et toute procédure en cours ([service-public.fr, fiche F32061](https://www.service-public.gouv.fr/particuliers/vosdroits/F32061)).
+
+Prenons un appartement en copropriété vendu 250 000 € net vendeur, avec 5 % TTC d’honoraires à la charge de l’acquéreur. L’annonce affiche en gros 262 500 € honoraires inclus, puis 250 000 € hors honoraires, puis « Honoraires : 5 % TTC du prix hors honoraires, à la charge de l’acquéreur ». Si l’acquéreur ne paie pas les honoraires, le prix affiché est 250 000 € et ne peut pas les inclure.
+
+<Figure src="/images/blog/corps/ia-agent-immobilier-1.jpg" alt="Une colonne de neuf cases grises alignées verticalement à gauche ; à droite, la même colonne où huit cases sont cochées en gris et une case vide est entourée de vert" caption="L’IA rédige l’annonce, puis un contrôle passe chaque mention obligatoire une à une : prix, honoraires, DPE, coûts d’énergie, copropriété. La mention qui manque bloque la publication." />
+
+Voilà la répartition que je fais tenir à l’outil. L’IA écrit le texte et remplit les champs à partir de vos notes. Un contrôle programmé, qui ne laisse rien à l’interprétation, vérifie ensuite chaque mention et bloque l’annonce tant qu’il en manque une. Les règles bougent : à partir du 1er janvier 2027, un arrêté du 11 juin 2026 crée une classe A0 et un arrêté du 19 août 2026 abaisse le coefficient de l’électricité dans le calcul du DPE, d’après la fiche F16096 de service-public.fr. Le contrôle se met à jour une fois, et toutes vos annonces suivent.
+
+## Les demandes d’acquéreurs : trier sans en laisser filer
+
+Une demande qui arrive d’un portail, d’un formulaire ou d’un mail dit souvent peu : un nom, un numéro, « est-ce encore disponible ? ». L’IA lit chaque demande, la rattache au bien concerné, retrouve si la personne vous a déjà écrit pour un autre bien, et sort ce qu’elle cherche quand elle l’a dit : budget, secteur, financement. Elle prépare la réponse, avec deux autres biens de votre portefeuille qui collent à sa recherche, et vous l’envoyez après relecture.
+
+Le gain se mesure en rappels. Une demande du dimanche soir apparaît le lundi matin en tête de liste, avec son contexte, au lieu de dormir au milieu des notifications des portails.
+
+## L’avis de valeur, à partir des ventes réelles
+
+L’État publie gratuitement les ventes immobilières : la base DVF (demandes de valeurs foncières), produite par la direction générale des finances publiques, couvre les cinq dernières années, hors Alsace, Moselle et Mayotte. Elle est mise à jour deux fois par an ; la version du 12 octobre 2026 va du second semestre 2021 au premier semestre 2026 ([data.gouv.fr, Demandes de valeurs foncières](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres/)).
+
+<Figure src="/images/blog/corps/ia-agent-immobilier-2.jpg" alt="Un nuage de points gris dispersés autour d’un point central vert ; un cercle en pointillés entoure les points les plus proches, et une courte barre verte sous le nuage marque une fourchette" caption="Les ventes réelles autour du bien, filtrées par type et surface, donnent une fourchette ; l’IA rédige l’avis, et le prix que vous défendez reste le vôtre." />
+
+Un outil branché sur cette base sélectionne les ventes proches du bien, du même type et d’une surface voisine, calcule le prix au mètre carré et sa dispersion, et l’IA rédige l’avis de valeur dans la forme de votre agence. Le calcul reste un calcul, reproductible, que vous pouvez montrer au vendeur ligne par ligne. Votre connaissance du terrain fait le reste : la rue bruyante, la copropriété en travaux, la vue que les chiffres ne voient pas.
+
+## Les règles à respecter avec l’IA
+
+- **Les images générées.** Depuis le 2 août 2026, le règlement européen sur l’IA demande à ceux qui diffusent des contenus truqués de le signaler (article 50, rappelé par la Commission européenne). Une photo d’un séjour réel meublé par IA peut entrer dans cette définition : indiquez-le sur l’annonce.
+- **Les données des personnes.** Les données reprises d’une annonce de particulier, en pige, ne se réutilisent que dans le respect du RGPD : la personne est informée de la source, et ses oppositions sont respectées (CNIL, 12 juin 2024). L’outil garde cette trace pour vous.
+- **Ce qui part sous votre nom.** Une réponse à un acquéreur ou un avis de valeur engage l’agence. Je règle l’IA pour préparer, jamais pour envoyer seule.
+
+## Ce que je fais tourner chez moi
+
+Je n’ai pas encore livré d’outil à une agence immobilière. J’en fais tourner un pour moi : le cockpit qui pilote mon activité relève mes mails, les range sur la bonne fiche, les classe avec une IA et prépare les réponses ; rien ne part sans que je l’aie validé. Pour mes articles, une IA rédige, puis des contrôles programmés refusent la publication au moindre manquement. Le 9 novembre, l’un d’eux a refusé un article déjà validé pour une balise mal écrite ; il est parti une fois corrigé. C’est le même principe que le contrôle des mentions obligatoires.
+
+Pour un agent immobilier, ce circuit se construit autour de votre logiciel de transaction, sans le remplacer : il lit vos mandats et vos contacts, et vous gardez vos habitudes. Une agence facture couramment de 8 000 à 10 000 € HT un premier outil sur mesure (La Fabrique du Net, ordres de grandeur relevés le 15 octobre 2026) ; je fais le même travail pour environ deux fois moins, à un prix fixé au devis. Le détail de l’offre est sur la page [Automatisation et intégration d’IA](/services/automatisation). Si vous vendez aussi du neuf sur plan, l’article sur le [logiciel pour promoteur immobilier](/blog/logiciel-promoteur-immobilier) traite des appels de fonds.
+
+## Par où commencer ?
+
+<Steps items={[
+  "**Gardez une semaine de demandes d’acquéreurs** et notez pour chacune l’heure d’arrivée et l’heure de votre réponse.",
+  "**Prenez trois annonces en ligne** et vérifiez chaque mention obligatoire : vous saurez ce que le contrôle doit attraper.",
+  "**Regardez comment vous faites un avis de valeur** aujourd’hui : quelles sources, combien de temps.",
+  "**Prenez une heure en visio** avec ces trois relevés : vous repartez avec la tâche à automatiser en premier, et un ordre de prix."
+]} />
+
+## Questions fréquentes
+
+**L’IA va-t-elle remplacer l’agent immobilier ?**
+Non. Elle retire le travail de bureau qui se répète. La visite, la négociation et la confiance du vendeur restent votre métier.
+
+**Faut-il changer de logiciel de transaction ?**
+Non, tant qu’il permet d’exporter vos biens et vos contacts. L’IA se branche à côté.
+
+**Les ventes de la base DVF suffisent-elles pour estimer ?**
+Elles donnent une fourchette fondée sur des ventes réelles. L’état du bien, l’étage ou la vue restent à votre appréciation.
+
+**Mes mandats et mes contacts partent-ils chez un tiers ?**
+La base reste à votre nom. L’IA ne reçoit que le texte nécessaire à la tâche, et je choisis avec vous où elle est hébergée.
+
+Pour regarder votre cas, [prenez rendez-vous en visio](/rdv?sujet=ia) avec une semaine de demandes d’acquéreurs.
