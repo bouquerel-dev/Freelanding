@@ -389,9 +389,9 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "landing-page-ou-page-produit",
-    title: "Landing page ou page produit : laquelle convertit le mieux",
+    title: "Site vitrine d’une page ou landing page : ce qui suffit à une TPE",
     date: "2026-08-28",
-    updated: "2026-10-16",
+    updated: "2026-12-03",
     dateSource: "editorial",
     listedInIndex: true,
     category: "Conversion",
@@ -428,13 +428,13 @@ export const blogPosts: BlogPost[] = [
       },
     },
     excerpt:
-      "Ce qui décide, c’est d’où vient la personne, pas ce qu’il y a sur la page. Une landing page se justifie dès qu’il y a un budget d’acquisition en face, et se périme avec la campagne.",
-    readingTime: "7 min de lecture",
-    tags: ["landing page", "acquisition", "conversion"],
+      "Un site vitrine d’une page suffit pour un seul métier dans une seule zone, si l’on peut vous appeler ou vous écrire depuis la page. Le relevé de 7 893 sites normands, par secteur.",
+    readingTime: "8 min de lecture",
+    tags: ["site vitrine", "landing page", "conversion"],
     seo: {
-      title: "Landing page ou page produit : quand l’une bat l’autre",
+      title: "Site vitrine d’une page : suffit-il pour une TPE ?",
       description:
-        "Landing page ou page produit : laquelle choisir selon d’où vient votre visiteur, la structure qui convertit et les erreurs qui gâchent un budget pub.",
+        "Un site vitrine d’une page suffit-il à votre TPE ? Quand oui, quand non, ce qu’il doit contenir, et ce que montre mon relevé de 7 893 sites normands.",
       ogImage: {
         src: "/images/og-blog-landing-page-ou-page-produit.jpg",
         alt: "Une bottine en cuir noir posée seule sur une caisse en bois dans une boutique",
