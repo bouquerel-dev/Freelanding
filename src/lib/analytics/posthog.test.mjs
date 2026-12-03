@@ -143,6 +143,36 @@ describe("startAnalytics, les deux régimes", () => {
     expect(sdk.appels).toEqual([]);
   });
 
+  it("ne mesure pas un navigateur piloté (Playwright, Selenium)", async () => {
+    navigateur({ webdriver: true });
+    expect(await mesure.startAnalytics(accord, charger, CLE)).toBeNull();
+    expect(sdk.appels).toEqual([]);
+  });
+
+  it("ne mesure pas un scanner de messagerie réglé sur Los Angeles ou un fuseau inconnu", async () => {
+    for (const fuseau of ["America/Los_Angeles", "Etc/Unknown"]) {
+      const faux = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: fuseau }) }) };
+      navigateur({}, { Intl: faux });
+      expect(mesure.visiteAutomatisee()).toBe(true);
+      expect(await mesure.startAnalytics(refus, charger, CLE)).toBeNull();
+    }
+    expect(sdk.appels).toEqual([]);
+  });
+
+  it("ne juge rien hors navigateur ni sur un fuseau illisible", () => {
+    delete globalThis.window;
+    expect(mesure.visiteAutomatisee()).toBe(false);
+    const casse = { DateTimeFormat: () => { throw new Error("Intl indisponible"); } };
+    navigateur({}, { Intl: casse });
+    expect(mesure.visiteAutomatisee()).toBe(false);
+  });
+
+  it("mesure un visiteur réglé sur Paris", () => {
+    const faux = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Europe/Paris" }) }) };
+    navigateur({}, { Intl: faux });
+    expect(mesure.visiteAutomatisee()).toBe(false);
+  });
+
   it("sans réponse, démarre en comptage sans cookie, filtre posé", async () => {
     navigateur();
     const vus = [];

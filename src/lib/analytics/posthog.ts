@@ -82,6 +82,37 @@ function oppositionSignalee(): boolean {
   );
 }
 
+/**
+ * VISITES AUTOMATISÉES, jamais mesurées.
+ *
+ * Mesuré sur novembre 2026 : 48 % des événements venaient de navigateurs
+ * pilotés, surtout les antivirus de messagerie qui ouvrent le lien `/rdv` de
+ * chaque mail envoyé. Signature : Chrome Windows, fuseau Los Angeles ou UTC,
+ * aux heures d'envoi, aucun clic, aucun formulaire, aucun consentement. Ils
+ * gonflaient les visites et faussaient l'entonnoir de réservation.
+ * `navigator.webdriver` couvre Playwright et Selenium, le fuseau couvre les
+ * scanners qui le masquent (ceux en UTC sont écartés par le filtre du projet). Le site vise des TPE françaises : un vrai visiteur
+ * réglé sur Los Angeles est une perte acceptable.
+ */
+/* UTC n'y est pas : les tests et la CI tournent en UTC, et le filtre du projet
+   PostHog écarte déjà ces visites à la lecture. */
+const FUSEAUX_AUTOMATISES = new Set(["America/Los_Angeles", "Etc/Unknown"]);
+
+export function visiteAutomatisee(): boolean {
+  if (typeof window === "undefined") return false;
+  const nav = window.navigator as Navigator & { webdriver?: unknown };
+  if (nav.webdriver === true) return true;
+  /* Lu sur `window.Intl` et non sur l'`Intl` global : hors navigateur (tests,
+     CI en UTC), le fuseau de la machine ne dit rien du visiteur. */
+  const intl = (window as Window & { Intl?: typeof Intl }).Intl;
+  if (!intl) return false;
+  try {
+    return FUSEAUX_AUTOMATISES.has(intl.DateTimeFormat().resolvedOptions().timeZone);
+  } catch {
+    return false;
+  }
+}
+
 export function filtreSansConsentement<T extends { event: string }>(
   event: T | null,
 ): T | null {
@@ -217,6 +248,7 @@ export async function startAnalytics(
 ): Promise<PostHog | null> {
   if (typeof window === "undefined") return null;
   if (cle === "") return null;
+  if (visiteAutomatisee()) return null;
 
   if (!choices.analytics) {
     /* Refus ou révocation alors que la mesure complète tournait : on efface
