@@ -72,11 +72,14 @@ describe("SchemaSection sur téléphone", () => {
     }
   });
 
-  it("titre les deux colonnes et les relie au cœur par un fil, cachés sur ordinateur", () => {
+  it("titre les deux colonnes et les relie au cœur par un seul fil vertical, cachés sur ordinateur", () => {
     expect(html).toContain(schemaAccueil.arrive);
     expect(html).toContain(schemaAccueil.sort);
-    expect(html.match(/schema-descente/gu)).toHaveLength(2);
-    expect(html).toMatch(/flex flex-col items-center py-\[2px\] desktop:hidden/u);
+    // 2026-12-04 : un fil continu le long des icônes, le cœur en station dessus.
+    expect(html.match(/schema-rail[^"]*desktop:hidden/gu)).toHaveLength(1);
+    expect(html.match(/class="h-\[18px\] desktop:hidden"/gu)).toHaveLength(2);
+    expect(html).toMatch(/pl-\[40px\][^"]*desktop:hidden/u);
+    expect(html).toContain("ml-[40px]");
   });
 
   it("ne tronque aucun texte de carte hors ordinateur", () => {
