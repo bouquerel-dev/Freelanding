@@ -124,7 +124,11 @@ export function ChiffresSchema({
         .fromTo(el.querySelector("[data-lent]"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
         .fromTo(
           el.querySelectorAll("[data-feuille]"),
-          { x: (i: number) => EPARPILLEMENT[i]?.x ?? 0, y: (i: number) => EPARPILLEMENT[i]?.y ?? 0, rotate: (i: number) => EPARPILLEMENT[i]?.rotate ?? 0 },
+          {
+            x: gsap.utils.wrap(EPARPILLEMENT.map((e) => e.x)),
+            y: gsap.utils.wrap(EPARPILLEMENT.map((e) => e.y)),
+            rotate: gsap.utils.wrap(EPARPILLEMENT.map((e) => e.rotate)),
+          },
           { x: 0, y: 0, rotate: 0, ease: "power2.out", duration: 0.8, stagger: 0.03 },
           0,
         )
