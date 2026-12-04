@@ -560,6 +560,8 @@ export interface Stat {
   format?: "integer" | "decimal";
   /** Expressions du label mises en emphase (blanc plein sur fond blanc 70 %). */
   highlights?: string[];
+  /** Source publique du chiffre, affichée en petit sous son libellé. */
+  source?: string;
 }
 
 export interface FaqItem {
@@ -730,7 +732,7 @@ export interface StatsSection {
   /** Témoignage intégré à la section (référencé depuis testimonials.ts). */
   testimonial?: Testimonial;
   /** Repères des petits schémas sous les chiffres (accueil, 2026-12-04). */
-  reperes?: { avant: string; apres: string; heures: string };
+  reperes?: { rapide: string; lent: string; sans: string; avec: string };
   /** CTA de la section (« Our Reviews », « Start a Project »…). */
   ctas?: Link[];
 }

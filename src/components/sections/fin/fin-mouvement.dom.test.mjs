@@ -229,38 +229,38 @@ describe("SemaineLiberee, mouvement", () => {
 
 describe("ChiffresSchema, dessins", () => {
   const { stats, reperes } = homeContent.numbers;
-  const echelle = (hote, attribut) => hote.querySelector(`[${attribut}]`).style.transform;
+  const transformation = (hote, attribut) => hote.querySelector(`[${attribut}]`).style.transform;
 
-  it("au défilement, la file et la règle partent vides, la barre d'après part pleine", async () => {
+  it("au défilement, les barres de chargement partent vides, les feuilles éparpillées, la barre IA à 100/134", async () => {
     const hote = await monter(ChiffresSchema, { stats, reperes });
-    expect(echelle(hote, "data-remplit")).toContain("scale(0, 1)");
-    expect(echelle(hote, "data-curseur")).toContain("scale(0, 1)");
-    expect(echelle(hote, "data-fond")).not.toContain("scale");
+    expect(transformation(hote, "data-rapide")).toContain("scale(0, 1)");
+    expect(transformation(hote, "data-lent")).toContain("scale(0, 1)");
+    expect(transformation(hote, "data-feuille")).toContain("rotate(-9deg)");
+    expect(transformation(hote, "data-avec")).toMatch(/scale\(0\.746\d*, 1\)/);
+    expect(hote.querySelectorAll("[data-feuille]")).toHaveLength(6);
     expect(ScrollTrigger.getAll().length).toBeGreaterThan(0);
   });
 
-  it("en mouvement réduit, la barre d'après est posée à 8 %, sans défilement", async () => {
+  it("en mouvement réduit, les dessins restent dans leur état final, sans défilement", async () => {
     reduit = true;
     const hote = await monter(ChiffresSchema, { stats, reperes });
-    expect(echelle(hote, "data-fond")).toContain("scale(0.08, 1)");
-    expect(echelle(hote, "data-remplit")).toBe("");
+    for (const attribut of ["data-rapide", "data-lent", "data-feuille", "data-avec"]) expect(transformation(hote, attribut)).toBe("");
     expect(ScrollTrigger.getAll()).toHaveLength(0);
   });
 
-  it("au démontage, les dessins reviennent à leur état de départ", async () => {
-    reduit = true;
+  it("au démontage, les dessins reviennent à leur état final", async () => {
     const hote = await monter(ChiffresSchema, { stats, reperes });
-    const fond = hote.querySelector("[data-fond]");
+    const avec = hote.querySelector("[data-avec]");
     await act(async () => racine.unmount());
     racine = undefined;
-    expect(fond.style.transform).toBe("");
+    expect(avec.style.transform).toBe("");
   });
 
   it("sans nœud au moment de l'effet, n'anime rien", async () => {
     const restaurer = refSansNoeud();
     try {
       const hote = await monter(ChiffresSchema, { stats, reperes });
-      expect(echelle(hote, "data-remplit")).toBe("");
+      expect(transformation(hote, "data-rapide")).toBe("");
       expect(ScrollTrigger.getAll()).toHaveLength(0);
     } finally {
       restaurer();

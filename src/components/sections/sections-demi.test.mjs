@@ -155,8 +155,8 @@ describe("Fin de l'accueil en schéma (2026-12-04)", () => {
   it("les chiffres en schéma rendent la phrase d'appui, trois cases et leurs repères", () => {
     const html = rendre(AplatChiffres, { numbers: homeContent.numbers, autour: "bg-background" });
     expect(html).toContain(homeContent.numbers.intro);
-    expect(html).toContain(homeContent.numbers.reperes.avant);
-    expect(html).toContain(homeContent.numbers.reperes.apres);
+    for (const repere of Object.values(homeContent.numbers.reperes)) expect(html).toContain(repere.replace(/'/g, "&#x27;"));
+    for (const stat of homeContent.numbers.stats) if (stat.source) expect(html).toContain(stat.source);
     expect((html.match(/<li/g) ?? []).length).toBe(3);
   });
 

@@ -10,21 +10,37 @@ import type { Stat, StatsSection } from "@/lib/content/types";
 
 /**
  * LES TROIS CHIFFRES DE « VOTRE PROJET N'ATTEND PERSONNE », EN FICHES DE
- * SCHÉMA (accueil, 2026-12-04).
+ * SCHÉMA (accueil, 2026-12-04) : un par offre, site, logiciel, IA.
  *
  * Une grille de trois cases à filets, façon cartouche de plan (le motif
  * « bento » des bibliothèques de composants, sans carte ni ombre). Chaque
  * chiffre a son petit dessin, qui se joue au rythme du défilement (GSAP
  * ScrollTrigger, `scrub`) :
- *   1. un seul créneau occupé sur la file, qui se remplit ;
- *   2. une règle graduée de 0 à 24 h, que le délai parcourt ;
- *   3. deux barres, avant et après, la seconde qui fond jusqu'à 8 %.
- * Mouvement réduit : les dessins sont posés dans leur état final.
+ *   1. deux barres de chargement, 1 s et 5 s : la première est pleine quand
+ *      la seconde démarre à peine ;
+ *   2. six feuilles éparpillées qui se rangent en un seul tableau ;
+ *   3. deux barres, seul et avec l'IA, la seconde qui gagne 34 %.
+ * Sans JavaScript comme en mouvement réduit, les dessins sont dans leur état
+ * final. La source d'un chiffre public s'affiche en petit sous son libellé.
  */
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ENCRE = "text-accent-ink";
+const MONO = "[font-family:var(--font-mono)] text-[11px] font-medium tracking-[0.02em] text-accent-ink/70";
+
+/** Où chaque feuille part avant de se ranger : décalage en px et rotation. */
+const EPARPILLEMENT = [
+  { x: -14, y: -10, rotate: -9 },
+  { x: 10, y: 12, rotate: 7 },
+  { x: 22, y: -14, rotate: 12 },
+  { x: -20, y: 10, rotate: 6 },
+  { x: 6, y: -12, rotate: -11 },
+  { x: 18, y: 14, rotate: -6 },
+] as const;
+
+/** Largeur de la barre « seul » quand celle « avec l'IA » vaut 100 % : 100 / 134. */
+const SANS_IA = 100 / 134;
 
 function Chiffre({ stat }: { stat: Stat }) {
   const { end, precision, suffix } = parseCounterValue(stat.value, stat.suffix);
@@ -39,60 +55,49 @@ function Chiffre({ stat }: { stat: Stat }) {
   );
 }
 
-function DessinFile() {
+function Barre({ libelle, attribut, largeur = 1 }: { libelle: string; attribut: string; largeur?: number }) {
   return (
-    <div aria-hidden className="flex w-full items-center gap-[6px]">
-      <span className="relative h-[28px] flex-[3] overflow-hidden rounded-[6px] border border-accent-ink/40">
-        <span data-remplit className="absolute inset-y-0 left-0 w-full origin-left bg-accent-ink" />
+    <div className={`grid grid-cols-[60px_1fr] items-center gap-[10px] ${MONO}`}>
+      <span>{libelle}</span>
+      <span className="relative h-[10px] w-full rounded-[3px] bg-accent-ink/15">
+        <span
+          {...{ [attribut]: "" }}
+          className="absolute inset-y-0 left-0 block origin-left rounded-[3px] bg-accent-ink"
+          style={{ width: `${largeur * 100}%` }}
+        />
       </span>
-      {Array.from({ length: 4 }, (_, i) => (
-        <span key={i} className="h-[28px] flex-1 rounded-[6px] border border-dashed border-accent-ink/30" />
+    </div>
+  );
+}
+
+function DessinChargement({ rapide, lent }: { rapide: string; lent: string }) {
+  return (
+    <div aria-hidden className="flex w-full flex-col gap-[8px]">
+      <Barre libelle={rapide} attribut="data-rapide" />
+      <Barre libelle={lent} attribut="data-lent" />
+    </div>
+  );
+}
+
+function DessinTableau() {
+  return (
+    <div aria-hidden className="grid w-full grid-cols-3 gap-[5px]">
+      {EPARPILLEMENT.map((_, i) => (
+        <span
+          key={i}
+          data-feuille
+          className={`h-[13px] rounded-[3px] ${i === 0 ? "bg-accent-ink" : "border border-accent-ink/45"}`}
+        />
       ))}
     </div>
   );
 }
 
-function DessinRegle({ unite }: { unite: string }) {
-  const graduations = Array.from({ length: 25 }, (_, h) => h);
-  return (
-    <div aria-hidden className="flex w-full flex-col gap-[6px]">
-      <div className="relative h-[28px] w-full">
-        <span className="absolute inset-x-0 bottom-0 h-px bg-accent-ink/40" />
-        {graduations.map((h) => (
-          <span
-            key={h}
-            className={`absolute bottom-0 w-px bg-accent-ink/50 ${h % 6 === 0 ? "h-[14px]" : "h-[6px]"}`}
-            style={{ left: `${(h / 24) * 100}%` }}
-          />
-        ))}
-        <span data-curseur className="absolute bottom-0 left-0 h-[6px] w-full origin-left rounded-[2px] bg-accent-ink" />
-      </div>
-      <div className="flex justify-between [font-family:var(--font-mono)] text-[11px] font-medium text-accent-ink/70">
-        {[0, 6, 12, 18, 24].map((h) => (
-          <span key={h}>
-            {h}
-            {unite}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function DessinBarres({ avant, apres }: { avant: string; apres: string }) {
-  const ligne = "grid grid-cols-[48px_1fr] items-center gap-[10px] [font-family:var(--font-mono)] text-[11px] font-medium uppercase tracking-[0.04em] text-accent-ink/70";
+function DessinIA({ sans, avec }: { sans: string; avec: string }) {
   return (
     <div aria-hidden className="flex w-full flex-col gap-[8px]">
-      <div className={ligne}>
-        <span>{avant}</span>
-        <span className="h-[10px] w-full rounded-[3px] bg-accent-ink/30" />
-      </div>
-      <div className={ligne}>
-        <span>{apres}</span>
-        <span className="h-[10px] w-full">
-          <span data-fond className="block h-full w-full origin-left rounded-[3px] bg-accent-ink" />
-        </span>
-      </div>
+      <Barre libelle={sans} attribut="data-seul" largeur={SANS_IA} />
+      <Barre libelle={avec} attribut="data-avec" />
     </div>
   );
 }
@@ -114,21 +119,24 @@ export function ChiffresSchema({
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const declencheur = { trigger: el, start: "top 85%", end: "top 35%", scrub: 0.5 };
-      gsap.fromTo(el.querySelector("[data-remplit]"), { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: declencheur });
-      gsap.fromTo(el.querySelector("[data-curseur]"), { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: declencheur });
-      gsap.fromTo(el.querySelector("[data-fond]"), { scaleX: 1 }, { scaleX: 0.08, ease: "none", scrollTrigger: declencheur });
-    });
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      gsap.set(el.querySelector("[data-fond]"), { scaleX: 0.08 });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", end: "top 30%", scrub: 0.5 } });
+      tl.fromTo(el.querySelector("[data-rapide]"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 0.2 }, 0)
+        .fromTo(el.querySelector("[data-lent]"), { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
+        .fromTo(
+          el.querySelectorAll("[data-feuille]"),
+          { x: (i: number) => EPARPILLEMENT[i]?.x ?? 0, y: (i: number) => EPARPILLEMENT[i]?.y ?? 0, rotate: (i: number) => EPARPILLEMENT[i]?.rotate ?? 0 },
+          { x: 0, y: 0, rotate: 0, ease: "power2.out", duration: 0.8, stagger: 0.03 },
+          0,
+        )
+        .fromTo(el.querySelector("[data-avec]"), { scaleX: SANS_IA }, { scaleX: 1, ease: "power2.out", duration: 0.8 }, 0.1);
     });
     return () => mm.revert();
   }, []);
 
   const dessins = [
-    <DessinFile key="file" />,
-    <DessinRegle key="regle" unite={reperes.heures} />,
-    <DessinBarres key="barres" avant={reperes.avant} apres={reperes.apres} />,
+    <DessinChargement key="chargement" rapide={reperes.rapide} lent={reperes.lent} />,
+    <DessinTableau key="tableau" />,
+    <DessinIA key="ia" sans={reperes.sans} avec={reperes.avec} />,
   ];
 
   return (
@@ -150,6 +158,7 @@ export function ChiffresSchema({
           <p className="m-0 max-w-[300px] text-[15px] font-medium leading-[1.35] tracking-[-0.01em] text-accent-ink/75 [text-wrap:balance]">
             <Highlighted text={stat.label} highlights={stat.highlights} highlightClassName="text-accent-ink" />
           </p>
+          {stat.source ? <p className="m-0 [font-family:var(--font-mono)] text-[11px] font-medium tracking-[0.02em] text-accent-ink/55">{stat.source}</p> : null}
         </li>
       ))}
     </ol>

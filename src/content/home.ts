@@ -226,9 +226,9 @@ export const homeContent: HomeContent = {
     // DEUX LIGNES depuis le 2026-12-04 : le titre court sur toute la largeur
     // de l'aplat, au-dessus des trois chiffres en schéma.
     titleLines: ["Votre projet", "n’attend personne."],
-    reperes: { avant: "Avant", apres: "Après", heures: "h" },
+    reperes: { rapide: "1 s", lent: "5 s", sans: "Sans IA", avec: "Avec IA" },
     intro:
-      "Je ne mène qu’un chantier à la fois, alors votre message a sa réponse sous 24 h ouvrées.",
+      "Un site qui ramène des demandes, un logiciel qui montre où vous en êtes, une IA qui fait gagner du temps à toute l’équipe.",
     stats: howWeDoItStats,
   },
 

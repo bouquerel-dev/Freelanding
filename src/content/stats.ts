@@ -21,51 +21,53 @@ import type { Stat } from "@/lib/content/types";
 /** Section « Votre projet n'attend personne » (numbers.ts) : grille principale. */
 export const howWeDoItStats: Stat[] = [
   /*
-   * LES TROIS CHIFFRES CHOISIS PAR ELIOTT LE 2026-09-24, dans cet ordre : un
-   * projet à la fois, la réponse sous 24 h ouvrées, les -92 % chez Würth.
+   * TROIS CHIFFRES, UN PAR OFFRE, CHOISIS PAR ELIOTT LE 2026-12-04. Ils
+   * remplacent « 1 projet à la fois » (pas un argument), « 24 h » (un délai
+   * qu'on pourrait lui reprocher) et « −92 % chez Würth » (déjà dans les
+   * projets, plus haut). Ses mots : des stats « vraiment business, pas juste
+   * une info sympa », site, logiciel et IA.
    *
-   * SORT « 30 % D'ACOMPTE ». C'était une information de paiement posée comme
-   * une preuve : l'échéancier vit sur les pages de forfaits et dans les CGV, là
-   * où le client le cherche au moment de signer.
-   *
-   * « 1 PROJET À LA FOIS » ouvre la grille parce que c'est l'argument du
-   * titre : le projet du client n'attend personne. Le délai de réponse en est
-   * la conséquence mesurable, la ligne Würth la preuve que le travail rapporte.
+   * LE SITE : Portent 2022, 20 sites dont 14 B2B à formulaire, 27 000 pages
+   * d'atterrissage : « A site that loads in 1 second has a conversion rate 3x
+   * higher than a site that loads in 5 seconds. » Lu sur
+   * https://www.portent.com/blog/analytics/research-site-speed-hurting-everyones-revenue.htm
+   * Le « +X % » de Google et Deloitte (2020) est écarté : sur les sites à
+   * formulaire, la conversion mobile y BAISSE de 1,9 %.
    */
   {
-    value: "1",
-    label: "Projet à la fois",
+    value: "3",
+    prefix: "×",
+    label: "Plus de demandes quand votre site s’affiche en 1 seconde plutôt qu’en 5",
+    source: "Portent, 2022",
     format: "integer",
-  },
-  /**
-   * DEUX CHIFFRES DE DÉLAI COEXISTENT SUR CE SITE, et c'est voulu depuis le
-   * 2026-08-28 : ici le PLAFOND garanti (24 h ouvrées), ailleurs l'engagement
-   * courant. Le libellé dit lequel des deux on lit.
-   */
-  {
-    value: "24h",
-    label: "Pour répondre à votre message, en heures ouvrées",
-    suffix: "h",
-    format: "integer",
-    highlights: ["Pour répondre à votre message"],
+    highlights: ["Plus de demandes"],
   },
   /*
-   * LE SEUL RÉSULTAT MESURÉ QU'ELIOTT POSSÈDE : le parcours de création de
-   * compte refait chez Würth France en 2024. La forme du contrat n'est pas
-   * dans le libellé (consigne du 2026-09-04) : un chiffre de page d'accueil dit
-   * ce qui a été fait et où.
-   *
-   * LE SIGNE MOINS EST UN PRÉFIXE et non une partie de la valeur : le compteur
-   * monte de 0 à 92, il ne sait pas descendre. Le moins typographique (U+2212)
-   * plutôt que le trait d'union, qui se lit comme une coupure.
+   * LE LOGICIEL : « 100 % de clarté », formulation d'Eliott, maintenue le
+   * 2026-12-04 contre « 100 % de vos chiffres sur un seul écran ». C'est un
+   * engagement sur ce qu'il livre, pas une mesure : il ne porte pas de source.
    */
   {
-    value: "92",
-    label: "D’erreurs sur un parcours d’inscription refait chez Würth France",
-    prefix: "\u2212",
+    value: "100",
     suffix: "%",
+    label: "De clarté sur la gestion de votre entreprise, avec un logiciel fait pour elle",
     format: "integer",
-    highlights: ["D’erreurs"],
+    highlights: ["De clarté"],
+  },
+  /*
+   * L'IA : Brynjolfsson, Li et Raymond (Stanford, MIT), NBER w31161, 2023,
+   * 5 179 agents d'un support client : « by 14% on average … a 34% improvement
+   * for novice and low-skilled workers ». Lu sur https://www.nber.org/papers/w31161
+   * Le signe plus est un préfixe : le compteur monte de 0 à 34.
+   */
+  {
+    value: "34",
+    prefix: "+",
+    suffix: "%",
+    label: "De productivité pour les débutants épaulés par un assistant IA",
+    source: "Stanford et MIT, 2023",
+    format: "integer",
+    highlights: ["De productivité"],
   },
 ];
 

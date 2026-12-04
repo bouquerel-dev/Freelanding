@@ -95,7 +95,7 @@ export const siteConfig: SiteConfig = {
     // lisait comme du remplissage pour Google. Elles restent reliées depuis leur
     // pilier (`lienLocalParPrestation`) et entre elles.
     responseTime:
-      "Je réponds à chaque message sous 24 heures ouvrées.",
+      "Je réponds vite à chaque message.",
     responseTimeLabel: "Délai de réponse",
     localTimeLabel: "Heure locale",
     timezone: "Europe/Paris",
@@ -211,8 +211,8 @@ export const siteConfig: SiteConfig = {
   // ne dit pas ce qu'on lui ferait dire.
   //
   // CE QUI LA REMPLACE est déjà écrit ailleurs sur le site et ne dépend que
-  // d'Eliott : `contact.availability` (« Je réponds à chaque message sous
-  // 24 heures ouvrées ») et la statistique « 24h » de `about.ts`. C'est une
+  // d'Eliott : `contact.availability` (« Je réponds vite à chaque message »,
+  // sans délai chiffré depuis le 2026-12-04 : « on pourrait me le reprocher »). C'est une
   // promesse qu'il tient, pas une mesure qu'il ne prend pas.
   //
   // POUR LA RALLUMER : rendre `slotsLeft` et `totalSlots` à cet objet. Le type,

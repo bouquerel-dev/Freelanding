@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { homeContent } from "@/content/home";
 import { faqItems } from "@/content/faq";
+import { siteConfig } from "@/content/site";
 import { WhyUsSection } from "../WhyUsSection";
 import { FaqSection } from "../FaqSection";
 import { TitreLarge } from "../demi/TitreDemi";
@@ -99,6 +100,18 @@ describe("Votre projet n'attend personne, variantes", () => {
     const html = rendre(AplatChiffres, { numbers: { ...numbers, reperes: undefined }, autour: "bg-background" });
     expect(html).not.toContain("<li");
     expect(html).toContain('data-section="numbers"');
+  });
+
+  it("aucun délai de réponse chiffré : ni dans les chiffres, ni dans l'appui, ni au pied de page", () => {
+    const textes = [numbers.intro, ...numbers.stats.flatMap((s) => [s.value, s.label]), siteConfig.contact.responseTime];
+    for (const texte of textes) expect(texte ?? "").not.toMatch(/24\s?h|heures ouvrées/u);
+  });
+
+  it("un chiffre public cite sa source, l'engagement n'en porte pas", () => {
+    const html = rendre(AplatChiffres, { numbers, autour: "x" });
+    const sources = numbers.stats.filter((s) => s.source);
+    expect(sources).toHaveLength(2);
+    for (const stat of sources) expect(html).toContain(stat.source);
   });
 
   it("un chiffre à préfixe garde son préfixe", () => {
