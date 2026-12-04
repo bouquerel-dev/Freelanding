@@ -72,7 +72,7 @@ export const servicePageSeo: Record<
   logiciel: {
     titre: "Logiciel métier sur mesure pour PME · Eliott Bouquerel",
     description:
-      "Remplacez Excel par un logiciel de gestion fait pour votre métier : la tâche qui vous bloque disparaît, l’IA fait le sale boulot. Sur mesure, sans abonnement.",
+      "Remplacez Excel par un logiciel de gestion fait pour votre métier : la tâche qui vous bloque disparaît, l’IA fait le sale boulot. Sur mesure, le code à votre nom.",
     h1: "Logiciel métier sur mesure pour PME",
   },
 };

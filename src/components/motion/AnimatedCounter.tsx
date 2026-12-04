@@ -118,6 +118,8 @@ export function AnimatedCounter({
     // `aria-prohibited-attr`), la plupart des lecteurs d'écran l'ignorent.
     <span ref={rootRef} className={className} data-counter-value={value}>
       <span className="sr-only">{value}</span>
+      {/* Le signe plus d'un gain (« +34 % ») : `Number("+34")` le perd. */}
+      {value.trim().startsWith("+") ? <span aria-hidden>+</span> : null}
       <span aria-hidden>
         {formatCounterValue(displayValue, definition.precision)}
       </span>
