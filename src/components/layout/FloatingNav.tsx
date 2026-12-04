@@ -211,6 +211,8 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
 
   const enHaut = useSyncExternalStore(abonnerHaut, lireHaut, lireHautServeur);
   const [sousEnTete, setSousEnTete] = useState(false);
+  // Au clavier, la pastille paraît aussi en haut de page dès qu'elle a le focus.
+  const [focusHaut, setFocusHaut] = useState(false);
   useEffect(() => {
     if (!enHaut) return;
     const onScroll = () => setSousEnTete(window.scrollY > SEUIL_HAUT_PX);
@@ -219,7 +221,17 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [enHaut]);
 
-  const shown = enHaut ? sousEnTete || open : revealed;
+  const shown = enHaut ? sousEnTete || open || focusHaut : revealed;
+
+  // Avant l'hydratation, `enHaut` vaut le repli serveur (faux) : sur
+  // ordinateur, la pastille serait posée en haut à droite à y = +70, donc
+  // visible, puis remonterait. Elle reste transparente dès 1200 px et rejoint
+  // sa place sans animation tant que la première image n'est pas passée.
+  const [pret, setPret] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setPret(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Fermeture Échap.
   useEffect(() => {
@@ -338,10 +350,10 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           exponentielle de constante de temps ~86 ms (ratio ~0,82 toutes les 17 ms),
           95 % à ~300 ms, fin ~550 ms. `bounce: 0` supprime tout rebond. */}
       <motion.div
-        className="relative flex flex-col items-center desktop:items-end"
+        className={`relative flex flex-col items-center desktop:items-end ${pret ? "" : "desktop:opacity-0"}`}
         initial={false}
         animate={{ y: shown ? 0 : enHaut ? -(REVEAL_Y + 30) : REVEAL_Y }}
-        transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }}
+        transition={pret ? { type: "spring", visualDuration: 0.3, bounce: 0 } : { duration: 0 }}
       >
         {/* Panneau (e5omt8) — absolute au-dessus du burger ; anim opacity+scale+translateY. */}
         <div
@@ -470,7 +482,11 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           // moyen de savoir où on était. Le focus le révèle donc, exactement
           // comme le ferait un premier geste de défilement. Aucun changement
           // pour la souris, donc aucune perte de fidélité.
-          onFocus={() => setRevealed(true)}
+          onFocus={() => {
+            setRevealed(true);
+            setFocusHaut(true);
+          }}
+          onBlur={() => setFocusHaut(false)}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           aria-controls={PANEL_ID}
