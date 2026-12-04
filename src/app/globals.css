@@ -1062,7 +1062,17 @@ html[data-consent-choisi] [data-consent-attente] {
   animation: schema-descente 1.2s linear infinite;
 }
 @keyframes schema-descente { to { transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) { .schema-lien, .schema-descente::before { animation: none; } }
+/* Le fil du schéma sur téléphone (2026-12-04) : un trait, une impulsion volt
+   qui le descend en 2,4 s, figée hors écran et en mouvement réduit. */
+.schema-rail { background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.schema-rail::before {
+  content: ""; position: absolute; left: -0.5px; width: 2px; height: 64px; top: -64px;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  box-shadow: 0 0 8px rgba(200, 242, 74, 0.6);
+  animation: schema-rail 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes schema-rail { to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .schema-lien, .schema-descente::before, .schema-rail::before { animation: none; } }
 
 
 /* reCAPTCHA v3 : le badge flottant de Google est masqué, la mention exigée
@@ -1277,6 +1287,7 @@ html[data-consent-choisi] [data-consent-attente] {
 [data-ambiance="pause"] .fil-suite::after,
 [data-schema="pause"] .schema-lien,
 [data-schema="pause"] .schema-descente::before,
+[data-schema="pause"] .schema-rail::before,
 [data-schema="pause"] .fil-suite::after {
   animation-play-state: paused;
 }

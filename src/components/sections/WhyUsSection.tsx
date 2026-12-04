@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CompteurDefilement } from "@/components/motion/CompteurDefilement";
 import { Ouverture } from "@/components/motion/Ouverture";
 import { EtiquetteDemi, TitreLarge } from "@/components/sections/demi/TitreDemi";
-import { SchemaSaleBoulot } from "@/components/sections/fin/SchemaSaleBoulot";
+import { SemaineLiberee } from "@/components/sections/fin/SemaineLiberee";
 import type { HomeContent, Link as LinkData, Stat } from "@/lib/content/types";
 
 /**
@@ -14,9 +14,10 @@ import type { HomeContent, Link as LinkData, Stat } from "@/lib/content/types";
  *
  * Avant : la même mise en page que les trois sections suivantes, titre épinglé
  * à gauche et liste à droite, sur papier. Ici, le titre court sur deux tiers de
- * la largeur avec la conviction en regard, puis un schéma d'atelier sur une
- * trame de plan : ce qui entre, la machine, ce qui sort (`SchemaSaleBoulot`),
- * chaque argument en légende de sa colonne. Le chiffre de propriété et le
+ * la largeur avec la conviction en regard, puis, sur une trame de plan, une
+ * semaine de bureau où le sale boulot fond au défilement (`SemaineLiberee`),
+ * différente du schéma « De la demande au résultat » du haut de page. Les
+ * trois arguments suivent en colonnes. Le chiffre de propriété et le
  * rendez-vous ferment la section sur une seule ligne.
  *
  * Le noir s'ouvre depuis le gris des réalisations (`Ouverture`).
@@ -90,7 +91,23 @@ export function WhyUsSection({ whyUs }: { whyUs: HomeContent["whyUs"] }) {
           ) : null}
         </div>
 
-        {whyUs.schema ? <SchemaSaleBoulot schema={whyUs.schema} points={whyUs.points} /> : null}
+        {whyUs.semaine ? <SemaineLiberee semaine={whyUs.semaine} /> : null}
+
+        <ol className="m-0 grid list-none grid-cols-1 gap-x-[48px] p-0 tablet:grid-cols-3 desktop:gap-x-[80px]">
+          {whyUs.points.map((point, i) => (
+            <li key={point.titre} className="flex gap-[14px] border-t border-foreground/12 py-[14px] tablet:flex-col tablet:gap-[10px] tablet:py-[20px]">
+              <span aria-hidden className="w-[22px] shrink-0 pt-[4px] [font-family:var(--font-mono)] text-[11px] font-medium text-accent tablet:pt-0">{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex flex-col gap-[6px]">
+                <span className="text-[18px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground desktop:text-[20px]">
+                  {point.titre}
+                </span>
+                <span className="max-w-[380px] text-[15px] font-medium leading-[1.4] tracking-[-0.01em] text-foreground-60">
+                  {point.texte}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
 
         {preuve && chiffre ? (
           <div className="flex flex-col gap-[24px] rounded-card border border-foreground/10 bg-surface-1/80 p-[20px] tablet:flex-row tablet:items-center tablet:justify-between tablet:p-[24px] desktop:px-[32px]">

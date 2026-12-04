@@ -687,3 +687,5 @@ Demande d'Eliott : fin de page moins linéaire, plus schématique, fonds variés
 | taste-skill · jamais de parallaxe sur du texte | Effets GSAP à placer | GSAP ScrollTrigger seulement sur les traits, les dessins et les vignettes ; les textes gardent leur apparition existante |
 | impeccable · rythme des fonds | Papier, volt, papier, volt, noir | Noir, volt, noir, papier, noir ; l'ordre articles puis FAQ mène les dernières questions droit au formulaire |
 | impeccable · distill | Fin de page de 4 710 px à 1440 | 3 850 px à 1440 (FAQ en deux colonnes, titres sur deux lignes, marges resserrées) |
+| Relecture d'Eliott · pas de répétition | Le schéma entrées, cœur, sorties de « L'IA fait le sale boulot » redisait « De la demande au résultat » du haut de page | Remplacé par une semaine de bureau en barres : les tâches hachurées fondent au défilement jusqu'au trait « vous validez », le volt du temps client reprend la place |
+| Relecture d'Eliott · mobile de « De la demande au résultat » | Listes en cartes reliées par un chevron, lecture de formulaire | Ligne de plan : un fil vertical le long des icônes, impulsion volt qui descend, le logiciel en station sur le fil |

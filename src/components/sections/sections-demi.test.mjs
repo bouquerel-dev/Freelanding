@@ -142,13 +142,14 @@ describe("Pied de page, données", () => {
 });
 
 describe("Fin de l'accueil en schéma (2026-12-04)", () => {
-  it("« L'IA fait le sale boulot » rend le schéma : entrées, cœur, sorties", () => {
+  it("« L'IA fait le sale boulot » rend la semaine de bureau, pas un second schéma de flux", () => {
     const html = rendre(WhyUsSection, { whyUs: homeContent.whyUs });
-    const { schema } = homeContent.whyUs;
-    for (const texte of [...schema.colonnes, ...schema.entrees, ...schema.sorties, schema.coeur.titre]) {
-      expect(html).toContain(texte.replace(/’/g, "’"));
+    const { semaine } = homeContent.whyUs;
+    for (const texte of [...semaine.etats, ...semaine.jours, ...semaine.taches, ...Object.values(semaine.legende)]) {
+      expect(html).toContain(texte.replace(/'/g, "&#x27;"));
     }
-    expect(html).toContain('data-noeud="coeur"');
+    expect((html.match(/data-bloc/g) ?? []).length).toBeGreaterThan(semaine.jours.length);
+    expect(html).not.toContain("data-noeud");
   });
 
   it("les chiffres en schéma rendent la phrase d'appui, trois cases et leurs repères", () => {

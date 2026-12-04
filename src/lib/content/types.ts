@@ -748,15 +748,16 @@ export interface PointPourquoi {
 export interface WhyUsSection extends StatsSection {
   points: readonly PointPourquoi[];
   /**
-   * Le schéma de la section sur l'accueil (2026-12-04) : ce qui entre, la
-   * machine qui le traite, ce qui en sort. Chaque colonne porte son libellé
-   * technique, et un des `points` sert de légende sous elle, dans l'ordre.
+   * La semaine de bureau de la section sur l'accueil (2026-12-04) : cinq
+   * jours où le sale boulot (`taches`) fond au défilement et rend la place au
+   * temps passé avec les clients. Différent du schéma « De la demande au
+   * résultat » du haut de page, demande d'Eliott.
    */
-  schema?: {
-    colonnes: readonly [string, string, string];
-    entrees: readonly string[];
-    coeur: { titre: string; detail: string };
-    sorties: readonly string[];
+  semaine?: {
+    etats: readonly [string, string];
+    jours: readonly string[];
+    taches: readonly [string, string, string];
+    legende: { boulot: string; validation: string; clients: string };
   };
 }
 

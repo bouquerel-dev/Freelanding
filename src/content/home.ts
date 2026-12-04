@@ -248,8 +248,6 @@ export const homeContent: HomeContent = {
        faits et mêmes mots que sa version du 2026-11-02. */
     intro:
       "Une machine ne remplace pas la personne qui connaît vos clients. Elle lui enlève ce qui l’empêche de s’en occuper.",
-    /* ORDRE DU SCHÉMA (2026-12-04) : chaque argument légende une colonne,
-       l'entrée, la machine, la sortie. */
     points: [
       {
         titre: "Le recopiage part à la machine.",
@@ -264,11 +262,15 @@ export const homeContent: HomeContent = {
         texte: "Elle les passe avec vos clients, sur ce qui la rend indispensable.",
       },
     ],
-    schema: {
-      colonnes: ["Entrée", "Traitement", "Sortie"],
-      entrees: ["Factures", "Relances", "Saisies"],
-      coeur: { titre: "Logiciel + IA", detail: "Fait le travail" },
-      sorties: ["Vous validez", "Votre équipe retrouve vos clients"],
+    semaine: {
+      etats: ["Aujourd’hui", "Avec le logiciel"],
+      jours: ["Lun", "Mar", "Mer", "Jeu", "Ven"],
+      taches: ["Factures", "Relances", "Saisies"],
+      legende: {
+        boulot: "Factures, relances, saisies",
+        validation: "Vous validez",
+        clients: "Votre équipe, avec vos clients",
+      },
     },
     stats: reputationStats,
     // LE RENDEZ-VOUS EST LE CHEMIN PRINCIPAL du site. « Voir les réalisations »
