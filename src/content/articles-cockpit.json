@@ -1,5 +1,21 @@
 [
   {
+    "slug": "reduire-delais-de-paiement",
+    "title": "Réduire les délais de paiement avant la première relance",
+    "date": "2026-12-05",
+    "category": "Méthode",
+    "description": "Vos clients paient à l’échéance et votre trésorerie attend encore : les jours perdus entre la livraison, la facture et le paiement, et comment les reprendre.",
+    "readingTime": "9 min de lecture",
+    "tags": [
+      "réduire les délais de paiement",
+      "réduction des délais de paiement",
+      "délai moyen de paiement client formule",
+      "délai de règlement client légal"
+    ],
+    "alt": "Quatre sas d’écluse en escalier vus en coupe, remplis de hachures d’eau ; la vanne du premier, en vert, est levée et l’eau passe dessous vers le sas suivant",
+    "validationId": "5cbef7e3-2bb7-4bf6-bf4f-36e71d65bb6d"
+  },
+  {
     "slug": "dots-openai-entreprise",
     "title": "Depuis le 2 décembre, un dot d’OpenAI peut lire vos mails",
     "date": "2026-12-04",
