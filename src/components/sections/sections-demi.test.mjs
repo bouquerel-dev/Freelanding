@@ -9,6 +9,7 @@ import { ActualitesSection } from "./ActualitesSection";
 import { FaqSection } from "./FaqSection";
 import { StatsSection } from "./StatsSection";
 import { WhyUsSection } from "./WhyUsSection";
+import { AplatChiffres } from "./fin/AplatChiffres";
 import { EtiquetteDemi, TitreDemi } from "./demi/TitreDemi";
 
 /**
@@ -137,5 +138,41 @@ describe("Pied de page, données", () => {
   it("« Accueil » a quitté la navigation, le titre a ses lignes", () => {
     expect(siteConfig.footerNav.map((l) => l.label)).not.toContain("Accueil");
     expect(siteConfig.footerCta.headingLines.join(" ")).toBe(siteConfig.footerCta.heading);
+  });
+});
+
+describe("Fin de l'accueil en schéma (2026-12-04)", () => {
+  it("« L'IA fait le sale boulot » rend le schéma : entrées, cœur, sorties", () => {
+    const html = rendre(WhyUsSection, { whyUs: homeContent.whyUs });
+    const { schema } = homeContent.whyUs;
+    for (const texte of [...schema.colonnes, ...schema.entrees, ...schema.sorties, schema.coeur.titre]) {
+      expect(html).toContain(texte.replace(/’/g, "’"));
+    }
+    expect(html).toContain('data-noeud="coeur"');
+  });
+
+  it("les chiffres en schéma rendent la phrase d'appui, trois cases et leurs repères", () => {
+    const html = rendre(AplatChiffres, { numbers: homeContent.numbers, autour: "bg-background" });
+    expect(html).toContain(homeContent.numbers.intro);
+    expect(html).toContain(homeContent.numbers.reperes.avant);
+    expect(html).toContain(homeContent.numbers.reperes.apres);
+    expect((html.match(/<li/g) ?? []).length).toBe(3);
+  });
+
+  it("la FAQ en grille garde toutes les questions, dans l'ordre", () => {
+    const html = rendre(FaqSection, { faq: faqItems, disposition: "grille", fond: "bg-papier" });
+    let position = -1;
+    for (const item of faqItems) {
+      const ici = html.indexOf(item.question.replace(/'/g, "&#x27;"));
+      expect(ici).toBeGreaterThan(position);
+      position = ici;
+    }
+  });
+
+  it("les actualités rendent quatre cartes au plus, chacune vers son article", () => {
+    const posts = [1, 2, 3, 4, 5].map(article);
+    const html = rendre(ActualitesSection, { posts, articles: homeContent.articles, autour: "bg-accent" });
+    expect(html).toContain('href="/blog/article-4"');
+    expect(html).not.toContain('href="/blog/article-5"');
   });
 });

@@ -7,7 +7,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Grain } from "@/components/effects/Grain";
 import { SocialGlyph } from "@/components/layout/SocialGlyph";
 import { TitreDemi } from "@/components/sections/demi/TitreDemi";
-import { BoutonAppel } from "@/components/ui/BoutonAppel";
 import type { Link } from "@/lib/content/types";
 import { uiLabels } from "@/content/ui";
 import { Logo } from "./Logo";
@@ -135,7 +134,7 @@ export async function Footer({
         className={
           FONT +
           " relative flex w-full flex-col items-center justify-start overflow-clip bg-background " +
-          "px-[20px] pt-[64px] pb-[24px] tablet:px-[24px] tablet:pt-[120px] tablet:pb-[36px] desktop:px-[30px]"
+          "px-[20px] pt-[56px] pb-[24px] tablet:px-[24px] tablet:pt-[88px] tablet:pb-[36px] desktop:px-[30px]"
         }
         initialOpacity={0.001}
         initialY={16}
@@ -146,7 +145,7 @@ export async function Footer({
         </div>
         <div className="absolute bottom-0 left-[calc(50%-0.5px)] top-0 z-[1] hidden w-px bg-foreground opacity-10 tablet:block" />
 
-        <div className="relative z-[3] flex w-full max-w-[1440px] flex-col gap-[56px] tablet:gap-[110px]">
+        <div className="relative z-[3] flex w-full max-w-[1440px] flex-col gap-[56px] tablet:gap-[80px]">
           {/* Étage 1 : contact en deux moitiés. */}
           <div className="grid w-full grid-cols-1 gap-[40px] tablet:grid-cols-2 tablet:gap-0">
             <div className="accent-clip-titre flex flex-col items-start gap-[28px] overflow-clip tablet:pr-[30px] tablet:gap-[40px]">
@@ -174,13 +173,9 @@ export async function Footer({
                 <a href={`mailto:${contact.email}`} className={`text-[18px] font-medium leading-[1.2] tracking-[-0.01em] ${inlineLinkCls}`}>
                   {contact.email}
                 </a>
-                {/* Le créneau en visio à égalité avec le numéro (revue design du
-                    2026-11-27) : il ouvre l'onglet rendez-vous du formulaire. */}
-                {footerForm?.modes ? (
-                  <div className="mt-[10px]">
-                    <BoutonAppel href="#rendez-vous" label={footerForm.modes.rendezVous} taille="grand" icone="agenda" />
-                  </div>
-                ) : null}
+                {/* PLUS DE BOUTON « RÉSERVER UN CRÉNEAU » ici depuis le
+                    2026-12-04, demande d'Eliott : le formulaire de réservation
+                    est juste à côté, le bouton y renvoyait sur place. */}
                 {contact.address || contact.responseTime ? (
                   <p className="m-0 mt-[6px] max-w-[360px] text-[13px] font-medium leading-[1.4] tracking-[-0.01em] text-foreground-60">
                     {[contact.address, contact.responseTime].filter(Boolean).join(" · ")}
@@ -245,7 +240,7 @@ export async function Footer({
           {/* Étage 2 : une seule bande de liens. `pb-[70px]` sous 810 : le
               bouton du menu flottant recouvrait la dernière ligne, sur toutes les
               largeurs (il est centré en bas, revue design du 2026-11-27). */}
-          <div className="relative flex w-full flex-col gap-[22px] border-t border-foreground/10 pt-[24px] pb-[70px] tablet:flex-row tablet:flex-wrap tablet:items-center tablet:justify-between tablet:gap-x-[32px] tablet:gap-y-[16px]">
+          <div className="relative flex w-full flex-col gap-[22px] border-t border-foreground/10 pt-[24px] pb-[70px] desktop:pb-0 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:justify-between tablet:gap-x-[32px] tablet:gap-y-[16px]">
             <Logo brand={brand} className="w-min" />
             <nav aria-label={uiLabels.chrome.footerNavAriaLabel} className="flex flex-wrap items-center gap-x-[20px] gap-y-[8px]">
               {footerNav.map((l) => (

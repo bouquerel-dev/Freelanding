@@ -729,6 +729,8 @@ export interface StatsSection {
   stats: Stat[];
   /** Témoignage intégré à la section (référencé depuis testimonials.ts). */
   testimonial?: Testimonial;
+  /** Repères des petits schémas sous les chiffres (accueil, 2026-12-04). */
+  reperes?: { avant: string; apres: string; heures: string };
   /** CTA de la section (« Our Reviews », « Start a Project »…). */
   ctas?: Link[];
 }
@@ -745,6 +747,17 @@ export interface PointPourquoi {
  */
 export interface WhyUsSection extends StatsSection {
   points: readonly PointPourquoi[];
+  /**
+   * Le schéma de la section sur l'accueil (2026-12-04) : ce qui entre, la
+   * machine qui le traite, ce qui en sort. Chaque colonne porte son libellé
+   * technique, et un des `points` sert de légende sous elle, dans l'ordre.
+   */
+  schema?: {
+    colonnes: readonly [string, string, string];
+    entrees: readonly string[];
+    coeur: { titre: string; detail: string };
+    sorties: readonly string[];
+  };
 }
 
 /**

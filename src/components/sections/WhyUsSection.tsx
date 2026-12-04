@@ -4,25 +4,23 @@ import { Icon } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
 import { CompteurDefilement } from "@/components/motion/CompteurDefilement";
 import { Ouverture } from "@/components/motion/Ouverture";
-import { EtiquetteDemi, TitreDemi } from "@/components/sections/demi/TitreDemi";
+import { EtiquetteDemi, TitreLarge } from "@/components/sections/demi/TitreDemi";
+import { SchemaSaleBoulot } from "@/components/sections/fin/SchemaSaleBoulot";
 import type { HomeContent, Link as LinkData, Stat } from "@/lib/content/types";
 
 /**
- * « POURQUOI MOI », EN DEUX PARTIES SUR FOND BLANC (2026-11-27, demande
- * d'Eliott : retrouver la DA d'origine, des moitiés splittées, aérées et
- * lisibles, en alternance avec le volt).
+ * « L'IA FAIT LE SALE BOULOT », EN SCHÉMA SUR FOND NOIR (2026-12-04, demande
+ * d'Eliott : une fin de page moins linéaire, plus schématique, aux fonds variés).
  *
- * Avant : la moitié gauche ne portait que l'étiquette, tout le texte (soixante
- * mots d'un bloc) et une carte isolée tenaient à droite. Le titre géant prend
- * maintenant la moitié gauche, épinglé pendant qu'on lit la droite : la
- * conviction, trois arguments numérotés séparés par des filets, puis le chiffre
- * de propriété et le rendez-vous, sur la même grille de filets (plus de carte
- * noire : la revue design du 2026-11-27 y lisait un gabarit de template).
+ * Avant : la même mise en page que les trois sections suivantes, titre épinglé
+ * à gauche et liste à droite, sur papier. Ici, le titre court sur deux tiers de
+ * la largeur avec la conviction en regard, puis un schéma d'atelier sur une
+ * trame de plan : ce qui entre, la machine, ce qui sort (`SchemaSaleBoulot`),
+ * chaque argument en légende de sa colonne. Le chiffre de propriété et le
+ * rendez-vous ferment la section sur une seule ligne.
  *
- * Le fond s'ouvre depuis le gris des réalisations (`Ouverture`).
+ * Le noir s'ouvre depuis le gris des réalisations (`Ouverture`).
  */
-
-const ENCRE = "text-background";
 
 function parseStat(stat: Stat): { target: number; decimals: number } {
   const suffix = stat.suffix ?? "";
@@ -33,121 +31,86 @@ function parseStat(stat: Stat): { target: number; decimals: number } {
   return { target, decimals };
 }
 
-/** Lien secondaire : libellé qui permute au survol, flèche. */
-function SwapLink({ cta }: { cta: LinkData }) {
-  const swap = "transition-transform duration-[105ms] ease-out motion-reduce:transition-none";
-  const inner = (
+/** Un lien qui n'est pas le rendez-vous : texte et flèche, nouvel onglet s'il sort du site. */
+function LienSecondaire({ cta }: { cta: LinkData }) {
+  const cls =
+    "inline-flex w-fit items-center gap-[6px] text-[14px] font-medium leading-[1.2] tracking-[-0.01em] text-foreground no-underline transition-colors duration-200 hover:text-accent motion-reduce:transition-none";
+  const contenu = (
     <>
-      <span className={`relative block whitespace-pre group-hover:translate-y-[14px] ${swap}`}>{cta.label}</span>
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute left-0 top-0 block -translate-y-[14px] whitespace-pre group-hover:translate-y-0 ${swap}`}
-      >
-        {cta.label}
-      </span>
-      <Icon name="arrow-up-right" size={15} className={`shrink-0 ${ENCRE}`} />
+      {cta.label}
+      <Icon name="arrow-up-right" size={15} className="shrink-0" />
     </>
   );
-  const cls = `group relative inline-flex w-fit items-center gap-[4px] overflow-hidden whitespace-pre text-[13px] font-medium leading-[1.2] tracking-[-0.01em] no-underline ${ENCRE}`;
   return cta.external ? (
     <a href={cta.href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {inner}
+      {contenu}
     </a>
   ) : (
     <Link href={cta.href} className={cls}>
-      {inner}
+      {contenu}
     </Link>
-  );
-}
-
-function Preuve({ stat, cta }: { stat: Stat; cta?: LinkData }) {
-  const { target, decimals } = parseStat(stat);
-  return (
-    <Reveal
-      as="div"
-      className="relative flex w-full flex-col gap-[24px] border-t border-background/15 pt-[28px] tablet:flex-row tablet:items-end tablet:justify-between"
-      initialOpacity={0.001}
-      initialY={16}
-      duration={0.7}
-      delay={0.2}
-    >
-      <div className="flex items-end gap-[16px]">
-        <p className={`m-0 flex items-baseline text-[64px] font-semibold leading-[0.85] tracking-[-0.06em] tablet:text-[80px] ${ENCRE}`}>
-          <span>{stat.prefix ?? ""}</span>
-          <CompteurDefilement cible={target} decimales={decimals} libelle={target.toFixed(decimals)} />
-          <span>{stat.suffix ?? ""}</span>
-        </p>
-        <p className="m-0 max-w-[220px] pb-[6px] text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-background/70 [text-wrap:balance]">
-          {stat.label}
-        </p>
-      </div>
-      {cta?.href.startsWith("/rdv") ? (
-        <BoutonAppel href={cta.href} label={cta.label} taille="grand" ton="encre" />
-      ) : cta ? (
-        <SwapLink cta={cta} />
-      ) : null}
-    </Reveal>
   );
 }
 
 export function WhyUsSection({ whyUs }: { whyUs: HomeContent["whyUs"] }) {
   const [preuve] = whyUs.stats;
   const cta = whyUs.ctas?.[0];
+  const chiffre = preuve ? parseStat(preuve) : null;
   return (
     <section
       data-section="whyus"
-      className="relative flex w-full flex-col items-center overflow-hidden px-[20px] py-[72px] [font-family:var(--font-sans)] tablet:px-[24px] tablet:py-[130px] desktop:px-[30px] desktop:py-[170px]"
+      className="relative flex w-full flex-col items-center overflow-hidden px-[20px] py-[56px] [font-family:var(--font-sans)] tablet:px-[24px] tablet:py-[80px] desktop:px-[30px] desktop:py-[80px]"
     >
-      <Ouverture fond="bg-papier" autour="bg-muted" filet="bg-background/10" />
-      <div className="relative z-[1] grid w-full max-w-[1440px] grid-cols-1 gap-[44px] tablet:grid-cols-2 tablet:gap-0">
-        <div className="relative tablet:pr-[30px]">
-          <div className="flex flex-col gap-[24px] tablet:sticky tablet:top-[120px] tablet:gap-[36px]">
-            {whyUs.eyebrow ? <EtiquetteDemi texte={whyUs.eyebrow} encre={ENCRE} /> : null}
-            <TitreDemi lignes={whyUs.titleLines ?? [whyUs.title ?? ""]} encre={ENCRE} />
+      <Ouverture fond="bg-background" autour="bg-muted" />
+      {/* Trame de plan : un carroyage de 48 px qui s'efface vers les bords. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 opacity-100 [background-image:linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-position:center_top] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_55%,black_30%,transparent_100%)]"
+      />
+      <div className="relative z-[1] flex w-full max-w-[1440px] flex-col gap-[40px] tablet:gap-[48px]">
+        <div className="grid grid-cols-1 items-end gap-[24px] tablet:grid-cols-12 tablet:gap-[30px]">
+          <div className="flex flex-col gap-[20px] tablet:col-span-8 tablet:gap-[28px]">
+            {whyUs.eyebrow ? <EtiquetteDemi texte={whyUs.eyebrow} encre="text-foreground" /> : null}
+            <TitreLarge
+              lignes={whyUs.titleLines ?? [whyUs.title ?? ""]}
+              encre="text-foreground"
+              taille="text-[clamp(38px,calc((calc(100vw/var(--zoom-ecran,1))-40px)/9.4),64px)] tablet:text-[min(88px,calc((calc(66vw/var(--zoom-ecran,1))-60px)/8.4))] desktop:text-[min(120px,calc((calc(66vw/var(--zoom-ecran,1))-80px)/8.4))]"
+            />
           </div>
-        </div>
-
-        <div className="flex flex-col gap-[44px] tablet:gap-[56px] tablet:pl-[30px] desktop:pl-[60px]">
           {whyUs.intro ? (
             <Reveal
               as="p"
-              className={`m-0 max-w-[560px] text-[24px] font-medium leading-[1.2] tracking-[-0.02em] [text-wrap:pretty] tablet:text-[28px] desktop:text-[32px] ${ENCRE}`}
+              className="m-0 max-w-[420px] text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-foreground-60 [text-wrap:pretty] tablet:col-span-4 tablet:pb-[6px] desktop:text-[20px]"
               initialOpacity={0.001}
-              initialY={24}
+              initialY={16}
               duration={0.8}
             >
               {whyUs.intro}
             </Reveal>
           ) : null}
-
-          <ol className="m-0 flex list-none flex-col p-0">
-            {whyUs.points.map((point, i) => (
-              <Reveal
-                as="li"
-                key={point.titre}
-                className="grid grid-cols-[44px_1fr] gap-x-[10px] gap-y-[8px] border-t border-background/15 py-[22px] tablet:grid-cols-[64px_1fr] tablet:py-[28px]"
-                initialOpacity={0.001}
-                initialY={16}
-                duration={0.7}
-                delay={0.08 * i}
-              >
-                <span aria-hidden className="pt-[5px] text-[12px] font-medium tabular-nums leading-[1.2] text-background/60">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex flex-col gap-[8px]">
-                  <p className={`m-0 text-[20px] font-semibold leading-[1.15] tracking-[-0.02em] tablet:text-[22px] ${ENCRE}`}>
-                    {point.titre}
-                  </p>
-                  <p className="m-0 max-w-[460px] text-[16px] font-medium leading-[1.4] tracking-[-0.01em] text-background/70">
-                    {point.texte}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-
-          {preuve ? <Preuve stat={preuve} cta={cta} /> : null}
         </div>
+
+        {whyUs.schema ? <SchemaSaleBoulot schema={whyUs.schema} points={whyUs.points} /> : null}
+
+        {preuve && chiffre ? (
+          <div className="flex flex-col gap-[24px] rounded-card border border-foreground/10 bg-surface-1/80 p-[20px] tablet:flex-row tablet:items-center tablet:justify-between tablet:p-[24px] desktop:px-[32px]">
+            <div className="flex items-center gap-[18px]">
+              <p className="m-0 flex items-baseline text-[52px] font-semibold leading-[0.85] tracking-[-0.06em] text-accent tablet:text-[64px]">
+                <span>{preuve.prefix ?? ""}</span>
+                <CompteurDefilement cible={chiffre.target} decimales={chiffre.decimals} libelle={chiffre.target.toFixed(chiffre.decimals)} />
+                <span>{preuve.suffix ?? ""}</span>
+              </p>
+              <p className="m-0 max-w-[260px] text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-foreground [text-wrap:balance]">
+                {preuve.label}
+              </p>
+            </div>
+            {cta?.href.startsWith("/rdv") ? (
+              <BoutonAppel href={cta.href} label={cta.label} taille="grand" />
+            ) : cta ? (
+              <LienSecondaire cta={cta} />
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -9,7 +9,7 @@ import { LogicielSection } from "@/components/sections/LogicielSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SchemaSection } from "@/components/sections/SchemaSection";
 import { schemaAccueil } from "@/content/schema";
-import { StatsSection } from "@/components/sections/StatsSection";
+import { AplatChiffres } from "@/components/sections/fin/AplatChiffres";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
 import { WorksSection } from "@/components/sections/WorksSection";
@@ -64,15 +64,15 @@ export async function HomePage() {
     logiciel: home.logiciel ? (
       <LogicielSection logiciel={home.logiciel} bottomAccent="muted" />
     ) : null,
-    /* L'aplat volt s'ouvre depuis le blanc de « Pourquoi moi » (2026-11-27). */
-    numbers: <StatsSection numbers={home.numbers} autour="bg-papier" />,
-    /* Pas de bande en tête de la FAQ sur l'accueil : elle suit « Pourquoi
-       moi », déjà clair, et la bande y recouvrait le bas de sa carte droite. */
-    faq: <FaqSection faq={home.faq ?? []} topAccent={false} fond="bg-papier" autour="bg-accent" />,
+    /* FIN DE PAGE ALTERNÉE (2026-12-04) : noir (« L'IA fait le sale boulot »),
+       volt (les chiffres), noir (actualités), papier (FAQ), puis le noir du
+       pied de page. Chaque fond s'ouvre depuis celui d'avant. */
+    numbers: <AplatChiffres numbers={home.numbers} autour="bg-background" />,
+    faq: <FaqSection faq={home.faq ?? []} topAccent={false} fond="bg-papier" autour="bg-background" disposition="grille" />,
     testimonials: home.testimonials ? (
       <TestimonialsSection testimonials={home.testimonials.items} />
     ) : null,
-    articles: <ActualitesSection posts={featuredPosts} articles={home.articles} autour="bg-papier" />,
+    articles: <ActualitesSection posts={featuredPosts} articles={home.articles} autour="bg-accent" />,
   } satisfies Record<string, ReactNode>;
 
   return (

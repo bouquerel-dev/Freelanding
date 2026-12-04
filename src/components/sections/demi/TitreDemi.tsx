@@ -48,3 +48,30 @@ export function EtiquetteDemi({ texte, encre }: { texte: string; encre: string }
     </p>
   );
 }
+
+/**
+ * LE GRAND TITRE PLEINE LARGEUR de la fin de l'accueil (2026-12-04) : mêmes
+ * capitales serrées que `TitreDemi`, mais le corps est donné par l'appelant
+ * (`taille`), calculé sur la ligne la plus longue et la largeur qu'il occupe.
+ */
+export function TitreLarge({
+  lignes,
+  encre,
+  taille,
+}: {
+  lignes: readonly string[];
+  encre: string;
+  /** Classes de corps (`text-[clamp(...)]`), une par point de rupture. */
+  taille: string;
+}) {
+  return (
+    <LineReveal
+      as="h2"
+      {...(lignes.length > 1 ? { lines: [...lignes] } : { text: lignes[0] ?? "" })}
+      delayStep={0.08}
+      delay={0.05}
+      className={`relative m-0 flex w-full flex-col p-0 text-left font-semibold uppercase leading-[0.84] tracking-[-0.05em] ${taille} ${encre}`}
+      lineClassName="w-full overflow-x-visible overflow-y-clip text-left leading-[0.84]"
+    />
+  );
+}

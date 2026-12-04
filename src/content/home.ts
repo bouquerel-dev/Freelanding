@@ -223,7 +223,10 @@ export const homeContent: HomeContent = {
     title: "Votre projet n’attend personne.",
     // « Votre projet » déborde la colonne à 92 px (1 338 px pour 1 313) :
     // le possessif prend sa ligne.
-    titleLines: ["Votre", "projet", "n’attend", "personne."],
+    // DEUX LIGNES depuis le 2026-12-04 : le titre court sur toute la largeur
+    // de l'aplat, au-dessus des trois chiffres en schéma.
+    titleLines: ["Votre projet", "n’attend personne."],
+    reperes: { avant: "Avant", apres: "Après", heures: "h" },
     intro:
       "Je ne mène qu’un chantier à la fois, alors votre message a sa réponse sous 24 h ouvrées.",
     stats: howWeDoItStats,
@@ -239,26 +242,34 @@ export const homeContent: HomeContent = {
        ses mots (« l'IA fait le sale boulot »). La carte garde la propriété du
        code et des données, dite sans viser personne. */
     title: "L’IA fait le sale boulot.",
-    titleLines: ["L’IA fait", "le sale", "boulot."],
+    titleLines: ["L’IA fait", "le sale boulot."],
     /* EN DEUX PARTIES DEPUIS LE 2026-11-27, demande d'Eliott : le bloc de
        soixante mots est coupé en une conviction et trois arguments, mêmes
        faits et mêmes mots que sa version du 2026-11-02. */
     intro:
       "Une machine ne remplace pas la personne qui connaît vos clients. Elle lui enlève ce qui l’empêche de s’en occuper.",
+    /* ORDRE DU SCHÉMA (2026-12-04) : chaque argument légende une colonne,
+       l'entrée, la machine, la sortie. */
     points: [
       {
         titre: "Le recopiage part à la machine.",
         texte: "Factures, relances, saisies : le logiciel et l’IA les font, vous validez.",
       },
       {
-        titre: "Les heures reviennent à votre équipe.",
-        texte: "Elle les passe avec vos clients, sur ce qui la rend indispensable.",
-      },
-      {
         titre: "Rien n’est laissé au hasard.",
         texte: "Chaque détail est décidé, testé et documenté avant de vous être remis.",
       },
+      {
+        titre: "Les heures reviennent à votre équipe.",
+        texte: "Elle les passe avec vos clients, sur ce qui la rend indispensable.",
+      },
     ],
+    schema: {
+      colonnes: ["Entrée", "Traitement", "Sortie"],
+      entrees: ["Factures", "Relances", "Saisies"],
+      coeur: { titre: "Logiciel + IA", detail: "Fait le travail" },
+      sorties: ["Vous validez", "Votre équipe retrouve vos clients"],
+    },
     stats: reputationStats,
     // LE RENDEZ-VOUS EST LE CHEMIN PRINCIPAL du site. « Voir les réalisations »
     // est parti : la section des réalisations est juste au-dessus.
@@ -406,8 +417,10 @@ export const homeContent: HomeContent = {
     "works",
     "whyUs",
     "numbers",
-    "faq",
+    // Les actualités avant la FAQ depuis le 2026-12-04 : les dernières
+    // questions mènent droit au formulaire du pied de page.
     "articles",
+    "faq",
   ],
 
   seo: {

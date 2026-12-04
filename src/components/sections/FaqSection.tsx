@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { FaqItem } from "@/lib/content/types";
 import { homeContent } from "@/content/home";
@@ -184,6 +184,7 @@ export function FaqSection({
   topAccent = true,
   fond = "bg-muted",
   autour,
+  disposition = "demi",
 }: {
   faq: FaqItem[];
   eyebrow?: string;
@@ -197,6 +198,12 @@ export function FaqSection({
    * défilement (`Ouverture`). Sans elle, le fond est posé d'un bloc.
    */
   autour?: string;
+  /**
+   * `grille` (accueil, 2026-12-04, demande d'Eliott : arriver plus vite au
+   * formulaire) : titre et bouton sur une rangée, questions en deux colonnes
+   * dessous. Environ moitié moins haut que `demi`, le titre épinglé à gauche.
+   */
+  disposition?: "demi" | "grille";
 }) {
   // Première question ouverte par défaut : c'est celle qu'on vient chercher.
   const [openItems, setOpenItems] = useState<Set<number>>(() => new Set([0]));
@@ -214,12 +221,14 @@ export function FaqSection({
         FONT +
         " relative flex w-full flex-col items-center justify-start overflow-visible " +
         (autour ? "" : fond + " ") +
-        "px-[20px] py-[56px] tablet:px-[24px] tablet:py-[120px] desktop:px-[30px] desktop:py-[150px]"
+        (disposition === "grille"
+          ? "px-[20px] py-[56px] tablet:px-[24px] tablet:py-[80px] desktop:px-[30px] desktop:py-[88px]"
+          : "px-[20px] py-[56px] tablet:px-[24px] tablet:py-[120px] desktop:px-[30px] desktop:py-[150px]")
       }
     >
       {autour ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <Ouverture fond={fond} autour={autour} filet="bg-background/10" />
+          <Ouverture fond={fond} autour={autour} filet={disposition === "grille" ? undefined : "bg-background/10"} />
         </div>
       ) : (
         <div
@@ -232,6 +241,51 @@ export function FaqSection({
         <div className={`absolute right-0 top-[-20px] z-[2] h-[22px] w-1/2 overflow-hidden tablet:top-[-30px] tablet:h-[32px] ${fond}`} />
       ) : null}
 
+      {disposition === "grille" ? (
+        <div className="relative z-[2] flex w-full max-w-[1440px] flex-col gap-[28px] tablet:gap-[40px]">
+          <div className="flex flex-col gap-[24px] tablet:flex-row tablet:items-end tablet:justify-between">
+            <div className="flex flex-col gap-[20px] tablet:w-1/2 tablet:gap-[28px]">
+              {eyebrow ? <EtiquetteDemi texte={eyebrow} encre="text-background" /> : null}
+              <TitreDemi lignes={titleLines} encre="text-background" />
+            </div>
+            {cta ? (
+              <a
+                href={cta.href}
+                className="surface-dark group relative flex h-[44px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-control px-[16px] no-underline tablet:w-fit"
+                style={{ backgroundColor: INK }}
+              >
+                {/* Libellé qui permute vers le haut au survol, comme le CTA de l'en-tête. */}
+                <span className="relative block h-[14.4px] overflow-hidden">
+                  <SwapCopies
+                    travel={22}
+                    textClassName="whitespace-pre text-[12px] font-semibold uppercase leading-[1.2] tracking-[-0.01em] text-foreground"
+                  >
+                    {cta.label}
+                  </SwapCopies>
+                </span>
+              </a>
+            ) : null}
+          </div>
+          <div className="grid w-full grid-cols-1 items-start tablet:grid-cols-2 tablet:gap-x-[48px] desktop:gap-x-[60px]">
+            {[0, 1].map((colonne) => (
+              <div key={colonne} className="contents tablet:flex tablet:w-full tablet:flex-col">
+                {faq.map((item, i) =>
+                  (i < Math.ceil(faq.length / 2) ? 0 : 1) === colonne ? (
+                    <div key={item.question} className="order-[var(--rang)] w-full tablet:order-none" style={{ "--rang": i } as CSSProperties}>
+                      <FaqRow
+                        index={i}
+                        item={item}
+                        open={openItems.has(i)}
+                        onToggle={() => setOpenItems((current) => toggleFaqItem(current, i))}
+                      />
+                    </div>
+                  ) : null,
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
       <div className="relative z-[2] grid w-full max-w-[1440px] grid-cols-1 gap-[36px] tablet:grid-cols-2 tablet:gap-0">
         <div className="relative tablet:pr-[30px]">
           <div className="flex flex-col gap-[24px] tablet:sticky tablet:top-[120px] tablet:gap-[36px]">
@@ -271,6 +325,7 @@ export function FaqSection({
           ) : null}
         </div>
       </div>
+      )}
     </section>
   );
 }
