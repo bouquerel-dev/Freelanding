@@ -179,6 +179,10 @@ describe("SemaineLiberee, mouvement", () => {
     expect(st.trigger).toBe(hote.querySelector("[data-jours]"));
     await act(async () => {
       st.animation.progress(1);
+      // Les tweens « to » rendent leur premier état en différé (lazy), vidé à
+      // la fin d'un tour d'horloge : sans ce tour forcé, le résultat dépend
+      // de l'état de l'horloge laissé par les autres fichiers de test.
+      gsap.ticker.tick();
     });
     const fin = croissances(hote);
     apres(hote).forEach((attendu, i) => expect(fin[i]).toBeCloseTo(attendu, 3));
