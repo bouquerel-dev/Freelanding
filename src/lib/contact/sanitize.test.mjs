@@ -88,9 +88,9 @@ describe("gabarits d'e-mail", () => {
       { intention: "projet", nom: "Jean", email: "jean@example.com", typeProjet: "Un site" },
       "contact@eliottbouquerel.fr",
     );
-    // MIS À JOUR le 2026-08-31 avec la promesse : « souvent sous deux heures »
-    // a été retiré partout, l'engagement tenu est 24 heures ouvrées.
-    const promesse = "sous 24 heures ouvrées";
+    // MIS À JOUR le 2026-12-04 avec la promesse : ni « deux heures » ni
+    // « 24 heures ouvrées », Eliott dit qu'il répond vite, sans délai chiffré.
+    const promesse = "Je vous réponds vite.";
     expect(html).toContain(promesse);
     expect(texte).toContain(promesse);
   });
@@ -102,7 +102,8 @@ describe("gabarits d'e-mail", () => {
     );
     expect(html).not.toContain("Ce que vous cherchez");
     expect(html).not.toContain("Votre message");
-    expect(html).toContain("sous 24 heures ouvrées");
+    expect(html).toContain("Je vous réponds vite.");
+    expect(html).not.toMatch(/24\s?h|heures ouvrées/u);
   });
 
   it("la version texte existe et n'est jamais vide", () => {

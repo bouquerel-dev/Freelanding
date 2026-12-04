@@ -221,10 +221,10 @@ export const siteConfig: SiteConfig = {
   // libellé peut alors reprendre la marque `{mois}`, substituée au rendu par le
   // mois réel avec bascule le 20 (voir `@/lib/availability-month`).
   availability: {
-    label: "RÉPONSE SOUS 24 HEURES OUVRÉES",
-    // Le délai en blanc plein, l'annonce en gris : même partage que le mois
-    // dans l'ancien libellé, c'est le chiffre qui porte l'information.
-    labelHighlights: ["24 HEURES OUVRÉES"],
+    label: "RÉPONSE RAPIDE À CHAQUE MESSAGE",
+    // « Rapide » en blanc plein, le reste en gris. Plus de délai chiffré depuis
+    // le 2026-12-04 (Eliott : « on pourrait me le reprocher »).
+    labelHighlights: ["RAPIDE"],
   },
   // Titres des deux colonnes du pied de page (habillage, pas de l'éditorial).
   footerColumnLabels: { contact: "Contact", navigation: "Navigation" },

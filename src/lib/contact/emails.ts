@@ -31,13 +31,14 @@ import {
  * l'argument de vente principal.
  *
  * « SOUVENT SOUS DEUX HEURES » A ÉTÉ RETIRÉ le 2026-08-31. Les deux heures
- * étaient écrites à trois endroits du site et Eliott les a supprimées : son
- * engagement est une réponse sous 24 heures ouvrées, point. Cet accusé de
+ * étaient écrites à trois endroits du site et Eliott les a supprimées. Les
+ * 24 heures ouvrées ont suivi le 2026-12-04 : réactif, sans délai chiffré
+ * qu'on pourrait lui reprocher. Cet accusé de
  * réception est le seul texte que le prospect garde par écrit dans sa boîte :
  * c'est exactement la phrase qu'il ressortirait.
  */
 export const PROMESSE_DELAI =
-  "Je vous réponds sous 24 heures ouvrées.";
+  "Je vous réponds vite.";
 
 export interface MessageCompose {
   readonly sujet: string;

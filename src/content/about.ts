@@ -14,14 +14,19 @@ import { services } from "@/content/services";
  * projet à la fois » et l'échéancier de paiement ne donnaient aucune raison
  * de lui faire confiance. Chaque chiffre dit maintenant ce que le client y
  * gagne, et chacun se vérifie : le résultat Würth (`stats.ts`), la cession
- * des droits et l'absence d'abonnement (CGV, `offre.ts`), le délai de réponse
- * (`site.ts`).
+ * des droits (CGV, `offre.ts`).
+ *
+ * LE 2026-12-04, « 0 € D'ABONNEMENT » ET « 24 H » SORTENT. Eliott : « 0
+ * abonnement est faux, je facture de la maintenance et gestion en
+ * récurrence », et un délai chiffré « on pourrait me le reprocher ». Les
+ * remplacent les deux chiffres publics de l'accueil (`stats.ts`), avec leur
+ * source dans le libellé, puisque cette grille n'a pas de ligne de source.
  */
 const aboutStats = [
   { value: "92 %", label: "D’erreurs en moins sur un parcours d’inscription refait chez Würth France" },
   { value: "100 %", label: "Du code, des accès et des données à votre nom" },
-  { value: "0 €", label: "D’abonnement imposé pour utiliser ce que je livre" },
-  { value: "24h", label: "Pour répondre à chaque message, en heures ouvrées" },
+  { value: "3x", label: "Plus de demandes pour un site rapide, à 1 s plutôt qu’à 5 (Portent, 2022)" },
+  { value: "+34 %", label: "De productivité pour les débutants avec un assistant IA (Stanford et MIT, 2023)" },
 ] as const;
 
 /**

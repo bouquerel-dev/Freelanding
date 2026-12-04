@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { homeContent } from "@/content/home";
 import { faqItems } from "@/content/faq";
 import { siteConfig } from "@/content/site";
+import { aboutContent } from "@/content/about";
+import { PROMESSE_DELAI } from "@/lib/contact/emails";
 import { WhyUsSection } from "../WhyUsSection";
 import { FaqSection } from "../FaqSection";
 import { TitreLarge } from "../demi/TitreDemi";
@@ -105,6 +107,16 @@ describe("Votre projet n'attend personne, variantes", () => {
   it("aucun délai de réponse chiffré : ni dans les chiffres, ni dans l'appui, ni au pied de page", () => {
     const textes = [numbers.intro, ...numbers.stats.flatMap((s) => [s.value, s.label]), siteConfig.contact.responseTime];
     for (const texte of textes) expect(texte ?? "").not.toMatch(/24\s?h|heures ouvrées/u);
+  });
+
+  it("aucun délai chiffré ailleurs non plus : disponibilité, À propos, accusé de réception", () => {
+    const textes = [
+      siteConfig.availability.label,
+      ...(siteConfig.availability.labelHighlights ?? []),
+      ...aboutContent.stats.flatMap((s) => [s.value, s.label]),
+      PROMESSE_DELAI,
+    ];
+    for (const texte of textes) expect(texte).not.toMatch(/24\s?h|heures ouvrées|abonnement/iu);
   });
 
   it("un chiffre public cite sa source, l'engagement n'en porte pas", () => {

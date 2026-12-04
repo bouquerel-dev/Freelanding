@@ -38,13 +38,14 @@ export const NOM_CHAMP_PIEGE = "referenceInterne";
 
 /* « SOUVENT SOUS DEUX HEURES » A ÉTÉ RETIRÉ le 2026-08-31, ici comme dans
    l'accusé de réception (`src/lib/contact/emails.ts`) et partout sur le site.
-   Eliott a supprimé la promesse des deux heures : l'engagement tenu est une
-   réponse à chaque message sous 24 heures ouvrées. */
+   Eliott a supprimé la promesse des deux heures. LES 24 HEURES OUVRÉES ONT
+   SUIVI le 2026-12-04 : « faut dire qu'on est réactif, mais donne pas de
+   statistiques […] on pourrait me le reprocher ». */
 const MESSAGES_SUCCES: Record<IntentionFormulaire, string> = {
   projet:
-    "Message envoyé. Un accusé de réception vient de partir vers votre boîte : je vous réponds sous 24 heures ouvrées.",
+    "Message envoyé. Un accusé de réception vient de partir vers votre boîte : je vous réponds vite.",
   footer:
-    "Message envoyé. Un accusé de réception vient de partir vers votre boîte : je vous réponds sous 24 heures ouvrées.",
+    "Message envoyé. Un accusé de réception vient de partir vers votre boîte : je vous réponds vite.",
 };
 
 const MESSAGE_RESEAU =
