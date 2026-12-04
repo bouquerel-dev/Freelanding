@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { duree, homeContent } from "./home.ts";
 import { siteConfig } from "./site.ts";
 import { uiLabels } from "./ui.ts";
-import { euros, repereAgenceLogiciel, SUR_DEVIS } from "./offre.ts";
 
 /**
  * L'ACCUEIL, ce que la relecture d'écran ne garde pas.
@@ -27,8 +26,8 @@ describe("accueil", () => {
       "works",
       "whyUs",
       "numbers",
-      "faq",
       "articles",
+      "faq",
     ]);
     expect(new Set(ordre).size).toBe(ordre.length);
     // « works » se rend depuis `featuredWorkSlugs`, « schema » depuis `schema.ts`.
@@ -57,12 +56,14 @@ describe("accueil", () => {
     expect(homeContent.logoBand?.title).toBeUndefined();
   });
 
-  test("l'aplat vert des chiffres coupe les sections claires du bas de page", () => {
-    // Décision d'Eliott du 2026-11-02 : « Pourquoi moi », la FAQ et les articles
-    // sont clairs ; les chiffres, en aplat vert, s'intercalent.
+  test("l'aplat vert des chiffres s'intercale entre deux sections noires, la FAQ ferme la page", () => {
+    // Demande d'Eliott du 2026-12-04 : fonds variés, un seul aplat vert en
+    // fin de page. Noir (« Pourquoi moi »), volt, noir (actualités), papier
+    // (FAQ), puis le formulaire du pied de page.
     const chiffres = ordre.indexOf("numbers");
     expect(ordre[chiffres - 1]).toBe("whyUs");
-    expect(ordre[chiffres + 1]).toBe("faq");
+    expect(ordre[chiffres + 1]).toBe("articles");
+    expect(ordre.at(-1)).toBe("faq");
   });
 
   test("les offres ne sont pas redites sous le héros, chacune a sa section", () => {

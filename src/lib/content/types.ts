@@ -560,6 +560,8 @@ export interface Stat {
   format?: "integer" | "decimal";
   /** Expressions du label mises en emphase (blanc plein sur fond blanc 70 %). */
   highlights?: string[];
+  /** Source publique du chiffre, affichée en petit sous son libellé. */
+  source?: string;
 }
 
 export interface FaqItem {
@@ -729,6 +731,8 @@ export interface StatsSection {
   stats: Stat[];
   /** Témoignage intégré à la section (référencé depuis testimonials.ts). */
   testimonial?: Testimonial;
+  /** Repères des petits schémas sous les chiffres (accueil, 2026-12-04). */
+  reperes?: { rapide: string; lent: string; sans: string; avec: string };
   /** CTA de la section (« Our Reviews », « Start a Project »…). */
   ctas?: Link[];
 }
@@ -745,6 +749,18 @@ export interface PointPourquoi {
  */
 export interface WhyUsSection extends StatsSection {
   points: readonly PointPourquoi[];
+  /**
+   * La semaine de bureau de la section sur l'accueil (2026-12-04) : cinq
+   * jours où le sale boulot (`taches`) fond au défilement et rend la place au
+   * temps passé avec les clients. Différent du schéma « De la demande au
+   * résultat » du haut de page, demande d'Eliott.
+   */
+  semaine?: {
+    etats: readonly [string, string];
+    jours: readonly string[];
+    taches: readonly [string, string, string];
+    legende: { boulot: string; validation: string; clients: string };
+  };
 }
 
 /**

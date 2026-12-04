@@ -28,8 +28,7 @@ import type { NoeudSchema, SchemaContent } from "@/content/schema";
 
 const PAS_MS = 1400;
 /** Colonne d'entrées ou de sorties : une liste groupée sur téléphone, des cartes séparées sur ordinateur. */
-const COLONNE =
-  "grid divide-y divide-white/[0.07] overflow-hidden rounded-card border border-white/10 bg-surface-1 desktop:gap-[8px] desktop:divide-y-0 desktop:overflow-visible desktop:rounded-none desktop:border-0 desktop:bg-transparent";
+const COLONNE = "grid gap-[2px] desktop:gap-[8px]";
 /** Durée de la cascade d'entrée : dernier décalage (680 ms) plus l'animation (760 ms). */
 const CASCADE_MS = 1500;
 
@@ -59,13 +58,13 @@ function Noeud({
     <div
       data-noeud
       style={delai(260 + ordre * 60)}
-      className={`schema-entree relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center desktop:grid-cols-[auto_minmax(0,1fr)] gap-x-[12px] px-[14px] py-[6px] text-left transition-colors duration-300 desktop:gap-x-[10px] desktop:rounded-control desktop:border desktop:bg-surface-1 desktop:px-[12px] desktop:py-[8px] ${
+      className={`schema-entree relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center desktop:grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] rounded-[10px] py-[7px] pr-[10px] text-left transition-colors duration-300 desktop:gap-x-[10px] desktop:rounded-control desktop:border desktop:bg-surface-1 desktop:px-[12px] desktop:py-[8px] ${
         actif ? "bg-accent/[0.06] desktop:border-accent/70" : entre ? "bg-white/[0.035] desktop:bg-surface-1 desktop:border-white/10" : "desktop:border-white/10"
       }`}
     >
       <span
         aria-hidden
-        className={`row-span-2 grid h-[26px] w-[26px] place-items-center desktop:h-[30px] desktop:w-[30px] rounded-[9px] border text-[13px] transition-colors duration-300 ${
+        className={`row-span-2 grid h-[26px] w-[26px] place-items-center bg-background desktop:h-[30px] desktop:w-[30px] desktop:bg-transparent rounded-[9px] border text-[13px] transition-colors duration-300 ${
           actif || entre
             ? "border-accent/60 text-accent desktop:border-white/10 desktop:text-foreground-60"
             : "border-white/10 text-foreground-60"
@@ -88,21 +87,20 @@ function Noeud({
   );
 }
 
-/** Sur téléphone, le fil qui descend d'un bloc au suivant. */
+/**
+ * Sur téléphone (2026-12-04, demande d'Eliott : « la version mobile n'est pas
+ * top ») : plus de listes en cartes reliées par un chevron, mais une ligne de
+ * plan. Un fil vertical court le long des icônes, du premier canal à la
+ * dernière sortie, et une impulsion volt le descend ; le logiciel est une
+ * station sur ce fil. L'espace entre deux blocs laisse le fil continuer.
+ */
 function Descente() {
-  return (
-    <div aria-hidden className="flex flex-col items-center py-[2px] desktop:hidden">
-      <span className="schema-descente h-[12px] w-px" />
-      <svg width="10" height="6" viewBox="0 0 10 6" className="text-accent/70">
-        <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-  );
+  return <div aria-hidden className="h-[18px] desktop:hidden" />;
 }
 
-/** Titre d'une colonne, lu seulement sur téléphone. */
+/** Titre d'une colonne, lu seulement sur téléphone, calé à droite du fil. */
 function TitreColonne({ children }: { children: string }) {
-  return <p className="m-0 mb-[6px] px-[2px] font-mono text-[11px] uppercase text-foreground-60 desktop:hidden">{children}</p>;
+  return <p className="m-0 mb-[4px] pl-[40px] font-mono text-[11px] uppercase text-foreground-60 desktop:hidden">{children}</p>;
 }
 
 export function SchemaSection({ schema }: { schema: SchemaContent }) {
@@ -250,6 +248,7 @@ export function SchemaSection({ schema }: { schema: SchemaContent }) {
             ))}
           </svg>
           <div className="relative grid desktop:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] desktop:items-center desktop:gap-[72px]">
+            <span aria-hidden className="schema-rail pointer-events-none absolute bottom-[20px] left-[12.5px] top-[36px] w-px desktop:hidden" />
             <div>
               <TitreColonne>{schema.arrive}</TitreColonne>
               <div data-colonne="entrees" className={COLONNE}>
@@ -259,7 +258,8 @@ export function SchemaSection({ schema }: { schema: SchemaContent }) {
               </div>
             </div>
             <Descente />
-            <div ref={coeur} style={delai(380)} className="schema-entree rounded-card border border-accent/45 bg-surface-2 p-[12px] desktop:p-[16px]">
+            <div ref={coeur} style={delai(380)} className="schema-entree relative ml-[40px] rounded-card border border-accent/45 bg-surface-2 p-[12px] desktop:ml-0 desktop:p-[16px]">
+              <span aria-hidden className="absolute left-[-32.5px] top-[18px] h-[13px] w-[13px] rounded-[4px] bg-accent shadow-[0_0_0_4px_var(--background),0_0_18px_rgba(200,242,74,0.55)] desktop:hidden" />
               <div className="flex items-center justify-between">
                 <span className="text-[16px] font-semibold tracking-[-0.02em] text-foreground">{m.coeur}</span>
                 <span className="flex items-center gap-[6px] font-mono text-[10px] uppercase text-accent">
@@ -294,9 +294,9 @@ export function SchemaSection({ schema }: { schema: SchemaContent }) {
               </div>
             </div>
           </div>
-          <div className="relative mt-[12px] flex flex-col gap-[4px] border-t border-white/10 pt-[10px] font-mono desktop:mt-[14px] desktop:gap-[6px] desktop:border-0 desktop:pt-0 text-[10px] uppercase text-foreground-60 tablet:flex-row tablet:items-center tablet:justify-between">
-            <span className="flex items-center gap-[6px]">
-              <span aria-hidden className="h-[6px] w-[6px] rounded-full bg-accent" />
+          <div className="relative mt-[14px] flex flex-col gap-[8px] border-t border-white/10 pt-[12px] font-mono leading-[1.5] desktop:mt-[14px] desktop:gap-[6px] desktop:border-0 desktop:pt-0 text-[10px] uppercase text-foreground-60 tablet:flex-row tablet:items-center tablet:justify-between">
+            <span className="flex items-start gap-[8px] tablet:items-center">
+              <span aria-hidden className="mt-[5px] h-[6px] w-[6px] shrink-0 rounded-full bg-accent tablet:mt-0" />
               {m.journal}
             </span>
             <span className="flex flex-wrap items-center gap-x-[16px] gap-y-[6px]">

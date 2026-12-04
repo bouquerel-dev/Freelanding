@@ -95,7 +95,7 @@ export const siteConfig: SiteConfig = {
     // lisait comme du remplissage pour Google. Elles restent reliées depuis leur
     // pilier (`lienLocalParPrestation`) et entre elles.
     responseTime:
-      "Je réponds à chaque message sous 24 heures ouvrées.",
+      "Je réponds vite à chaque message.",
     responseTimeLabel: "Délai de réponse",
     localTimeLabel: "Heure locale",
     timezone: "Europe/Paris",
@@ -211,8 +211,8 @@ export const siteConfig: SiteConfig = {
   // ne dit pas ce qu'on lui ferait dire.
   //
   // CE QUI LA REMPLACE est déjà écrit ailleurs sur le site et ne dépend que
-  // d'Eliott : `contact.availability` (« Je réponds à chaque message sous
-  // 24 heures ouvrées ») et la statistique « 24h » de `about.ts`. C'est une
+  // d'Eliott : `contact.availability` (« Je réponds vite à chaque message »,
+  // sans délai chiffré depuis le 2026-12-04 : « on pourrait me le reprocher »). C'est une
   // promesse qu'il tient, pas une mesure qu'il ne prend pas.
   //
   // POUR LA RALLUMER : rendre `slotsLeft` et `totalSlots` à cet objet. Le type,
@@ -221,10 +221,10 @@ export const siteConfig: SiteConfig = {
   // libellé peut alors reprendre la marque `{mois}`, substituée au rendu par le
   // mois réel avec bascule le 20 (voir `@/lib/availability-month`).
   availability: {
-    label: "RÉPONSE SOUS 24 HEURES OUVRÉES",
-    // Le délai en blanc plein, l'annonce en gris : même partage que le mois
-    // dans l'ancien libellé, c'est le chiffre qui porte l'information.
-    labelHighlights: ["24 HEURES OUVRÉES"],
+    label: "RÉPONSE RAPIDE À CHAQUE MESSAGE",
+    // « Rapide » en blanc plein, le reste en gris. Plus de délai chiffré depuis
+    // le 2026-12-04 (Eliott : « on pourrait me le reprocher »).
+    labelHighlights: ["RAPIDE"],
   },
   // Titres des deux colonnes du pied de page (habillage, pas de l'éditorial).
   footerColumnLabels: { contact: "Contact", navigation: "Navigation" },

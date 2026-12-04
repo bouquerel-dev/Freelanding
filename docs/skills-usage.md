@@ -675,3 +675,25 @@ Captures : `docs/captures/2026-11-27-moi-court/` (`avant-*` = en ligne après #1
 | visiteurs · verdict élément par élément | 17 dirigeants sur 28 trouvent la section trop longue ; enfance, troisième, lycée et stage d'agence coupés ou ignorés | Prologue retiré, lycée et Mediapilote hors de l'accueil (`accueil: false`, gardés sur /a-propos) |
 | visiteurs · ce qui fait appeler | Phrase de méthode gardée par 26 sur 28, Würth 21, Indépendant 23, MECA 17 | Phrase de méthode sous le titre ; expérience en tête, de la plus récente à la plus ancienne |
 | impeccable · distill | Section de 1 138 px à 1440, 2 350 px sur mobile | 840 px et 1 340 px : expérience en grille de deux, formation en lignes courtes sans récit |
+
+### Fin de l'accueil en schéma, 2026-12-04
+
+Demande d'Eliott : fin de page moins linéaire, plus schématique, fonds variés (un seul aplat vert), plus compacte, plus de bouton « Réserver un créneau » à côté du formulaire, menu flottant en haut à droite sur ordinateur, effets Lenis et GSAP. Captures : `docs/captures/2026-12-04-fin-accueil/` (`avant-apres-ordinateur` : production à gauche, rendu livré à droite ; `etape1-premier-jet` ; `apres-telephone` ; `menu-haut-droite`).
+
+| Skill · règle | Constat sur le rendu | Ce qui a changé |
+|---|---|---|
+| taste-skill · diagram cards (une entrée, un cœur, des voies, impulsions) | Quatre sections de suite sur le même gabarit titre épinglé à gauche, liste à droite | « L'IA fait le sale boulot » en schéma sur fond noir et trame de plan : entrées, logiciel + IA, sorties, reliées par des faisceaux (motif Animated Beam de Magic UI, refait sans dépendance), impulsion volt en boucle, en pause hors écran |
+| taste-skill · une rangée, pas une colonne de cartes | Chiffres et articles empilés verticalement | Chiffres en trois cases à filets avec un dessin chacun (file, règle 0-24 h, barres avant/après) ; articles en rangée de quatre cartes, défilement latéral sur téléphone |
+| taste-skill · jamais de parallaxe sur du texte | Effets GSAP à placer | GSAP ScrollTrigger seulement sur les traits, les dessins et les vignettes ; les textes gardent leur apparition existante |
+| impeccable · rythme des fonds | Papier, volt, papier, volt, noir | Noir, volt, noir, papier, noir ; l'ordre articles puis FAQ mène les dernières questions droit au formulaire |
+| impeccable · distill | Fin de page de 4 710 px à 1440 | 3 850 px à 1440 (FAQ en deux colonnes, titres sur deux lignes, marges resserrées) |
+| Relecture d'Eliott · pas de répétition | Le schéma entrées, cœur, sorties de « L'IA fait le sale boulot » redisait « De la demande au résultat » du haut de page | Remplacé par une semaine de bureau en barres : les tâches hachurées fondent au défilement jusqu'au trait « vous validez », le volt du temps client reprend la place |
+| Relecture d'Eliott · mobile de « De la demande au résultat » | Listes en cartes reliées par un chevron, lecture de formulaire | Ligne de plan : un fil vertical le long des icônes, impulsion volt qui descend, le logiciel en station sur le fil |
+
+### Retour d'Eliott sur les chiffres, 2026-12-04
+
+| Règle | Effet | Preuve |
+|---|---|---|
+| Copy : pas de chiffre qu'on pourrait reprocher (Eliott) | « 1 projet à la fois », « 24 h » et « −92 % Würth » sortent ; plus aucun délai chiffré au pied de page ni sur la page contact | `fin-accueil.test.mjs`, « aucun délai de réponse chiffré » |
+| Un chiffre public cite sa source (taste-skill, copy.md) | ×3 demandes (Portent 2022) et +34 % (Stanford et MIT, NBER 2023), source en petit sous le libellé ; « 100 % de clarté » reste un engagement, sans source | captures `stats3b-desk.png`, `stats3b-mob.png` |
+| Un dessin par chiffre, joué au défilement (emil-design-eng) | barres de chargement 1 s / 5 s, six feuilles qui se rangent en tableau, barre IA qui gagne 34 % ; état final sans JavaScript et en mouvement réduit | `fin-mouvement.dom.test.mjs` |

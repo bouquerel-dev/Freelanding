@@ -14,7 +14,7 @@ import { FaqSection } from "./FaqSection";
 let restaurer;
 let racine;
 
-async function monter() {
+async function monter(props = {}) {
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
   const w = dom.window;
   const precedent = {
@@ -42,7 +42,7 @@ async function monter() {
   w.document.body.appendChild(hote);
   racine = createRoot(hote);
   await act(async () => {
-    racine.render(createElement(FaqSection, { faq: faqItems }));
+    racine.render(createElement(FaqSection, { faq: faqItems, ...props }));
   });
   return hote;
 }
@@ -64,5 +64,17 @@ describe("FaqSection, accordéon", () => {
     expect(premiere.getAttribute("aria-expanded")).toBe("true");
     await act(async () => seconde.click());
     expect(seconde.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("en grille, ouvre une question de la seconde colonne sans fermer la première", async () => {
+    const hote = await monter({ disposition: "grille" });
+    const boutons = [...hote.querySelectorAll("button[aria-expanded]")];
+    expect(boutons).toHaveLength(faqItems.length);
+    const derniere = boutons.at(-1);
+    expect(boutons[0].getAttribute("aria-expanded")).toBe("true");
+    expect(derniere.getAttribute("aria-expanded")).toBe("false");
+    await act(async () => derniere.click());
+    expect(derniere.getAttribute("aria-expanded")).toBe("true");
+    expect(boutons[0].getAttribute("aria-expanded")).toBe("true");
   });
 });

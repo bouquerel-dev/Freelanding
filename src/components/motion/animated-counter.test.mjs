@@ -1,4 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AnimatedCounter } from "./AnimatedCounter";
 import {
   formatCounterValue,
   nextCounterValue,
@@ -33,5 +36,16 @@ describe("AnimatedCounter value logic", () => {
   test("formats integers and decimals like the source Counter", () => {
     expect(formatCounterValue(60, 0)).toBe("60");
     expect(formatCounterValue(1.4, 1)).toBe("1.4");
+  });
+});
+
+describe("AnimatedCounter, signe d'un gain", () => {
+  test("« +34 % » garde son signe plus à l'affichage", () => {
+    const html = renderToStaticMarkup(createElement(AnimatedCounter, { value: "+34\u00a0%" }));
+    expect(html).toMatch(/<span aria-hidden="true">\+<\/span><span aria-hidden="true">34<\/span>/);
+  });
+
+  test("une valeur sans signe n'en reçoit pas", () => {
+    expect(renderToStaticMarkup(createElement(AnimatedCounter, { value: "92 %" }))).not.toContain(">+<");
   });
 });

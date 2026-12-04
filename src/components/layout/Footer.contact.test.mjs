@@ -35,11 +35,14 @@ afterEach(() => {
 const rendre = async (props) => renderToStaticMarkup(await Footer(props));
 
 describe("Footer condensé", () => {
-  it("rend le titre en lignes, le numéro, l'adresse, la zone et le bouton créneau", async () => {
+  it("rend le titre en lignes, le numéro, l'adresse et la zone, sans bouton créneau", async () => {
     const html = await rendre();
     expect(html).toContain("Parlons de");
     expect(html).toContain(`href="tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}"`);
-    expect(html).toContain('href="#rendez-vous"');
+    // Le formulaire de réservation est à côté : plus de bouton qui y renvoie
+    // (demande d'Eliott du 2026-12-04). L'ancre reste pour les autres pages.
+    expect(html).not.toContain('href="#rendez-vous"');
+    expect(html).toContain('id="rendez-vous"');
     expect(html).toContain(siteConfig.contact.address);
   });
 
@@ -68,8 +71,8 @@ describe("Footer condensé", () => {
     process.env.RDV_TOKEN = "jeton-de-test";
     const connu = await rendre({ sujetRendezVous: "logiciel" });
     const inconnu = await rendre({ sujetRendezVous: "inconnu" });
-    expect(connu).toContain('href="#rendez-vous"');
-    expect(inconnu).toContain('href="#rendez-vous"');
+    expect(connu).toContain('id="rendez-vous"');
+    expect(inconnu).toContain('id="rendez-vous"');
   });
 });
 

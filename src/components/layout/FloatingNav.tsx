@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "motion/react";
 import { BoutonAppel } from "@/components/ui/BoutonAppel";
 /* Ce panneau est en `position: fixed` : ses liens ne quittent JAMAIS la fenêtre,
@@ -29,6 +29,26 @@ const REVEAL_SCROLL_PX = 2;
  * champ, ce qui suffit à la masquer sans toucher à l'opacité.
  */
 const REVEAL_Y = 70;
+
+/**
+ * ORDINATEUR : LE MENU FLOTTE EN HAUT À DROITE (2026-12-04, demande d'Eliott :
+ * « c'est dans les habitudes des utilisateurs, ce sera plus fiable »). Dès
+ * 1200 px, la pastille vient se poser en haut à droite une fois l'en-tête
+ * sorti de l'écran, repart quand on remonte en haut de page, et le panneau
+ * s'ouvre vers le bas depuis elle. Sous 1200 px, rien ne change : pastille
+ * centrée en bas, panneau qui monte.
+ */
+const REQUETE_HAUT = "(min-width: 1200px)";
+/** Défilement à partir duquel la pastille du haut paraît : l'en-tête est sorti. */
+const SEUIL_HAUT_PX = 140;
+
+function abonnerHaut(rappel: () => void) {
+  const mq = window.matchMedia(REQUETE_HAUT);
+  mq.addEventListener("change", rappel);
+  return () => mq.removeEventListener("change", rappel);
+}
+const lireHaut = () => window.matchMedia(REQUETE_HAUT).matches;
+const lireHautServeur = () => false;
 
 /**
  * FloatingNav — port FIDÈLE du menu flottant du gabarit Framer d'origine
@@ -189,7 +209,29 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [revealed]);
 
-  const shown = revealed;
+  const enHaut = useSyncExternalStore(abonnerHaut, lireHaut, lireHautServeur);
+  const [sousEnTete, setSousEnTete] = useState(false);
+  // Au clavier, la pastille paraît aussi en haut de page dès qu'elle a le focus.
+  const [focusHaut, setFocusHaut] = useState(false);
+  useEffect(() => {
+    if (!enHaut) return;
+    const onScroll = () => setSousEnTete(window.scrollY > SEUIL_HAUT_PX);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [enHaut]);
+
+  const shown = enHaut ? sousEnTete || open || focusHaut : revealed;
+
+  // Avant l'hydratation, `enHaut` vaut le repli serveur (faux) : sur
+  // ordinateur, la pastille serait posée en haut à droite à y = +70, donc
+  // visible, puis remonterait. Elle reste transparente dès 1200 px et rejoint
+  // sa place sans animation tant que la première image n'est pas passée.
+  const [pret, setPret] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setPret(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Fermeture Échap.
   useEffect(() => {
@@ -276,7 +318,7 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
        * signalé. L'opacité du fond règle ça sans la déplacer (voir la pastille
        * plus bas).
        */
-      className="pointer-events-none fixed inset-0 z-[9] flex flex-col items-center justify-end p-[20px]"
+      className="pointer-events-none fixed inset-0 z-[9] flex flex-col items-center justify-end p-[20px] desktop:items-end desktop:justify-start desktop:p-[24px]"
     >
       {/* framer-o5yu5p : voile plein écran — ferme au clic hors menu.
           MESURÉ sur le live dans un Chrome réel : `rgba(18,18,18,0.3)`, opacité
@@ -308,10 +350,10 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           exponentielle de constante de temps ~86 ms (ratio ~0,82 toutes les 17 ms),
           95 % à ~300 ms, fin ~550 ms. `bounce: 0` supprime tout rebond. */}
       <motion.div
-        className="relative flex flex-col items-center"
+        className={`relative flex flex-col items-center desktop:items-end ${pret ? "" : "desktop:opacity-0"}`}
         initial={false}
-        animate={{ y: shown ? 0 : REVEAL_Y }}
-        transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }}
+        animate={{ y: shown ? 0 : enHaut ? -(REVEAL_Y + 30) : REVEAL_Y }}
+        transition={pret ? { type: "spring", visualDuration: 0.3, bounce: 0 } : { duration: 0 }}
       >
         {/* Panneau (e5omt8) — absolute au-dessus du burger ; anim opacity+scale+translateY. */}
         <div
@@ -320,9 +362,13 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           aria-hidden={!open}
           style={{
             transitionTimingFunction: EASE,
-            transform: open
-              ? "translateX(-50%) scale(1) translateY(0)"
-              : "translateX(-50%) scale(0.9) translateY(20px)",
+            transform: enHaut
+              ? open
+                ? "scale(1) translateY(0)"
+                : "scale(0.94) translateY(-12px)"
+              : open
+                ? "translateX(-50%) scale(1) translateY(0)"
+                : "translateX(-50%) scale(0.9) translateY(20px)",
           }}
           // Origine de l'échelle au CENTRE (défaut), pas en bas. MESURÉ : à
           // `scale(0.9) translateY(20)` la source place le haut du panneau à
@@ -330,7 +376,7 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           // 277,4 — c'est exactement le résultat d'une mise à l'échelle centrée
           // (655,9 - 138,7 + 20). `origin-bottom` le posait à 550,6, soit 13 px
           // trop bas pendant toute l'ouverture.
-          className={`absolute bottom-[70px] left-1/2 w-[min(400px,calc(calc(100vw/var(--zoom-ecran,1))-40px))] overflow-hidden rounded-card bg-[rgba(23,23,23,0.89)] transition-[opacity,transform,backdrop-filter] duration-300 before:pointer-events-none before:absolute before:inset-0 before:z-[2] before:rounded-[inherit] before:border before:border-[rgba(255,255,255,0.1)] before:content-[''] motion-reduce:transition-none ${
+          className={`absolute bottom-[70px] left-1/2 desktop:bottom-auto desktop:left-auto desktop:right-0 desktop:top-[62px] desktop:origin-top-right desktop:shadow-[0_24px_60px_rgba(0,0,0,0.35)] w-[min(400px,calc(calc(100vw/var(--zoom-ecran,1))-40px))] overflow-hidden rounded-card bg-[rgba(23,23,23,0.89)] transition-[opacity,transform,backdrop-filter] duration-300 before:pointer-events-none before:absolute before:inset-0 before:z-[2] before:rounded-[inherit] before:border before:border-[rgba(255,255,255,0.1)] before:content-[''] motion-reduce:transition-none ${
             open
               ? "pointer-events-auto opacity-100 [backdrop-filter:blur(9px)]"
               : "pointer-events-none opacity-0 [backdrop-filter:blur(0px)]"
@@ -436,12 +482,16 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
           // moyen de savoir où on était. Le focus le révèle donc, exactement
           // comme le ferait un premier geste de défilement. Aucun changement
           // pour la souris, donc aucune perte de fidélité.
-          onFocus={() => setRevealed(true)}
+          onFocus={() => {
+            setRevealed(true);
+            setFocusHaut(true);
+          }}
+          onBlur={() => setFocusHaut(false)}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           aria-controls={PANEL_ID}
           // Focus : voir `src/app/focus.css` (source de vérité unique).
-          className="group pointer-events-auto relative flex h-[50px] w-[50px] flex-none items-center justify-center rounded-control border border-[rgba(255,255,255,0.1)]"
+          className="group pointer-events-auto relative flex h-[50px] w-[50px] flex-none items-center justify-center rounded-control border border-[rgba(255,255,255,0.1)] desktop:w-auto desktop:gap-[12px] desktop:px-[18px] desktop:shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
         >
           {/* Fond de la pastille : s'assombrit au survol, de rgba(23,23,23,0.8) à
               rgba(20,20,20,0.8) (mesuré sur le live — très subtil, 3/255). */}
@@ -465,6 +515,9 @@ export function FloatingNav({ site }: { site: SiteConfig }) {
              */
             className="absolute inset-[1px] rounded-[11px] bg-[rgba(23,23,23,0.96)] transition-colors duration-[385ms] [backdrop-filter:blur(8px)] group-hover:bg-[rgba(20,20,20,0.96)] motion-reduce:transition-none"
           />
+          <span aria-hidden className="relative z-[1] hidden text-[12px] font-semibold uppercase leading-[1.2] tracking-[-0.01em] text-foreground desktop:inline">
+            {uiLabels.chrome.menuColumnLabel}
+          </span>
           <span className="relative z-[1] flex items-center justify-center">
             <BurgerIcon open={open} />
           </span>
