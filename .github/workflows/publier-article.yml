@@ -43,6 +43,8 @@ jobs:
       - name: Publier
         env:
           COCKPIT_AGENT_TOKEN: ${{ secrets.COCKPIT_BLOG_TOKEN }}
+          # Lit l'état du déploiement et relance sans cache (droits read + deploy) ; absent, la page seule fait foi.
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
           git config user.name "github-actions[bot]"

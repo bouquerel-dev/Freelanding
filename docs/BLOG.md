@@ -69,10 +69,16 @@ Mac dort. Il lance
    au plus, un relevé toutes les 10 secondes), puis marque l'article « Publié »
    au cockpit avec son adresse, et le signale à IndexNow. Une exécution qui
    publie aussi une page attend les deux adresses dans ces mêmes 20 minutes.
+   À chaque relevé, il lit aussi le déploiement Coolify du commit poussé : en
+   échec, l'attente s'arrête aussitôt avec la cause ; une erreur d'intégrité de
+   paquet (cache de build corrompu) est d'abord relancée une fois sans cache.
 
-Il faut au dépôt un seul secret, `COCKPIT_BLOG_TOKEN` : le jeton `blog` du
+Il faut au dépôt le secret `COCKPIT_BLOG_TOKEN` : le jeton `blog` du
 cockpit, limité à deux routes (`GET /api/agents/articles`,
 `POST /api/agents/articles/:id/publication`). Il ne lit ni mails ni messages.
+Le secret `COOLIFY_TOKEN` (jeton API Coolify, droits `read` et `deploy`)
+permet de lire le déploiement et de le relancer ; sans lui, seule la page fait
+foi et l'attente va jusqu'aux 20 minutes.
 
 ### Quand ça échoue
 

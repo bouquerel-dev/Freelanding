@@ -86,8 +86,24 @@ export interface Outils {
   enLigne(url: string): Promise<boolean>;
   indexNow(url: string): Promise<string>;
   attendre(ms: number): Promise<void>;
+  /** L'API Coolify du site ; null sans jeton : l'attente ne lit alors que la page. */
+  coolify: Coolify | null;
   maintenant(): Date;
   journal(message: string): void;
+}
+
+/** Le dernier déploiement Coolify d'un commit. `cause` : les lignes d'erreur de son journal. */
+export interface Deploiement {
+  uuid: string;
+  etat: "en-cours" | "fini" | "echec";
+  cause: string;
+}
+
+export interface Coolify {
+  /** Le déploiement le plus récent du commit, ou null s'il n'est pas encore lancé. */
+  deploiement(commit: string): Promise<Deploiement | null>;
+  /** Relance le déploiement de l'application sans cache de build. */
+  relancerSansCache(): Promise<void>;
 }
 
 /** Ce qu'une exécution a fait pour une nature. */
@@ -299,26 +315,66 @@ async function envoyer(o: Outils, { a, url, message, preparer }: Envoi, ignores:
   return { etat: "echec", motif: refus, ignores };
 }
 
-/** Les adresses qui répondent. Au plus 20 minutes pour les deux : leurs déploiements se suivent. */
-async function attendreEnLigne(o: Outils, parties: readonly Partie[]): Promise<ReadonlySet<string>> {
+/** Un paquet corrompu dans le cache de build de Coolify : un build sans cache le retélécharge. */
+const ERREUR_INTEGRITE = /integrity/i;
+
+interface Attente {
+  enLigne: ReadonlySet<string>;
+  /** La cause d'un déploiement Coolify en échec, ou null. */
+  panne: string | null;
+}
+
+/**
+ * Les adresses qui répondent. Au plus 20 minutes pour les deux : leurs déploiements se suivent.
+ * Un déploiement du dernier commit en échec arrête l'attente avec sa cause ; un échec
+ * d'intégrité de paquet se relance d'abord une fois sans cache.
+ */
+async function attendreEnLigne(o: Outils, parties: readonly Partie[]): Promise<Attente> {
   const enLigne = new Set<string>();
-  for (let i = 0; i < RELEVES_DEPLOIEMENT && enLigne.size < parties.length; i++) {
+  if (parties.length === 0) return { enLigne, panne: null };
+  const commit = o.executer("git", ["rev-parse", "HEAD"]).sortie.trim();
+  let relance: string | null = null;
+  for (let i = 0; i < RELEVES_DEPLOIEMENT; i++) {
     for (const { url } of parties) {
       if (!enLigne.has(url) && (await o.enLigne(url))) enLigne.add(url);
     }
-    if (enLigne.size < parties.length) await o.attendre(INTERVALLE_RELEVE);
+    if (enLigne.size === parties.length) break;
+    const d = await lireDeploiement(o, commit);
+    if (d?.etat === "echec" && d.uuid !== relance) {
+      if (relance || !ERREUR_INTEGRITE.test(d.cause)) return { enLigne, panne: d.cause };
+      o.journal(`Déploiement Coolify en échec d'intégrité, relancé une fois sans cache :\n${d.cause}`);
+      try {
+        await o.coolify?.relancerSansCache();
+      } catch (e) {
+        return { enLigne, panne: `${d.cause}\nRelance sans cache refusée : ${texteErreur(e)}` };
+      }
+      relance = d.uuid;
+    }
+    await o.attendre(INTERVALLE_RELEVE);
   }
-  return enLigne;
+  return { enLigne, panne: null };
+}
+
+/** Une API Coolify muette ne change rien : l'attente retombe sur la page seule. */
+async function lireDeploiement(o: Outils, commit: string): Promise<Deploiement | null> {
+  try {
+    return (await o.coolify?.deploiement(commit)) ?? null;
+  } catch (e) {
+    o.journal(`Coolify illisible : ${texteErreur(e)}`);
+    return null;
+  }
 }
 
 /** La page répond : la carte passe à « Publié » et les moteurs sont prévenus. Sinon la carte le dit. */
-async function conclure(o: Outils, v: Volet | Partie, enLigne: ReadonlySet<string>): Promise<Volet> {
+async function conclure(o: Outils, v: Volet | Partie, { enLigne, panne }: Attente): Promise<Volet> {
   if (v.etat !== "partie") return v;
   const { a, url, ignores } = v;
   if (!enLigne.has(url)) {
-    const motif =
-      "Poussé sur le site, mais la page ne répond pas après 20 minutes : le déploiement Coolify est à vérifier. " +
+    const suite =
       "Le site en ligne reste sur sa version précédente ; la publication sera confirmée dès que la page répondra.";
+    const motif = panne
+      ? `Poussé sur le site, mais le déploiement Coolify a échoué :\n${extrait(panne)}\n${suite}`
+      : `Poussé sur le site, mais la page ne répond pas après 20 minutes : le déploiement Coolify est à vérifier. ${suite}`;
     await poserEchec(o, a, motif);
     return { etat: "echec", motif, ignores };
   }
@@ -380,9 +436,9 @@ export async function publierAuto(o: Outils): Promise<Issue> {
   );
 
   const parties = [pourArticle, pourPage].filter((v): v is Partie => v.etat === "partie");
-  const enLigne = await attendreEnLigne(o, parties);
-  const issueArticle = await conclure(o, pourArticle, enLigne);
-  const issuePage = await conclure(o, pourPage, enLigne);
+  const attente = await attendreEnLigne(o, parties);
+  const issueArticle = await conclure(o, pourArticle, attente);
+  const issuePage = await conclure(o, pourPage, attente);
   const rienADire = issuePage.etat === "rien" && issuePage.ignores.length === 0;
   return { ...issueArticle, confirmes, ...(rienADire ? {} : { page: issuePage }) };
 }
@@ -418,6 +474,55 @@ export function clientCockpit(base: string, jeton: string, lire: typeof fetch = 
     async echec(id, motif, emp) {
       const r = await poster(id, { resultat: "echec", motif, empreinte: emp });
       if (!r.ok && r.status !== 409) throw new Error(`Cockpit : ${r.status} sur le motif d'échec de ${id}`);
+    },
+  };
+}
+
+/** L'application Coolify du site (Freelanding). */
+export const COOLIFY_APPLICATION = "a4w8c0c0cwosw0c44gcwwcws";
+
+const ETATS_EN_ECHEC = new Set(["failed", "cancelled-by-user"]);
+
+/** Les lignes d'erreur visibles d'un journal de déploiement Coolify (JSON de `{ output, hidden }`). */
+export function causeDuJournal(logs: unknown): string {
+  let lignes: unknown;
+  try {
+    lignes = typeof logs === "string" ? JSON.parse(logs) : logs;
+  } catch {
+    return "";
+  }
+  if (!Array.isArray(lignes)) return "";
+  const erreurs = lignes
+    .flatMap((l: unknown) => {
+      if (typeof l !== "object" || l === null) return [];
+      const { output, hidden } = l as { output?: unknown; hidden?: unknown };
+      return typeof output === "string" && hidden !== true ? output.split("\n") : [];
+    })
+    .filter((l) => /error|failed/i.test(l));
+  return [...new Set(erreurs.map((l) => l.trim()))].slice(-6).join("\n");
+}
+
+/** Le client de l'API Coolify, sur le déploiement de l'application du site. */
+export function clientCoolify(base: string, jeton: string, application = COOLIFY_APPLICATION, lire: typeof fetch = fetch): Coolify {
+  const headers = { authorization: `Bearer ${jeton}` };
+  return {
+    async deploiement(commit) {
+      const r = await lire(`${base}/api/v1/deployments/applications/${application}?skip=0&take=10`, { headers });
+      if (!r.ok) throw new Error(`Coolify : ${r.status} sur la liste des déploiements`);
+      const corps: unknown = await r.json();
+      const liste = typeof corps === "object" && corps !== null ? (corps as { deployments?: unknown }).deployments : null;
+      if (!Array.isArray(liste)) throw new Error("Coolify : liste des déploiements illisible");
+      const d: unknown = liste.find((x: unknown) => typeof x === "object" && x !== null && (x as { commit?: unknown }).commit === commit);
+      if (!d) return null;
+      const { deployment_uuid, status, logs } = d as { deployment_uuid?: unknown; status?: unknown; logs?: unknown };
+      const statut = String(status);
+      const etat = ETATS_EN_ECHEC.has(statut) ? "echec" : statut === "finished" ? "fini" : "en-cours";
+      const cause = etat === "echec" ? causeDuJournal(logs) || `Déploiement ${statut}` : "";
+      return { uuid: String(deployment_uuid), etat, cause };
+    },
+    async relancerSansCache() {
+      const r = await lire(`${base}/api/v1/deploy?uuid=${application}&force=true`, { headers });
+      if (!r.ok) throw new Error(`Coolify : ${r.status} sur la relance`);
     },
   };
 }
