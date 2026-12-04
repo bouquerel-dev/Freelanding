@@ -114,7 +114,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Est-ce que je reste propriétaire de ce que vous construisez ?",
     answer:
-      "Oui, entièrement. Les droits sur le code vous sont cédés au paiement intégral, c’est écrit dans mes conditions générales de vente. Le code vit sur votre dépôt et votre serveur, vos données et votre fichier client restent chez vous, et aucun abonnement n’est nécessaire pour continuer à vous servir de ce que je vous ai livré. Vous n’êtes captif de personne, moi compris : un autre développeur peut reprendre le travail, il est documenté pour ça.",
+      "Oui, entièrement. Les droits sur le code vous sont cédés au paiement intégral, c’est écrit dans mes conditions générales de vente. Le code vit sur votre dépôt et votre serveur, vos données et votre fichier client restent chez vous. Vous n’êtes captif de personne, moi compris : un autre développeur peut reprendre le travail, il est documenté pour ça.",
   },
   {
     question: "J’ai déjà un logiciel. Vous le reprenez ?",
@@ -123,7 +123,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     question: "Que se passe-t-il après la mise en service ?",
-    /* La maintenance se chiffre au devis, comme le projet. */
-    answer: `Je ne disparais pas. Je propose une maintenance mensuelle, chiffrée au devis avec le projet. Elle couvre ce qui existe : mises à jour, sauvegardes vérifiées, corrections. Une fonction nouvelle fait l’objet d’un devis, parce qu’elle n’était pas au cadrage. Ce montant ne bouge que si votre logiciel reçoit beaucoup plus de trafic ou si votre hébergeur augmente ses prix. Il faut alors une machine plus puissante, payée sur votre facture d’hébergement, qui est à votre nom, et un suivi plus large. Je vous préviens avant, avec le nouveau montant et la date, et rien ne change tant que vous n’avez pas dit oui.`,
+    /* La maintenance se chiffre au devis, proposée avec chaque projet et recommandée (Eliott, 2026-12-04). */
+    answer: `Je ne disparais pas. Avec chaque projet, je propose une maintenance mensuelle, chiffrée au devis, et je vous la recommande vivement. Elle couvre ce qui existe : mises à jour, sauvegardes vérifiées, corrections. Une fonction nouvelle fait l’objet d’un devis, parce qu’elle n’était pas au cadrage. Ce montant ne bouge que si votre logiciel reçoit beaucoup plus de trafic ou si votre hébergeur augmente ses prix. Il faut alors une machine plus puissante, payée sur votre facture d’hébergement, qui est à votre nom, et un suivi plus large. Je vous préviens avant, avec le nouveau montant et la date, et rien ne change tant que vous n’avez pas dit oui.`,
   },
 ];
