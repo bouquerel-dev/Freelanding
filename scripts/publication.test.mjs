@@ -6,6 +6,7 @@ import {
   choisir,
   choisirPage,
   clientCockpit,
+  clientCoolify,
   empreinte,
   enEchec,
   entreePage,
@@ -110,6 +111,7 @@ function monde(o) {
     enLigne: async (url) => (o.enLigne ?? (() => false))(url, releves++),
     indexNow: async (url) => `IndexNow ${url}`,
     attendre: async () => undefined,
+    coolify: o.coolify ?? null,
     maintenant: () => o.maintenant ?? JEUDI,
     journal: (m) => traces.push(`journal ${m}`),
   };
@@ -203,6 +205,76 @@ describe("publierAuto : la validation d'Eliott vaut feu vert", () => {
     expect(traces.filter((t) => t.startsWith("publie"))).toEqual([]);
     expect(traces.some((t) => t.startsWith("echec id-lent Poussé sur le site"))).toBe(true);
     expect(RELEVES_DEPLOIEMENT * 10).toBe(1200);
+  });
+});
+
+describe("déploiement Coolify en échec : la cause tout de suite, une relance sans cache si le cache est corrompu", () => {
+  /** Un Coolify qui rend, appel après appel, les déploiements de la liste ; le dernier se répète. */
+  const coolify = (traces, suite) => {
+    let n = 0;
+    return {
+      deploiement: async (commit) => {
+        traces.push(`coolify ${commit}`);
+        return suite[Math.min(n++, suite.length - 1)];
+      },
+      relancerSansCache: async () => {
+        traces.push("relance sans cache");
+      },
+    };
+  };
+  const INTEGRITE = { uuid: "d1", etat: "echec", cause: "error: Integrity check failed for tarball: typescript" };
+
+  it("échec de build : l'attente s'arrête au premier relevé et la carte porte la cause", async () => {
+    const traces = [];
+    const m = monde({ articles: [article("casse")] });
+    m.outils.coolify = coolify(traces, [{ uuid: "d1", etat: "echec", cause: "Type error: x is not assignable" }]);
+    const issue = await publierAuto(m.outils);
+    expect(issue.etat === "echec" && issue.motif).toContain("le déploiement Coolify a échoué");
+    expect(issue.etat === "echec" && issue.motif).toContain("Type error: x is not assignable");
+    expect(traces).toEqual(["coolify commit-1"]);
+  });
+
+  it("intégrité de paquet : relancé une fois sans cache, puis publié quand la page répond", async () => {
+    const traces = [];
+    const m = monde({ articles: [article("relance")], enLigne: (_url, appel) => appel >= 3 });
+    m.outils.coolify = coolify(traces, [INTEGRITE, INTEGRITE, { uuid: "d2", etat: "en-cours", cause: "" }]);
+    const issue = await publierAuto(m.outils);
+    expect(issue).toMatchObject({ etat: "publie" });
+    expect(traces.filter((t) => t === "relance sans cache")).toHaveLength(1);
+  });
+
+  it("intégrité encore après la relance : échec avec la cause, sans seconde relance", async () => {
+    const traces = [];
+    const m = monde({ articles: [article("deux-fois")] });
+    m.outils.coolify = coolify(traces, [INTEGRITE, { ...INTEGRITE, uuid: "d2" }]);
+    const issue = await publierAuto(m.outils);
+    expect(issue.etat === "echec" && issue.motif).toContain("Integrity check failed");
+    expect(traces.filter((t) => t === "relance sans cache")).toHaveLength(1);
+    expect(traces.filter((t) => t.startsWith("coolify"))).toHaveLength(2);
+  });
+
+  it("le client lit le dernier déploiement du commit et les erreurs visibles de son journal", async () => {
+    const appels = [];
+    const logs = JSON.stringify([
+      { output: "#12 5.320 error: Integrity check failed for tarball: typescript", hidden: false },
+      { output: "secret error", hidden: true },
+      { output: "Building", hidden: false },
+    ]);
+    const lire = async (url) => {
+      appels.push(url);
+      return new Response(
+        JSON.stringify({ deployments: [{ deployment_uuid: "d1", status: "failed", commit: "abc", logs }] }),
+      );
+    };
+    const c = clientCoolify("https://c", "t", "app", lire);
+    expect(await c.deploiement("abc")).toEqual({
+      uuid: "d1",
+      etat: "echec",
+      cause: "#12 5.320 error: Integrity check failed for tarball: typescript",
+    });
+    expect(await c.deploiement("autre")).toBeNull();
+    await c.relancerSansCache();
+    expect(appels.at(-1)).toBe("https://c/api/v1/deploy?uuid=app&force=true");
   });
 });
 

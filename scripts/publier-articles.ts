@@ -23,6 +23,7 @@ import {
   type PageAPublier,
   choisir,
   clientCockpit,
+  clientCoolify,
   enEchec,
   inscrits,
   jourDeParis,
@@ -36,6 +37,7 @@ const REGISTRE = join(RACINE, "src/content/articles-cockpit.json");
 const ARTICLES = join(RACINE, "src/content/articles");
 const METIERS = join(RACINE, "src/content/metiers.json");
 const COCKPIT = process.env.COCKPIT_URL ?? "https://admin.eliottbouquerel.fr";
+const COOLIFY = process.env.COOLIFY_URL ?? "https://coolify.eliottbouquerel.fr";
 
 function jeton(): string {
   const env = process.env.COCKPIT_AGENT_TOKEN;
@@ -114,6 +116,8 @@ function outils(): Outils {
     enLigne: (url) => repondEnLigne(url),
     indexNow: (url) => signalerIndexNow(url),
     attendre: (ms) => new Promise((ok) => setTimeout(ok, ms)),
+    // Sans jeton, l'attente du déploiement ne lit que la page (secret COOLIFY_TOKEN du workflow).
+    coolify: process.env.COOLIFY_TOKEN ? clientCoolify(COOLIFY, process.env.COOLIFY_TOKEN) : null,
     maintenant: () => new Date(),
     journal: (m) => console.log(m),
   };
