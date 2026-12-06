@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ia-expert-comptable",
+    "title": "Expert-comptable : l’IA qui relance les pièces à votre place",
+    "date": "2026-12-06",
+    "category": "Méthode",
+    "description": "Votre cabinet passe les bilans à réclamer relevés et factures ? L’IA range chaque pièce reçue, repère ce qui manque et prépare la relance à votre place.",
+    "readingTime": "8 min de lecture",
+    "tags": [
+      "ia expert comptable",
+      "intelligence artificielle expertise comptable",
+      "ia cabinet comptable",
+      "agent ia expert comptable"
+    ],
+    "alt": "Un classeur à levier vu de biais, ses feuilles empilées en traits gris ; une feuille verte glisse depuis la gauche vers la place restée vide dans la pile",
+    "validationId": "5625a8d3-cb31-470e-a140-9d7dd8227423"
+  },
+  {
     "slug": "reduire-delais-de-paiement",
     "title": "Réduire les délais de paiement avant la première relance",
     "date": "2026-12-05",

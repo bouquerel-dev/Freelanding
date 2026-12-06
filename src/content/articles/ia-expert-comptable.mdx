@@ -1,0 +1,103 @@
+Dans un cabinet d’expertise comptable, l’IA rend le plus de temps autour de la saisie : lire les mails et les photos que vos clients envoient, ranger chaque pièce dans le bon dossier et sur la bonne période, repérer ce qui manque avant la clôture et préparer la relance avec la liste exacte. La révision, le conseil et la signature restent à l’expert. Les écritures pré-affectées existent déjà dans la plupart des logiciels de production ; la chasse aux pièces, elle, se fait encore à la main dans beaucoup de cabinets.
+
+Je conçois et je branche ce type d’automatisation sur les outils qu’un cabinet utilise déjà : sa messagerie, son logiciel de production, son espace de dépôt. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi une semaine de mails clients en période de bilan : je vous dis ce qui peut se trier et se relancer seul.
+
+## Où partent les heures d’un collaborateur en période de bilan ?
+
+Un collaborateur comptable sait passer une écriture de régularisation en deux minutes. Il lui en faut souvent dix pour retrouver le relevé de mars d’un client, constater qu’il manque, écrire au client, puis vérifier trois jours plus tard si le document est arrivé et dans quelle boîte.
+
+Ce travail se répartit en quatre gestes qui reviennent chaque semaine :
+
+- ouvrir les mails des clients, souvent sans objet utile, et deviner à quel dossier ils appartiennent ;
+- enregistrer la pièce jointe au bon endroit, sous un nom qui permet de la retrouver ;
+- comparer ce qui est arrivé avec ce que la mission demande pour la période ;
+- relancer, en citant précisément ce qui manque, puis suivre la réponse.
+
+Aucun de ces gestes ne demande de compétence comptable. Tous demandent de l’attention, et c’est cette attention qui manque à la révision quand les dossiers s’empilent avant l’échéance de la liasse.
+
+## Que fait l’IA, concrètement, sur la collecte des pièces ?
+
+Elle lit chaque envoi du client comme le ferait un assistant, puis prépare le travail pour que le collaborateur n’ait plus qu’à valider.
+
+<Steps items={[
+  "**Elle reconnaît la pièce** : facture d’achat, relevé bancaire, avis d’imposition, bulletin de paie, contrat de prêt, note de frais, même photographiée de travers sur un coin de bureau.",
+  "**Elle la rattache** au dossier du client et à la période, d’après l’expéditeur, le numéro SIREN, l’en-tête ou le compte bancaire qui y figure.",
+  "**Elle la compare à la liste attendue** pour la clôture : douze relevés par compte, les échéanciers d’emprunt, l’inventaire, les factures au-dessus d’un montant que vous fixez.",
+  "**Elle prépare la relance** avec la liste précise de ce qui manque, dans votre registre et sous votre signature. Le collaborateur la relit et l’envoie, ou laisse partir seules celles qu’il a choisies."
+]} />
+
+Les calculs exacts restent faits par le code : un total, un solde, un rapprochement ne sont jamais confiés au modèle de langage. Il lit et il rédige ; le contrôle chiffré se fait comme avant.
+
+<Figure src="/images/blog/corps/ia-expert-comptable-1.jpg" alt="Des formes éparses à gauche passent par un entonnoir et se rangent dans une grille de douze cases ; une case reste vide en vert, une flèche verte en part vers la gauche" caption="Chaque envoi du client trouve sa case dans le dossier ; la case vide déclenche la relance, avec la liste exacte de ce qui manque." />
+
+## Quelles pièces l’IA lit-elle bien, et lesquelles moins bien ?
+
+Toutes les pièces ne se valent pas. Avant de confier la collecte, mieux vaut savoir où la lecture est sûre et où elle demande un regard humain systématique.
+
+| Pièce reçue | Lecture par l’IA | Ce qu’on en fait |
+| --- | --- | --- |
+| Facture ou relevé en PDF natif | Fiable : le texte est déjà dans le fichier | Rangée seule après la période de test |
+| Photo nette d’une facture ou d’un ticket | Bonne, sauf montants pliés ou effacés | Rangée, montant contrôlé par le code |
+| Relevé scanné de plusieurs pages | Bonne, si les pages arrivent dans l’ordre | Rangé, pages manquantes signalées |
+| Document manuscrit, ticket thermique délavé | Incertaine | Toujours mis de côté pour le collaborateur |
+
+Un outil qui range une pièce douteuse en silence crée une erreur que vous trouverez en révision ; un outil qui la met de côté vous coûte une minute.
+
+## Combien de temps la relance des pièces coûte-t-elle à un cabinet ?
+
+Prenons un cabinet de huit personnes qui suit 250 dossiers clôturés au 31 décembre. L’exemple est inventé pour compter : les durées sont une hypothèse de travail, à remplacer par les vôtres.
+
+| Pour une saison de bilan | À la main | Avec la collecte préparée |
+| --- | --- | --- |
+| Relances par dossier, en moyenne | 3 | 3 |
+| Temps par relance (retrouver, écrire, suivre) | 10 minutes | 2 minutes de relecture |
+| Total pour 250 dossiers | 125 heures | 25 heures |
+
+L’écart de cent heures représente près de trois semaines d’un collaborateur à temps plein, au moment de l’année où le cabinet en manque le plus. Pour connaître votre propre chiffre, comptez les relances envoyées sur dix dossiers de la dernière saison et chronométrez-en trois.
+
+<Figure src="/images/blog/corps/ia-expert-comptable-2.jpg" alt="Deux colonnes de blocs empilés sur une même ligne de base : celle de gauche, grise, cinq fois plus haute que celle de droite, verte" caption="Pour 250 dossiers, la relance passe de 125 heures à 25 heures par saison dans cet exemple : le temps de relecture reste, la recherche disparaît." />
+
+## Ce que la facturation électronique change pour la saisie
+
+Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir leurs factures sous forme électronique, par une plateforme agréée. L’émission devient obligatoire pour les PME et les micro-entreprises au 1er septembre 2027 ([ministère de l’Économie](https://www.economie.gouv.fr/tout-savoir-sur-la-facturation-%C3%A9lectronique-pour-les-entreprises)).
+
+Une facture électronique arrive avec ses données structurées : fournisseur, montants, taux de TVA. Sa saisie devient mécanique. Ce qui reste à collecter à la main, c’est tout le reste : relevés de banques que le client n’a pas connectées, tickets et notes de frais, contrats, documents de paie, courriers de l’administration. Sur ces pièces sans format, la lecture par l’IA apporte quelque chose. L’article sur [l’automatisation des factures fournisseurs](/blog/automatisation-factures-fournisseurs) détaille le versant factures.
+
+## Secret professionnel et données des clients : que vérifier ?
+
+L’article 21 de l’ordonnance du 19 septembre 1945 astreint l’expert-comptable au secret professionnel. Les relevés et les bulletins de paie de vos clients contiennent des noms, des numéros de compte et des salaires. Avant d’envoyer le moindre document à un modèle d’IA, quatre garde-fous comptent :
+
+| Garde-fou | Ce qu’il protège |
+| --- | --- |
+| Masquer ce qui identifie une personne avant l’envoi | Le nom, l’IBAN, le numéro de sécurité sociale ne sortent pas du cabinet |
+| Un compte ouvert au nom du cabinet, sans réutilisation des données pour l’entraînement | Vos pièces ne servent qu’à la tâche demandée |
+| Un plafond de dépense par jour, écrit dans le code | Une erreur de boucle ne vide pas le budget |
+| Un journal de chaque décision | Vous savez quel document a été classé où, et pourquoi |
+
+J’utilise ce montage pour ma propre activité. Chaque mail qui arrive dans mes boîtes est classé à l’arrivée, rattaché à la bonne fiche client, et sa réponse est préparée en brouillon. Les noms et les coordonnées sont masqués avant de partir vers le modèle, le coût est borné par jour dans le code, et rien ne part sans ma validation. Chez vous, la fiche client devient le dossier, et la réponse préparée devient la relance de pièces.
+
+## Ce que l’IA ne fait pas à la place de l’expert
+
+Elle ne révise pas un dossier, elle ne juge pas si une dépense est déductible, elle ne signe rien. Elle peut proposer une affectation ou signaler une incohérence (une facture de carburant dans un dossier sans véhicule), et c’est le collaborateur qui tranche. Les premières semaines, chaque classement passe par une validation ; quand vous connaissez son taux d’erreur sur vos propres dossiers, vous décidez de ce qui part seul.
+
+Côté prix, l’automatisation se paie une fois, à un prix fixé au devis, et l’abonnement au modèle d’IA est ouvert au nom du cabinet, payé directement à son éditeur. Je fais le travail d’une agence, du cadrage à la mise en service, et vous échangez avec la personne qui code. La page [Automatisation et IA pour PME](/services/automatisation) donne le détail de l’offre.
+
+## Par où commencer dans votre cabinet ?
+
+<Steps items={[
+  "**Choisissez une seule tâche** : la collecte des relevés bancaires, ou le tri de la boîte générale du cabinet. La plus pénible en période de bilan est souvent la bonne.",
+  "**Gardez cent envois clients récents** : ils servent à mesurer ce que l’IA classe juste avant de lui confier quoi que ce soit.",
+  "**Écrivez votre liste de pièces attendues** pour une clôture type. Elle existe souvent déjà dans vos lettres de mission ou vos dossiers permanents.",
+  "**Réservez une heure en visio** avec un dossier de la dernière saison : nous comptons ensemble les relances qu’il a demandées, et je vous dis lesquelles seraient parties seules."
+]} />
+
+## Questions fréquentes
+
+**Faut-il changer de logiciel de production ?**
+Non. L’automatisation lit votre messagerie et écrit dans les dossiers que vous utilisez déjà. Quand il manque un outil entier, comme un portail de dépôt pour vos clients, je le chiffre à part avec le [logiciel métier](/services/logiciel-metier).
+
+**L’IA peut-elle répondre seule aux questions des clients ?**
+Elle peut préparer la réponse aux questions qui reviennent (« avez-vous reçu mon relevé ? », « quand tombe ma TVA ? ») à partir de l’état du dossier. Le collaborateur valide, au moins tant que vous n’avez pas mesuré la qualité des réponses.
+
+**Et pour un petit cabinet de deux ou trois personnes ?**
+La collecte des pièces pèse autant, sinon plus, quand l’expert fait lui-même les relances. On commence alors par la seule boîte mail du cabinet.
