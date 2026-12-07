@@ -1,0 +1,100 @@
+Dans une entreprise du bâtiment, l’IA sert d’abord à préparer le devis : à partir de ce que vous rapportez de la visite (une note vocale dictée dans le camion, quelques photos, les cotes relevées), elle propose les lignes du devis tirées de votre propre bibliothèque de prix, signale ce qu’il manque pour chiffrer, et vérifie que les mentions obligatoires y sont. Vous relisez, vous corrigez une quantité, vous signez. Le chiffrage reste le vôtre ; le devis part le soir de la visite au lieu du dimanche suivant.
+
+Je branche ce type d’outil sur ce que votre entreprise utilise déjà, logiciel de devis ou tableur. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi un devis récent et la note de visite qui l’a précédé : je vous dis ce qui peut se préparer seul.
+
+## Pourquoi le délai du devis pèse autant que son prix
+
+Un particulier qui refait sa salle de bains demande souvent deux ou trois devis. Celui qui arrive le premier, clair et complet, devient la référence à laquelle il compare les autres. Celui qui arrive dix jours plus tard tombe parfois chez un client qui a déjà signé.
+
+Un chef d’entreprise qui connaît ses prix chiffre une salle de bains en une demi-heure. Le reste du temps se perd avant et autour : relire ses notes griffonnées, retrouver la photo du tableau électrique, chercher le bon libellé dans la bibliothèque, recopier les quantités, vérifier la TVA applicable. Ce travail se fait le soir, après le chantier, ou il attend le week-end.
+
+Le devis envoyé n’est pas la fin du travail. Sans réponse au bout d’une semaine, un appel ou un mail de relance remet le devis sous les yeux du client, et c’est la tâche qu’on oublie le plus quand les chantiers s’enchaînent. L’IA peut préparer cette relance avec le nom du client, l’objet du devis et la question qui bloquait peut-être (le choix du carrelage, la date de démarrage), et vous la proposer le bon jour. L’article sur [la relance client](/blog/logiciel-relance-client) détaille ce mécanisme pour les factures, et il vaut aussi pour les devis en attente.
+
+## Que fait l’IA entre la visite et le devis ?
+
+<Steps items={[
+  "**Vous dictez la visite** en sortant de chez le client : ce qu’il faut déposer, ce qu’il faut fournir et poser, les dimensions, l’état du support, l’accès.",
+  "**L’IA transcrit et découpe** la note en ouvrages : dépose, évacuation, fourniture, pose, finitions. Chaque quantité dite devient une quantité écrite, avec son unité.",
+  "**Elle cherche chaque ouvrage dans votre bibliothèque** de prix et reprend vos libellés et vos prix unitaires. Ce qu’elle ne trouve pas, elle le signale au lieu de l’inventer.",
+  "**Elle liste ce qui manque pour chiffrer** : une hauteur sous plafond, une longueur de goulotte, le type de carrelage choisi par le client.",
+  "**Le brouillon arrive dans votre logiciel de devis** avec les points à vérifier en tête. Vous relisez et vous l’envoyez."
+]} />
+
+Le total, la TVA et les arrondis sont calculés par le code, jamais par le modèle de langage : il lit et il range, il ne fait pas les additions.
+
+<Figure src="/images/blog/corps/ia-btp-devis-1.jpg" alt="Deux lignes de temps horizontales : en haut, cinq étapes grises étalées sur toute la largeur ; en bas, les mêmes étapes resserrées au début, la dernière en vert" caption="Mêmes étapes, même chiffrage : le brouillon préparé ramène l’envoi du devis au soir de la visite." />
+
+## Un devis brouillon, ligne par ligne
+
+Prenons une salle de bains de 6 m², baignoire remplacée par une douche. L’exemple est inventé pour suivre une phrase dictée jusqu’aux lignes du devis.
+
+| Ce que vous avez dit | Ligne proposée | D’où vient le prix | À vérifier |
+| --- | --- | --- | --- |
+| « On enlève la baignoire et la faïence autour » | Dépose baignoire et évacuation des gravats | Votre bibliothèque, ouvrage « dépose sanitaire » | Accès à la benne |
+| « Receveur extra-plat 90 sur 120 » | Fourniture et pose receveur 90 × 120 | Votre bibliothèque, ouvrage « receveur » | Modèle choisi par le client |
+| « Faïence toute hauteur sur trois murs » | Faïence murale, quantité en m² | Votre bibliothèque, ouvrage « faïence » | Hauteur sous plafond non dite |
+| « Il faut revoir l’arrivée d’eau » | Aucune ligne proposée | Ouvrage introuvable | À chiffrer par vous |
+
+La dernière ligne est la plus importante du tableau. Un outil qui invente un prix pour un ouvrage qu’il ne connaît pas vous expose davantage qu’un outil qui vous rend la main. La bibliothèque de prix reste votre bien, construite chantier après chantier, et l’IA s’en sert sans la modifier.
+
+<Figure src="/images/blog/corps/ia-btp-devis-2.jpg" alt="À gauche une colonne de lignes grises, des traits en relient quatre à un document au centre ; à droite une colonne de cases cochées, dont une, vide, cerclée de vert" caption="Les lignes viennent de votre bibliothèque de prix ; les mentions obligatoires sont cochées avant l’envoi, une absente bloque le devis." />
+
+## Les mentions obligatoires, vérifiées avant l’envoi
+
+Pour les travaux de dépannage, de réparation et d’entretien chez un particulier, l’arrêté du 24 janvier 2017 rend le devis détaillé obligatoire avant toute signature, quel que soit le montant : le seuil de 150 € TTC qui en dispensait a disparu le 1er avril 2017 ([Institut national de la consommation](https://www.inc-conso.fr/content/prestations-de-depannage-de-reparation-et-dentretien-une-meilleure-information-sur-les-prix)). Le devis doit notamment porter :
+
+- la date, le nom et l’adresse de l’entreprise, le nom du client et le lieu des travaux ;
+- pour chaque prestation, sa dénomination, sa quantité et son prix unitaire ;
+- les frais de déplacement s’il y en a ;
+- le prix total hors taxes et toutes taxes comprises, avec le taux de TVA ;
+- la durée de validité de l’offre, et s’il est gratuit ou payant.
+
+Vérifier ces mentions est un contrôle mécanique : le code le fait sur chaque brouillon, et un devis à qui il manque la durée de validité ne part pas.
+
+## Combien de temps le chiffrage vous prend-il chaque semaine ?
+
+Prenons une entreprise de rénovation de huit personnes qui envoie six devis par semaine. L’exemple est inventé pour compter : les durées sont une hypothèse, à remplacer par les vôtres.
+
+| Par semaine | À la main | Avec le brouillon préparé |
+| --- | --- | --- |
+| Temps par devis (notes, recherche, saisie, relecture) | 1 h 30 | 20 minutes de relecture |
+| Pour six devis | 9 heures | 2 heures |
+| Moment où le devis part | Le soir ou le week-end | Le jour de la visite |
+
+Les sept heures d’écart font une journée de chantier par semaine, rendue au chef d’entreprise au lieu de ses soirées. Pour votre chiffre, chronométrez vos trois prochains devis, de la sortie de chez le client à l’envoi.
+
+## Un logiciel de devis du marché ou une IA branchée sur le vôtre ?
+
+Les logiciels de devis pour artisans proposent désormais une saisie vocale ou un chiffrage assisté, avec leur propre base d’ouvrages et leurs propres prix moyens. D’après la CAPEB, 97 % des entreprises du bâtiment ont moins de 20 salariés ([chiffres clés de l’artisanat du bâtiment](https://www.capeb.fr/les-chiffres-de-lartisanat)) : la plupart des abonnements de devis visent ces petites structures, souvent l’artisan seul.
+
+| Critère | Logiciel de devis avec IA intégrée | IA branchée sur vos outils |
+| --- | --- | --- |
+| Base de prix | Celle de l’éditeur, à ajuster | Votre bibliothèque, telle qu’elle est |
+| Libellés et présentation | Ceux du logiciel | Les vôtres, ceux que vos clients connaissent |
+| Plusieurs personnes qui chiffrent | Une licence chacune | Même brouillon pour le conducteur de travaux et le dirigeant |
+| Lien avec le suivi de chantier | Celui que l’éditeur a prévu | Le devis signé alimente votre planning et vos commandes |
+| Données | Chez l’éditeur | Dans vos outils, export libre |
+
+Quand vous êtes deux ou trois et que la base de l’éditeur vous convient, un abonnement suffit. Quand votre entreprise a construit sa bibliothèque sur des années, que plusieurs personnes chiffrent et que le devis signé doit devenir un chantier planifié, l’outil gagne à partir de chez vous. Pour la suite du devis, la page [Logiciel métier pour le BTP](/services/logiciel-metier/btp) montre ce que devient un chantier suivi dans un outil à vous.
+
+Un outil comme celui-ci, je le construis et je le branche seul, avec la rigueur d’une agence et sans ses intermédiaires. Il se paie une fois, au prix écrit sur le devis, et l’abonnement au modèle d’IA est à votre nom. Ce que couvre l’offre est sur la page [Automatisation et IA pour PME](/services/automatisation).
+
+## Par où commencer ?
+
+<Steps items={[
+  "**Sortez vos dix derniers devis** et, si vous les avez, les notes de visite qui les ont précédés.",
+  "**Exportez votre bibliothèque de prix**, même si elle vit dans un tableur ou dans la tête du dirigeant : c’est elle que l’IA va lire.",
+  "**Dictez votre prochaine visite** au téléphone en sortant de chez le client, comme si vous la racontiez à un collègue.",
+  "**Prenons une heure en visio** sur un devis que vous avez envoyé récemment : je vous montre lesquelles de ses lignes un brouillon aurait trouvées seul."
+]} />
+
+## Questions fréquentes
+
+**L’IA peut-elle chiffrer à partir de photos seules ?**
+Une photo aide à reconnaître un ouvrage ou un état de support. Les quantités, elles, viennent de vos cotes : une IA qui devine une surface sur une photo vous fait signer un prix faux.
+
+**Que se passe-t-il si mes prix changent ?**
+Vous mettez à jour votre bibliothèque comme aujourd’hui. Le brouillon suivant reprend les nouveaux prix, sans réglage de l’outil.
+
+**Et pour les devis de dépannage faits chez le client ?**
+La même dictée sert, et la vérification des mentions obligatoires compte encore plus, puisque le devis détaillé est exigé avant toute intervention.

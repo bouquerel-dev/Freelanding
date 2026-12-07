@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ia-btp-devis",
+    "title": "Le devis part le soir de la visite : l’IA dans le BTP",
+    "date": "2026-12-07",
+    "category": "Méthode",
+    "description": "Vous chiffrez vos devis le soir, après le chantier du jour ? L’IA prépare le brouillon depuis votre note de visite et votre propre bibliothèque de prix.",
+    "readingTime": "8 min de lecture",
+    "tags": [
+      "ia btp devis",
+      "intelligence artificielle devis btp",
+      "ia devis batiment",
+      "assistant ia pour artisan"
+    ],
+    "alt": "Un mètre pliant de chantier déplié en zigzag depuis le haut à gauche, graduations en traits gris, son dernier segment en vert tendu vers la droite",
+    "validationId": "f0ee027e-12c8-4944-acbc-0257650c6ad4"
+  },
+  {
     "slug": "ia-expert-comptable",
     "title": "Expert-comptable : l’IA qui relance les pièces à votre place",
     "date": "2026-12-06",
