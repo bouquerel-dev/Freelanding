@@ -1,5 +1,21 @@
 [
   {
+    "slug": "cahier-des-charges-logiciel",
+    "title": "Le cahier des charges d’un logiciel, règle par règle",
+    "date": "2026-12-08",
+    "category": "Méthode",
+    "description": "Chaque devis reçu pour votre logiciel part d’une hypothèse différente ? Écrivez vos règles de calcul avant vos fonctions, à partir de trois dossiers réels.",
+    "readingTime": "9 min de lecture",
+    "tags": [
+      "cahier des charges logiciel",
+      "cahier des charges logiciel exemple",
+      "cahier des charges application web",
+      "cahier des charges developpement application"
+    ],
+    "alt": "Un mois dessiné en trente cases grises, suivi de dix cases vertes soulignées d’une accolade : les jours en plus qu’une règle de calcul doit savoir facturer",
+    "validationId": "b64e2032-91e6-45bc-a0a2-1644e3a7ae51"
+  },
+  {
     "slug": "ia-btp-devis",
     "title": "Le devis part le soir de la visite : l’IA dans le BTP",
     "date": "2026-12-07",

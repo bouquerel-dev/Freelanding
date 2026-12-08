@@ -1,0 +1,99 @@
+Un cahier des charges de logiciel métier sert à une chose : qu’un développeur puisse chiffrer, construire et tester ce que vous avez en tête sans le deviner. Il raconte vos dossiers réels et il écrit vos règles de calcul. Une liste de fonctions ne suffit pas. « Gérer la facturation » ne se chiffre pas. « Pour un mois et dix jours de location, les dix jours se facturent au prix du mois divisé par trente » se chiffre, se code et se vérifie.
+
+Je conçois et je code seul des logiciels métier pour des PME, du cadrage à la mise en production, et le cadrage commence toujours par ces règles. Si vous préparez un projet, [réservons 30 minutes en visio](/rdv?sujet=decouverte) : apportez un dossier qui vous a donné du fil à retordre, nous en tirerons les premières lignes de votre cahier des charges.
+
+## Pourquoi trois devis pour le même projet ne se ressemblent-ils pas ?
+
+Vous envoyez la même demande à trois prestataires et vous recevez trois prix qui n’ont rien à voir. La raison tient rarement à leur appétit. Chacun a comblé les trous de votre demande avec sa propre hypothèse. Le premier a compris « un tableau de suivi », le deuxième « un outil complet avec portail client », le troisième a ajouté la reprise de dix ans d’historique parce que vous aviez écrit « nos données ».
+
+Tant que ces trous restent ouverts, comparer les devis revient à comparer trois projets différents. Le cahier des charges les ferme avant le chiffrage, et non pendant le développement, où chaque trou découvert devient un avenant.
+
+<Figure src="/images/blog/corps/cahier-des-charges-logiciel-1.jpg" alt="À gauche, trois barres grises de hauteurs très différentes au-dessus d’une demande floue ; à droite, trois barres vertes de hauteur voisine au-dessus de cinq lignes de règles" caption="Sur une demande floue, chaque prestataire chiffre sa propre hypothèse ; sur des règles écrites, les devis portent sur le même projet et se comparent." />
+
+## Que doit contenir le cahier des charges d’un logiciel métier ?
+
+On distingue souvent le cahier des charges fonctionnel, qui décrit le besoin, et le cahier des charges technique, qui décrit la façon de le construire. Dans une PME, le premier vous revient : vous seul connaissez vos dossiers. Le second revient au prestataire, qui doit vous l’expliquer en mots simples.
+
+Le fonctionnel tient en huit rubriques. Aucune ne demande de vocabulaire informatique.
+
+| Rubrique | Ce que vous y écrivez | Exemple |
+| --- | --- | --- |
+| Le problème | Ce qui coûte du temps ou de l’argent aujourd’hui, et comment vous le mesurez | « Les factures de location partent avec dix jours de retard en fin de mois » |
+| Les personnes | Qui se sert de l’outil, et qui a le droit de faire quoi | Le commercial crée le devis, la comptable seule émet l’avoir |
+| Le chemin d’un dossier | Chaque étape, de la demande à l’encaissement | Demande, devis, signature, montage, location, démontage, facture |
+| Les règles | Chaque calcul et chaque décision, avec leurs exceptions | Le jour du démontage est facturé, sauf geste commercial écrit sur le devis |
+| Les données existantes | Les fichiers et logiciels d’où partent les informations | Un tableur des chantiers, le logiciel de comptabilité, les devis en PDF |
+| Les liens | Ce que l’outil doit lire ou envoyer ailleurs | L’export comptable, l’envoi des factures par mail |
+| Les contraintes | Accès sur téléphone, hébergement, données personnelles, délais | Le chef d’équipe valide le démontage depuis le chantier |
+| Les cas de vérification | Trois dossiers réels, avec le résultat attendu | Le chantier long de l’an dernier, avec la facture qui avait posé problème |
+
+La dernière rubrique est la plus souvent oubliée. Elle sert pourtant de juge de paix : à la livraison, on rejoue vos trois dossiers dans l’outil, et le résultat doit correspondre à ce que vous aviez écrit.
+
+## Une fonction ou une règle : où se cache le prix ?
+
+« Le logiciel doit calculer la location » est une fonction. Elle ne dit rien de ce qui fera le travail, ni de ce qui fera les erreurs. Voici les questions que j’ai préparées pour un loueur d’échafaudages qui envisageait un logiciel sur mesure, dans la partie « Compter le temps de location » de son questionnaire :
+
+- La location démarre-t-elle le jour du montage, le lendemain, ou à la réception ?
+- Le jour du démontage est-il facturé ?
+- Sur un long chantier, le mois se compte-t-il du 1er au 30, ou de date à date ?
+- Pour un mois et dix jours, les dix jours se calculent-ils au prix du mois divisé par trente, divisé par le nombre de jours du mois, ou en semaines commencées ?
+- Les week-ends et les jours fériés comptent-ils ?
+- Arrêtez-vous la location pendant une interruption de chantier, et dans quels cas ?
+
+Chaque réponse devient une ligne de code et un test. Une réponse manquante devient une supposition du développeur, et vous la découvrez le jour où une facture sort fausse. C’est aussi là que se joue le prix : un outil qui doit gérer trois façons de compter le mois coûte plus cher qu’un outil qui en gère une, et vous ne le savez qu’en posant la question.
+
+<Figure src="/images/blog/corps/cahier-des-charges-logiciel-2.jpg" alt="Une forme nuageuse grise à gauche reliée par une flèche à six lignes horizontales nettes à droite, chacune terminée par une coche, la quatrième ligne en vert" caption="Une fonction écrite en une phrase devient six règles ; c’est la quatrième, le calcul des jours en plus d’un mois, qui fait les erreurs de facture." />
+
+## Comment l’écrire sans y passer des semaines ?
+
+Partez de vos dossiers, pas d’une page blanche ni d’un modèle trouvé en ligne. Un modèle générique vous fait remplir des rubriques qui ne vous concernent pas et laisse de côté ce qui fait votre métier.
+
+<Steps items={[
+  "Choisissez trois dossiers récents : un simple, un courant, et celui qui a coincé.",
+  "Racontez le chemin de chacun, de la première demande à l’encaissement, avec qui fait quoi.",
+  "À chaque endroit où quelqu’un calcule ou décide, écrivez la règle, puis l’exception.",
+  "Listez les fichiers et les logiciels d’où viennent les informations, avec un exemple de chacun.",
+  "Gardez les trois dossiers et leur résultat attendu : ce sont vos cas de vérification."
+]} />
+
+Ce travail prend quelques heures réparties sur une semaine, pas un mois. Le reste revient au prestataire : transformer vos règles en écrans, en base de données et en estimation.
+
+## Pourquoi je passe par un questionnaire plutôt qu’un document à remplir ?
+
+Un document vide intimide, et on y écrit ce qui vient à l’esprit plutôt que ce qui compte. Avant de chiffrer un logiciel, j’envoie donc un questionnaire en ligne construit pour le métier de l’entreprise. Il pose une question par écran, et la plupart des réponses se cliquent. Il s’adapte : si vous écartez la gestion du stock, les questions du stock disparaissent. Ce que j’ai compris pendant notre échange est déjà rempli, vous confirmez ou vous corrigez au lieu d’écrire.
+
+Une question reste libre à la fin de chaque partie importante : « Donnez un cas réel : dates, prix, et ce que vous avez facturé. » Je refais le calcul avec vos règles. Si mon résultat diffère du vôtre, il manque une règle, et nous la trouvons avant la première ligne de code.
+
+<Figure src="/images/blog/corps/cahier-des-charges-logiciel-3.jpg" alt="Un arbre de questions de gauche à droite : une suite de cercles reliés, une branche du haut en pointillés gris abandonnée, le chemin retenu tracé en vert jusqu’à un carré final" caption="Le questionnaire suit vos réponses : une partie écartée disparaît, et vous ne répondez qu’aux questions qui changent le logiciel." />
+
+Le questionnaire rempli devient le cahier des charges. Il part avec le devis, et il sert de référence à la livraison.
+
+## Les erreurs qui font déraper un projet
+
+- **Décrire l’outil actuel au lieu du besoin.** « Il faut les mêmes colonnes que notre tableur » reproduit les contournements que le tableur vous impose. Écrivez ce que vous cherchez à savoir, l’outil trouvera la meilleure façon de l’afficher.
+- **Recopier les fonctions d’un logiciel du marché.** Vous payeriez pour reconstruire ce qui existe. Si un abonnement fait déjà le travail, gardez-le ; le calcul est détaillé dans [sur mesure ou abonnements SaaS](/blog/outil-sur-mesure-ou-abonnements-saas).
+- **Oublier la reprise des données.** Dire quels fichiers doivent entrer dans l’outil, et sur combien d’années, change le chiffrage.
+- **Laisser les exceptions de côté.** La règle générale se code vite. Les exceptions font le temps de développement et les erreurs.
+- **Ne pas nommer qui valide.** Un projet sans personne qui tranche côté entreprise attend chaque décision.
+
+Si votre outil actuel est un tableur qui déborde, la façon de passer de l’un à l’autre est décrite dans [remplacer Excel par un logiciel](/blog/remplacer-excel-par-un-logiciel). Pour voir comment je construis un logiciel métier et ce qui fait varier son prix, la page [logiciel métier sur mesure](/services/logiciel-metier) donne le détail. Le logiciel se paie une fois, à un prix fixé au devis, et il vous appartient.
+
+## Questions fréquentes
+
+### Qui doit rédiger le cahier des charges d’un logiciel ?
+
+La personne la plus proche des dossiers, avec l’aide du prestataire. Le dirigeant tranche les règles, la personne qui traite les dossiers chaque jour connaît les exceptions. Le prestataire pose les questions et met en forme.
+
+### Combien de pages faut-il ?
+
+Le nombre de pages ne compte pas. Un cahier des charges est complet quand chaque calcul et chaque décision de vos trois dossiers de vérification y figure, avec son exception.
+
+### Le cahier des charges engage-t-il le prestataire ?
+
+Il sert de référence au devis et à la recette, le moment où vous vérifiez que l’outil fait ce qui était écrit. Ce qui change en cours de route s’ajoute par écrit, daté, avec son effet sur le prix.
+
+### Faut-il un cahier des charges pour un petit outil ?
+
+Oui, à sa mesure. Pour un outil d’une seule tâche, une page avec le chemin d’un dossier, les règles et un cas de vérification suffit.
+
+Vous avez un projet de logiciel et un dossier qui résume ce qui coince ? [Prenons 30 minutes](/rdv?sujet=decouverte), je vous montre les questions que je vous poserais.
