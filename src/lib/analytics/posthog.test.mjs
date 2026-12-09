@@ -240,6 +240,17 @@ describe("startAnalytics, les deux régimes", () => {
     expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toEqual({
       event: "$autocapture",
     });
+    /* « Ne pas suivre » cède devant l'accord donné ici… */
+    globalThis.window.doNotTrack = "1";
+    expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toEqual({
+      event: "$autocapture",
+    });
+    /* …l'opposition de la page Cookies, non : plus rien ne part, rejeu compris. */
+    globalThis.window.localStorage = { getItem: (cle) => (cle === "eb-opposition-mesure" ? "1" : null) };
+    expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toBeNull();
+    expect(mesure.filtreSansConsentement({ event: "$snapshot" })).toBeNull();
+    delete globalThis.window.localStorage;
+    delete globalThis.window.doNotTrack;
   });
 
   it("à la révocation, repasse sans cookie et efface ce qui a été posé", async () => {

@@ -47,7 +47,6 @@ let consentGranted = false;
 /**
  * Ce qui part SANS consentement, énuméré. Tout le reste est jeté avant l'envoi.
  * `consent_updated` y figure pour connaître la part de refus, sans identifiant.
- * `$pageleave` n'y est pas : il porte le temps de lecture et le défilement.
  */
 const EVENEMENTS_SANS_CONSENTEMENT = new Set([
   "$pageview",
@@ -138,7 +137,14 @@ export function visiteAutomatisee(): boolean {
 export function filtreSansConsentement<T extends { event: string }>(
   event: T | null,
 ): T | null {
-  if (!event || consentGranted) return event;
+  if (!event) return event;
+  /* L'OPPOSITION CHOISIE SUR LA PAGE COOKIES COUPE TOUT, accord compris : la
+     page promet « il n'envoie plus rien », rejeu de session inclus (ses
+     `$snapshot` passent aussi par ce filtre). « Ne pas suivre » et GPC, réglés
+     une fois pour tous les sites, cèdent en revanche devant un accord donné
+     ici. */
+  if (lireOpposition()) return null;
+  if (consentGranted) return event;
   if (oppositionSignalee()) return null;
   return EVENEMENTS_SANS_CONSENTEMENT.has(event.event) ? event : null;
 }
