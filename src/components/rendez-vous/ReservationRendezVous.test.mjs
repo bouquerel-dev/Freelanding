@@ -235,7 +235,6 @@ const SUJET_LIBRE = "Refaire le site de mon cabinet.";
 /** Heure de 15:00, sujet écrit, puis l'étape des coordonnées. */
 async function allerAuxCoordonnees(conteneur, sujet = SUJET_LIBRE) {
   await cliquer(bouton(conteneur, "15:00"));
-  await continuer(conteneur);
   await saisir(conteneur, "message", sujet);
   await continuer(conteneur);
   expect(titre(conteneur)).toBe(C.etapes.titres[2]);
@@ -315,10 +314,9 @@ describe("ReservationRendezVous — trois étapes", () => {
     const { conteneur } = etat.montage;
 
     expect(sujets(conteneur)).toEqual([]);
+    // L'heure touchée fait avancer : il n'y a pas de « Continuer » au calendrier.
+    expect(() => bouton(conteneur, C.etapes.continuer)).toThrow();
     await cliquer(bouton(conteneur, "15:00"));
-    expect(texte(conteneur)).toContain(C.recapitulatif);
-    expect(texte(conteneur)).toContain("mardi 3 novembre à 15:00");
-    await continuer(conteneur);
 
     expect(titre(conteneur)).toBe(C.etapes.titres[1]);
     const zone = champ(conteneur, "message");
@@ -361,19 +359,15 @@ describe("ReservationRendezVous — trois étapes", () => {
     etat.montage = await monter();
     const { conteneur } = etat.montage;
 
-    // Étape 1 : pas d'heure.
-    await continuer(conteneur);
-    expect(titre(conteneur)).toBe(C.etapes.titres[0]);
-    expect(texte(conteneur)).toContain(C.formulaire.choisirHeure);
-    // Entrée dans le formulaire : même refus, rien ne part.
+    // Étape 1 : pas d'heure. Entrée dans le formulaire : refus, rien ne part.
     await soumettre(conteneur);
+    expect(texte(conteneur)).toContain(C.formulaire.choisirHeure);
     expect(titre(conteneur)).toBe(C.etapes.titres[0]);
     expect(envois).toHaveLength(0);
 
     // Étape 2 : sujet vide, puis trop court.
     await cliquer(bouton(conteneur, "15:00"));
     expect(texte(conteneur)).not.toContain(C.formulaire.choisirHeure);
-    await continuer(conteneur);
     await continuer(conteneur);
     expect(titre(conteneur)).toBe(C.etapes.titres[1]);
     expect(texte(conteneur)).toContain(C.formulaire.messageErreur);
@@ -425,7 +419,8 @@ describe("ReservationRendezVous — trois étapes", () => {
     // Aucun « Retour » à la première étape.
     expect(() => bouton(conteneur, C.etapes.retour)).toThrow();
 
-    await continuer(conteneur);
+    // Toucher de nouveau l'heure surlignée repart en avant.
+    await cliquer(bouton(conteneur, "15:00"));
     expect(champ(conteneur, "message").value).toBe(SUJET_LIBRE);
     await continuer(conteneur);
     expect(champ(conteneur, "nom").value).toBe("Camille Renard");
@@ -433,7 +428,7 @@ describe("ReservationRendezVous — trois étapes", () => {
     await cliquer(bouton(conteneur, C.etapes.modifier));
     expect(titre(conteneur)).toBe(C.etapes.titres[0]);
     expect(bouton(conteneur, "15:00").getAttribute("aria-pressed")).toBe("true");
-    await continuer(conteneur);
+    await cliquer(bouton(conteneur, "15:00"));
     expect(champ(conteneur, "message").value).toBe(SUJET_LIBRE);
   });
 
@@ -444,7 +439,6 @@ describe("ReservationRendezVous — trois étapes", () => {
     const { conteneur } = etat.montage;
     expect(document.activeElement).not.toBe(conteneur.querySelector("h3"));
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
     expect(document.activeElement).toBe(conteneur.querySelector("h3"));
     expect(document.activeElement.textContent).toBe(C.etapes.titres[1]);
   });
@@ -506,7 +500,6 @@ describe("ReservationRendezVous — trois étapes", () => {
 
     // Le reste du formulaire est gardé.
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
     expect(champ(conteneur, "message").value).toBe(SUJET_LIBRE);
     await continuer(conteneur);
     expect(champ(conteneur, "nom").value).toBe("Camille Renard");
@@ -530,7 +523,6 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(texte(conteneur)).not.toContain(C.recapitulatif);
 
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
     // Le sujet repart à zéro, les coordonnées restent : le visiteur ne les retape pas.
     expect(champ(conteneur, "message").value).toBe("");
     await saisir(conteneur, "message", "Un second rendez-vous.");
@@ -597,7 +589,6 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(sujets(conteneur)).toEqual([]);
     expect(texte(conteneur)).toContain(nomType);
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
 
     expect(titre(conteneur)).toBe(C.etapes.titres[1]);
     expect(champ(conteneur, "message").required).toBe(false);
@@ -644,7 +635,7 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(calendrier(conteneur)).toBeNull();
     expect(demandes.filter((u) => u.startsWith("/api/rendez-vous/creneaux"))).toEqual([]);
 
-    await continuer(conteneur);
+    await soumettre(conteneur);
     expect(titre(conteneur)).toBe(C.etapes.titres[0]);
 
     await choisir(conteneur, "sujet", "proposition");
@@ -652,7 +643,6 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(texte(conteneur)).not.toContain(C.formulaire.choisirSujet);
     expect(demandes.some((u) => u.includes("type=proposition"))).toBe(true);
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
     await saisir(conteneur, "message", "Relire le devis du module stock.");
     await continuer(conteneur);
     await saisir(conteneur, "nom", "Camille Renard");
@@ -686,7 +676,6 @@ describe("ReservationRendezVous — mouvement et défilement", () => {
     // Le premier affichage ne fait pas défiler la page.
     expect(defilements).toEqual([]);
     await cliquer(bouton(conteneur, "15:00"));
-    await continuer(conteneur);
     return defilements;
   }
 
@@ -733,8 +722,8 @@ describe("ReservationRendezVous — états du créneau", () => {
     expect(texte(conteneur)).toContain(C.creneaux.erreur);
     await cliquer(bouton(conteneur, C.actions.reessayer), 40);
     expect(texte(conteneur)).toContain(C.creneaux.vide);
-    // Mois vide : aucune heure, « Continuer » refuse.
-    await continuer(conteneur);
+    // Mois vide : aucune heure, l'envoi au clavier refuse.
+    await soumettre(conteneur);
     expect(texte(conteneur)).toContain(C.formulaire.choisirHeure);
     expect(titre(conteneur)).toBe(C.etapes.titres[0]);
   });

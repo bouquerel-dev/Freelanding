@@ -709,7 +709,7 @@ export function ReservationRendezVous({
   /*
    * LE FOCUS SUIT L'ÉTAPE : le titre de la nouvelle étape le prend, le lecteur
    * d'écran l'annonce avec son compteur, et le haut du bloc revient en vue sur
-   * téléphone (le bouton « Continuer » était en bas d'un long calendrier).
+   * téléphone, où l'heure touchée se trouve en bas d'un long calendrier.
    */
   useEffect(() => {
     if (refEtapeVue.current === etape) return;
@@ -923,6 +923,11 @@ export function ReservationRendezVous({
       setEtatEnvoi("repos");
       setMessageEnvoi("");
       setChampEnErreur(undefined);
+      /* L'HEURE TOUCHÉE FAIT AVANCER (2026-12-09, demande d'Eliott) : plus de
+         bouton « Continuer » sous le calendrier, qui sur téléphone se trouvait
+         sous un long calendrier. « Retour » et « Modifier » ramènent ici, le
+         créneau toujours surligné. */
+      setEtape(1);
     },
     [type, donnees],
   );
@@ -1367,7 +1372,7 @@ export function ReservationRendezVous({
             ) : (
               <span aria-hidden />
             )}
-            {etape < 2 ? (
+            {etape === 0 ? null : etape === 1 ? (
               <button key="continuer" type="button" onClick={continuer} className={CLASSE_BOUTON_ETAPE}>
                 {contenu.etapes.continuer}
               </button>

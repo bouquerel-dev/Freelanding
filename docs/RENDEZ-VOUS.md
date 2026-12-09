@@ -145,3 +145,11 @@ Les variables sont lues au rendu : après les avoir posées, redéployer.
 
 Côté cockpit : `src/lib/rdv/` et `src/app/api/rdv/` (spécification :
 `.claude/spec-rdv-maison.md` du dépôt Cockpit).
+
+## Choisir une heure fait avancer (2026-12-09)
+
+Plus de bouton « Continuer » sous le calendrier : toucher une heure retient le
+créneau et passe à l'étape du sujet. « Retour » et « Modifier » ramènent au
+calendrier, l'heure toujours surlignée ; la toucher de nouveau repart en avant.
+L'étape du sujet garde son « Continuer », puisqu'il y a un texte à valider.
+
