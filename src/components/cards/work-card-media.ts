@@ -2,7 +2,7 @@ import type { ImageAsset, WorkItem } from "@/lib/content/types";
 
 export type ResolvedWorkCardMedia =
   | { kind: "image"; image: ImageAsset }
-  | { kind: "video"; src: string; poster: ImageAsset };
+  | { kind: "video"; src: string; srcMobile?: string; poster: ImageAsset };
 
 export function getWorkCardMedia(work: WorkItem): ResolvedWorkCardMedia {
   /* Le plateau 3D passe AVANT la capture brute quand il existe : c'est lui la
@@ -11,13 +11,16 @@ export function getWorkCardMedia(work: WorkItem): ResolvedWorkCardMedia {
      perspective ferait sauter la carte au premier tour de lecture. */
   if (work.cardMockup) {
     const { poster, video } = work.cardMockup;
-    return video ? { kind: "video", src: video.src, poster } : { kind: "image", image: poster };
+    return video
+      ? { kind: "video", src: video.src, srcMobile: video.srcMobile, poster }
+      : { kind: "image", image: poster };
   }
 
   if (work.cardMedia?.kind === "video") {
     return {
       kind: "video",
       src: work.cardMedia.src,
+      srcMobile: work.cardMedia.srcMobile,
       poster: work.cover,
     };
   }

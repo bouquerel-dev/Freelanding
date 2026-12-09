@@ -47,6 +47,12 @@ export interface ImageAsset {
 export interface VideoAsset {
   kind: "video";
   src: string;
+  /**
+   * Encodage léger servi sous 810 px de large (720 px, 30 images/s). La vignette
+   * y mesure 350 px : le fichier pleine définition pesait trois à quatre fois
+   * plus pour une image que personne ne voit en entier.
+   */
+  srcMobile?: string;
 }
 
 export interface Link {
