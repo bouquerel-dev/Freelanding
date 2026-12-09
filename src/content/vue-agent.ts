@@ -62,12 +62,13 @@ export const vueAgentContent = {
 
     offres: {
       /*
-       * AUCUN MONTANT DEPUIS LE 2026-11-01, comme sur le site (`offre.ts`) :
-       * le prix se fixe au devis.
+       * LES MÊMES PRIX QUE LE SITE (`offre.ts`) : le logiciel se fixe au
+       * devis ; le site affiche son prix de départ depuis le 2026-12-09, et
+       * ses formules mensuelles sur sa page.
        */
       prix: [
-        "Le prix dépend de chaque projet. Je le fixe au devis, après un échange\u00A0; une fois signé, il ne bouge plus.",
-        "Le suivi et la maintenance se chiffrent aussi au devis.",
+        "Logiciel métier\u00A0: le prix dépend de chaque projet. Je le fixe au devis, après un échange\u00A0; une fois signé, il ne bouge plus. Son suivi se chiffre aussi au devis.",
+        `Création de site internet\u00A0: ${aPartirDeHT(PLANCHER_SITE)}, montant exact au devis. La maintenance, le référencement local et la gestion Google Ads sont des formules mensuelles, avec leur prix sur la page Création de site internet.`,
       ],
       /* Aucune durée à côté d'un prix (règle du vault, `offre-grille-prix.md`). */
       prixOffre: "Prix fixé au devis.",

@@ -18,13 +18,16 @@ const markdown = profilEnMarkdown(profil);
 const prompt = construirePrompt(profil);
 
 describe("profil complet de la vue Agent", () => {
-  it("dit que le prix se fixe au devis, ce qui est compris et ce qui le fait varier, sans durée", () => {
+  it("dit que le logiciel se fixe au devis, le prix de départ du site, ce qui est compris, sans durée", () => {
     expect(markdown).toContain("Prix fixé au devis.");
-    expect(markdown).not.toMatch(/\b6\s000|à partir de \d|prix de départ/iu);
+    expect(markdown).not.toMatch(/\b6\s000|prix de départ/iu);
+    // Un seul montant : le prix de départ du site, le même que sur sa page.
+    expect(markdown.match(/à partir de \d/giu) ?? []).toHaveLength(1);
+    expect(markdown).toContain("Création de site internet\u00a0: à partir de 3\u00a0000\u00a0€");
     expect(consignesDuPrompt()).not.toMatch(/prix de départ/iu);
     // Le profil décrit les offres de l'accordéon, qui porte le logiciel seul.
-    // Le site, revenu le 2026-12-09, n'y est pas : son prix ne sort pas de sa
-    // page, et le profil n'en écrit aucun.
+    // Le site, revenu le 2026-12-09, n'y est pas : le profil ne donne que son
+    // prix de départ et renvoie à sa page pour le reste.
     const decrites = prestations.filter((p) => services.some((s) => s.title === p.nom));
     expect(decrites.map((p) => p.id)).toEqual(["logiciel"]);
     expect(markdown).not.toContain(prestation("site").inclus[0]);

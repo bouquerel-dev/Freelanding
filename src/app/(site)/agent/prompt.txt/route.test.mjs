@@ -46,4 +46,11 @@ describe("GET /agent/prompt.txt", () => {
     expect(consignes).toContain("La création de site internet démarre à partir de 3");
     expect(consignes).toContain("Le logiciel métier n’a pas de prix publié");
   });
+
+  it("le prompt servi donne au site le même prix que sa page, et laisse le logiciel au devis", async () => {
+    const corps = await (await GET()).text();
+    expect(corps).not.toContain("Le suivi et la maintenance se chiffrent aussi au devis");
+    expect(corps).toContain("Création de site internet\u00a0: à partir de 3\u00a0000\u00a0€");
+    expect(corps).toContain("Logiciel métier\u00a0: le prix dépend de chaque projet");
+  });
 });
