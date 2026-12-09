@@ -1,3 +1,9 @@
+# Page création de site internet, 2026-12-09
+
+- Gabarit : page de service existante (`ServicePage.tsx`), sans composant neuf ; héros photo de l'ancienne page site vitrine, prix dans le héros, l'offre et la FAQ.
+- Textes : li-human, `detect.py` 70,4 (PASSE) sur le texte normalisé ; la typographie imposée par le site fait baisser EMPREINTE sur le texte brut.
+- Captures avant (ancienne adresse, redirigée vers le logiciel) / après : `docs/captures/2026-12-09-creation-site/`.
+
 # Mobile, bandeau cookies, page Cookies, 2026-12-09
 
 Demande d'Eliott (via la session mère) : un site plus agréable sur mobile, un

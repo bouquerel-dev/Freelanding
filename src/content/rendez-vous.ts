@@ -557,6 +557,7 @@ export const CHEMIN_RDV = "/rdv";
  */
 export const RDV_PAR_PRESTATION: Readonly<Record<PrestationId, IdRendezVous>> = {
   logiciel: "logiciel",
+  site: "site",
 };
 
 /**

@@ -16,8 +16,10 @@ import { herosPages } from "@/content/heros-pages";
 import type { SiteConfig } from "@/lib/content/types";
 import type { Offre, Prestation } from "@/content/offre";
 import {
+  contenuParPrestation,
   lienLocalParPrestation,
   marchesFilAriane,
+  prixAffiche,
   servicePageLabels,
   servicePageSeo,
   type MarcheFilAriane,
@@ -118,10 +120,13 @@ export function FilAriane({ marches }: { marches: readonly MarcheFilAriane[] }) 
 export function OffreDetail({
   offre,
   href,
+  prix = servicePageLabels.prixOffre,
 }: {
   offre: Offre;
   /** Prise de rendez-vous, sujet déjà choisi. Composée par l'appelant. */
   href: string;
+  /** « Sur devis », ou le prix de départ d'une prestation qui en porte un. */
+  prix?: string;
 }) {
   return (
     <div
@@ -134,7 +139,7 @@ export function OffreDetail({
       />
       <div className="flex flex-col gap-[20px] tablet:pr-[30px] desktop:pr-[40px]">
         <p className="text-[32px] font-semibold leading-[1] tracking-[-0.04em] desktop:text-[44px]">
-          {servicePageLabels.prixOffre}
+          {prix}
         </p>
         <ListeOffre titre={servicePageLabels.inclus} lignes={offre.inclus} />
       </div>
@@ -378,6 +383,15 @@ export function ServicePage({
 
   const { surMesureBloc } = servicePageLabels;
 
+  // Sections, phrase du prix et FAQ propres à la prestation (le site). Une
+  // page qui décline la prestation garde les siennes.
+  const contenu = local ? undefined : contenuParPrestation[prestation.id];
+  const faqPropre = local?.faq ?? contenu?.faq;
+
+  // UN SEUL LIEN de premier rendez-vous : `/rdv`, sujet de la prestation déjà
+  // coché (« site » ou « logiciel »).
+  const rendezVous = lienRendezVous(RDV_PAR_PRESTATION[prestation.id]);
+
   // Photo de fond portée par la page locale ; une page secteur garde celle de
   // sa prestation.
   const heroImage =
@@ -462,7 +476,7 @@ export function ServicePage({
                 donc sans ce retrait les deux textes se collent au pixel près et
                 se lisent comme une seule phrase cassée en deux. */}
             <p className={`text-[12px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-white/50 tablet:col-start-2 tablet:row-start-3 tablet:pl-[30px] desktop:pl-[40px]${heroImage ? ` ${VOILE_TEXTE}` : ""}`}>
-              {servicePageLabels.chapoPrix}
+              {prixAffiche(prestation, servicePageLabels.chapoPrix)}
             </p>
           </div>
           {heroImage ? <CreditHeroPhoto credit={heroImage.credit} /> : null}
@@ -477,6 +491,7 @@ export function ServicePage({
             premierTon={"contexte" in local ? "sombre" : "clair"}
           />
         ) : null}
+        {contenu ? <SectionsSecteur sections={contenu.sectionsAvant} /> : null}
 
         {/* L'OFFRE. `data-section="packs"` est gardé : `pricing_viewed` le
             lit (docs/ANALYTICS.md). Même rembourrage que les sections voisines (60 / 90)
@@ -501,11 +516,10 @@ export function ServicePage({
                   devant une offre, le lecteur cherche d'abord comment le prix se fixe
                   et si le montant peut bouger. */}
               <p className="max-w-[440px] text-[15px] font-medium leading-[1.45] tracking-[-0.01em] text-white/80 tablet:pl-[30px] desktop:pl-[40px]">
-                {servicePageLabels.reassurance}
+                {contenu?.reassurance ?? servicePageLabels.reassurance}
               </p>
             </div>
-            {/* UN SEUL LIEN de premier rendez-vous : `/rdv`, sujet déjà coché. */}
-            <OffreDetail offre={prestation} href={lienRendezVous("logiciel")} />
+            <OffreDetail offre={prestation} href={rendezVous} prix={prixAffiche(prestation)} />
             {liensDeclinaisons?.map((lienLocal, index) => (
               <div
                 key={lienLocal.avant}
@@ -528,6 +542,11 @@ export function ServicePage({
             ))}
           </div>
         </section>
+
+        {/* APRÈS L'OFFRE : le déroulé, puis les formules au mois. Elles
+            partent sur le ton clair, l'offre étant sombre, et l'alternance
+            retombe sur le sombre juste avant le bloc clair du devis. */}
+        {contenu ? <SectionsSecteur sections={contenu.sectionsApres} /> : null}
 
         {/* SUR MESURE, SUR DEVIS. Même découpe que le contexte local des pages
             de ville : fond clair, deux moitiés, filet sur l'axe. À gauche ce
@@ -589,20 +608,16 @@ export function ServicePage({
               {/* LE BOUTON SUIT LES QUESTIONS qu'il vient d'annoncer : placé
                   à gauche, il se lisait avant elles. Plein, à l'accent, comme
                   le bouton de l'offre. */}
-              <BoutonAppel
-                href={lienRendezVous("logiciel")}
-                label={surMesureBloc.cta}
-                taille="grand"
-              />
+              <BoutonAppel href={rendezVous} label={surMesureBloc.cta} taille="grand" />
             </div>
           </div>
         </section>
 
-        {local ? (
+        {faqPropre ? (
           <FaqSection
-            faq={[...local.faq.items]}
-            eyebrow={local.faq.eyebrow}
-            titleLines={local.faq.titleLines}
+            faq={[...faqPropre.items]}
+            eyebrow={faqPropre.eyebrow}
+            titleLines={faqPropre.titleLines}
           />
         ) : (
           <FaqSection faq={[...faqItems]} />

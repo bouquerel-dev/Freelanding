@@ -31,7 +31,11 @@ export const siteConfig: SiteConfig = {
   // le plan du site et les liens des articles y mènent toujours.
   // PAS D'« ACCUEIL » DANS L'EN-TÊTE (2026-11-27, demande d'Eliott) : sur
   // l'accueil il ne mène nulle part, ailleurs le logo y ramène déjà.
+  // LE SITE INTERNET ENTRE DANS LES MENUS le 2026-12-09, au retour de l'offre :
+  // l'accueil vend le logiciel métier et ne dit rien du site (il reste
+  // inchangé), donc le menu est le seul chemin du visiteur vers cette offre.
   nav: [
+    { label: "Site internet", href: "/services/creation-site-internet" },
     { label: "Réalisations", href: "/realisations" },
     { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
@@ -40,6 +44,7 @@ export const siteConfig: SiteConfig = {
   // de la colonne « Navigation » du pied de page (qui, elle, contient « 404 »).
   menuNav: [
     { label: "Accueil", href: "/" },
+    { label: "Site internet", href: "/services/creation-site-internet" },
     { label: "Réalisations", href: "/realisations" },
     { label: "À propos", href: "/a-propos" },
     { label: "Contact", href: "/contact" },
@@ -125,6 +130,7 @@ export const siteConfig: SiteConfig = {
    * simplement plus annoncée.
    */
   footerNav: [
+    { label: "Site internet", href: "/services/creation-site-internet" },
     { label: "Réalisations", href: "/realisations" },
     { label: "À propos", href: "/a-propos" },
     { label: "Blog", href: "/blog" },

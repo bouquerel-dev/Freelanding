@@ -11,11 +11,17 @@ const regles = [...source.matchAll(/source: "([^"]+)",\s*destination: "([^"]+)",
   ([, origine, destination, code]) => ({ origine, destination, code }),
 );
 
+/** La page du site internet, revenue le 2026-12-09. */
+const PAGE_SITE = "/services/creation-site-internet";
+
 const RETIREES = [
-  ["/services/site-vitrine", "/services/logiciel-metier"],
-  ["/services/site-vitrine/prix", "/services/logiciel-metier/prix"],
-  ["/services/site-vitrine/artisans", "/logiciel-metier"],
-  ["/creation-site-internet-caen", "/logiciel-sur-mesure-caen"],
+  // Les anciennes adresses du site vitrine mènent à la page du site depuis son
+  // retour, le 2026-12-09, et non plus au logiciel métier.
+  ["/services/site-vitrine", PAGE_SITE],
+  ["/services/site-vitrine/prix", PAGE_SITE],
+  ["/services/site-vitrine/artisans", PAGE_SITE],
+  ["/creation-site-internet-caen", PAGE_SITE],
+  ["/creation-site-internet", PAGE_SITE],
   ["/services/cto-referent-ia", "/services/automatisation"],
   ["/services/logiciel-metier/transport", "/logiciel-metier/transport-routier"],
 ];
