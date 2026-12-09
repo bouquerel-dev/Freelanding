@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { blogPosts } from "./blog.ts";
 import { accompagnement, accompagnementsSite, prestation, prixMensuel } from "./offre.ts";
-import { pageCreationSite, pointAccompagnement } from "./page-creation-site.ts";
+import { lienArticle, pageCreationSite, pointAccompagnement } from "./page-creation-site.ts";
 import { contentRoutes } from "./routes.ts";
 import {
   contenuParPrestation,
@@ -102,5 +102,11 @@ describe("les menus mènent à la page du site", () => {
     for (const menu of [siteConfig.nav, siteConfig.menuNav, siteConfig.footerNav]) {
       expect(menu.map((l) => l.href)).toContain(CHEMIN);
     }
+  });
+});
+
+describe("liens vers le blog de la page site", () => {
+  test("un article renommé ou dépublié casse la construction au lieu d'un lien mort", () => {
+    expect(() => lienArticle("article-qui-n-existe-pas", "x")).toThrow("Article introuvable");
   });
 });

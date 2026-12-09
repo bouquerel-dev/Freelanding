@@ -47,7 +47,7 @@ export interface ContenuPrestation {
 }
 
 /** Lien vers un article publié, titre repris de `blog.ts`. */
-function lienArticle(slug: string, description: string): LienLocal {
+export function lienArticle(slug: string, description: string): LienLocal {
   const article = blogPosts.find((p) => p.slug === slug);
   if (!article) throw new Error(`Article introuvable : ${slug}`);
   return { libelle: article.title, href: `/blog/${slug}`, description };
