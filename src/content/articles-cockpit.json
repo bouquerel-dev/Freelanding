@@ -1,5 +1,21 @@
 [
   {
+    "slug": "tableau-de-bord-pme",
+    "title": "Le tableau de bord de PME qui tient sur un écran",
+    "date": "2026-12-09",
+    "category": "Méthode",
+    "description": "Vous ouvrez trois fichiers pour savoir où en est l’entreprise : quels chiffres garder sur un seul écran, avec quel seuil, et comment les faire remonter seuls.",
+    "readingTime": "7 min de lecture",
+    "tags": [
+      "tableau de bord pme",
+      "tableau de bord gestion pme",
+      "tableau de bord pme excel",
+      "tableau de bord dirigeant"
+    ],
+    "alt": "Table d’orientation en perspective faite de cercles gradués ; des visées en pointillés vont du centre vers les sommets d’un horizon, une seule en vert vise le plus haut",
+    "validationId": "00e9c5ad-272b-4af6-bfd0-dff523ecdd4b"
+  },
+  {
     "slug": "cahier-des-charges-logiciel",
     "title": "Le cahier des charges d’un logiciel, règle par règle",
     "date": "2026-12-08",
