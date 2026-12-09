@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { blogPosts, blogContent } from "./blog.ts";
+import { accompagnement, prixMensuel } from "./offre.ts";
 import { contentRoutes } from "./routes.ts";
 import { resoudreSujet } from "../lib/rendez-vous/config.ts";
 
@@ -416,5 +417,38 @@ describe("date de réécriture", () => {
 
   test("l'article fusionné n'est plus au registre", () => {
     expect(blogPosts.some((p) => p.slug === "a-qui-appartient-votre-fichier-client")).toBe(false);
+  });
+});
+
+/*
+ * LES ARTICLES SUR LE SITE MÈNENT À SA PAGE (2026-12-09). La création de site
+ * est revenue en vente : un lecteur qui lit un article sur un site trouve la
+ * page où l'acheter, et l'article sur la maintenance donne le prix de la page.
+ */
+describe("articles sur le site", () => {
+  const SUR_LE_SITE = [
+    "creation-site-internet-abonnement",
+    "refonte-site-internet-pme",
+    "site-sur-mesure-ou-wordpress",
+    "maintenance-site-internet-prix",
+    "formulaire-devis-en-ligne",
+    "landing-page-ou-page-produit",
+    "etat-des-sites-des-entreprises-normandes-2026",
+  ];
+  const lire = (slug) => readFileSync(join(DOSSIER, `${slug}.mdx`), "utf8");
+  const espaces = (texte) => texte.replace(/\s/gu, " ");
+
+  test("chacun pointe vers la page création de site internet", () => {
+    for (const slug of SUR_LE_SITE) {
+      expect([slug, lire(slug).includes("](/services/creation-site-internet)")]).toEqual([slug, true]);
+    }
+  });
+
+  test("la maintenance d'Eliott a le prix de la page, plus « au devis »", () => {
+    const prix = espaces(prixMensuel(accompagnement("maintenance")));
+    for (const slug of ["maintenance-site-internet-prix", "creation-site-internet-abonnement"]) {
+      expect([slug, espaces(lire(slug)).includes(prix)]).toEqual([slug, true]);
+    }
+    expect(lire("maintenance-site-internet-prix")).not.toContain("corrections. Une demande nouvelle passe par un devis");
   });
 });
