@@ -1,3 +1,23 @@
+# Mobile, bandeau cookies, page Cookies, 2026-12-09
+
+Demande d'Eliott (via la session mère) : un site plus agréable sur mobile, un
+bandeau cookies minimal qui ne cache plus « Réserver », une page Cookies.
+Captures avant / après : `docs/captures/2026-12-09-mobile-cookies/`.
+
+## emil-design-eng (SKILL.md lu, revue au format maison)
+
+- `ConsentBanner.tsx` : masquage du bandeau en `cubic-bezier(0.68,0,0,1)` 300 ms. Passé en ease-out franc `cubic-bezier(0.23,1,0.32,1)` 240 ms : il répond au défilement, il ne doit pas traîner.
+- `ConsentBanner.tsx` : bouton « Accepter » sans retour à la pression. `active:scale-[0.97]` en 150 ms, même chose sur les boutons de la page Cookies.
+- `useMasqueParAction.ts` : le bandeau glisse par `translate` et `opacity` seulement (compositeur), `inert` pendant qu'il est hors écran, aucune animation sous `prefers-reduced-motion`.
+- `ReservationRendezVous.tsx` : l'heure touchée fait avancer sans délai ; l'étape suivante prend le focus et rappelle le créneau, ce qui sert de retour d'état. Pas de bouton à animer.
+
+## impeccable (principes appliqués sur le rendu capturé)
+
+- Hiérarchie du bandeau : une phrase, « Réglages », puis les deux décisions. Le refus en lien blanc plein souligné (20,6:1), jamais grisé ; « Accepter » seul aplat volt. Une ligne dès 810 px, deux rangées sur téléphone (86 px de haut contre 172 avant).
+- Le bandeau ne couvre jamais l'action du haut : sur 375 × 667 il attend hors écran tant que « Réserver un créneau » passerait dessous, et revient au premier défilement.
+- Parcours sur téléphone : une ligne par étape (structure, nature, période, résumé court) ; 1 920 px ramenés à 894 px à 390. Le bureau ne change pas (1 717 px avant et après).
+- Page Cookies : bloc de réglage sombre en tête de colonne, accepter et refuser de même géométrie (le visiteur vient exprès pour choisir), interrupteur d'opposition à la mesure sans cookie.
+
 # Accueil, sections sous les projets en deux parties, 2026-11-27
 
 Demande d'Eliott : accueil propre, aéré, lisible, surprenant au scroll, dans

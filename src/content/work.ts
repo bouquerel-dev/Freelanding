@@ -193,7 +193,7 @@ export const workItems: WorkItem[] = [
       src: "/work/kpsull/hero-fond.jpg",
       alt: "Un skateur immobile au milieu d’un passage piéton, la foule filée autour de lui",
     },
-    cardMedia: { kind: "video", src: "/work/kpsull/demo.mp4" },
+    cardMedia: { kind: "video", src: "/work/kpsull/demo.mp4", srcMobile: "/work/kpsull/demo-mobile.mp4" },
     /* Plateau 3D, écran à droite. Généré par `bun scripts/mockup-projets.mjs`
        à partir de la démonstration ci-dessus : c'est le vrai site qui joue
        dans la dalle. */
@@ -202,7 +202,7 @@ export const workItems: WorkItem[] = [
         src: "/work/kpsull/mockup-poster.jpg",
         alt: "La page d’accueil de Kpsull affichée sur un portable posé sur un rebord",
       },
-      video: { kind: "video", src: "/work/kpsull/mockup.mp4" },
+      video: { kind: "video", src: "/work/kpsull/mockup.mp4", srcMobile: "/work/kpsull/mockup-mobile.mp4" },
     },
     excerpt:
       "Place de marché reliant des créateurs de mode indépendants à leurs acheteurs : catalogue à facettes, panier et deux types de comptes, menés seul de la conception à la mise en ligne.",
@@ -613,7 +613,7 @@ export const workItems: WorkItem[] = [
       src: "/work/nslysium/hero-fond.jpg",
       alt: "Un salon baigné de lumière, le diffuseur NSLysium posé sur la table basse",
     },
-    cardMedia: { kind: "video", src: "/work/nslysium/demo.mp4" },
+    cardMedia: { kind: "video", src: "/work/nslysium/demo.mp4", srcMobile: "/work/nslysium/demo-mobile.mp4" },
     /* Plateau 3D, écran à gauche : le cadrage alterne d'un projet à l'autre
        pour que la section ne soit pas trois fois la même image. */
     cardMockup: {
@@ -621,7 +621,7 @@ export const workItems: WorkItem[] = [
         src: "/work/nslysium/mockup-poster.jpg",
         alt: "La page d’accueil de NSLysium affichée sur un portable posé sur un rebord",
       },
-      video: { kind: "video", src: "/work/nslysium/mockup.mp4" },
+      video: { kind: "video", src: "/work/nslysium/mockup.mp4", srcMobile: "/work/nslysium/mockup-mobile.mp4" },
     },
     excerpt:
       "Page produit pour un assistant vocal qui centralise sport, nutrition et sommeil : l’objet rendu en 3D temps réel, et une journée racontée au fil du défilement.",

@@ -64,9 +64,22 @@ describe("filtreSansConsentement, sans consentement", () => {
     }
   });
 
-  it("jette la lecture, les clics et le rejeu", () => {
+  it("laisse partir les conversions et la lecture de la page, sans rien de saisi", () => {
     for (const event of [
       "$pageleave",
+      "cta_clicked",
+      "contact_phone_clicked",
+      "contact_email_clicked",
+      "form_submitted",
+      "form_succeeded",
+      "form_failed",
+    ]) {
+      expect(mesure.filtreSansConsentement({ event })).toEqual({ event });
+    }
+  });
+
+  it("jette l'autocapture, les cartes de chaleur et le rejeu", () => {
+    for (const event of [
       "$autocapture",
       "$$heatmap",
       "$snapshot",
@@ -86,6 +99,14 @@ describe("filtreSansConsentement, sans consentement", () => {
   it("lit aussi l'ancien signal porté par la fenêtre", () => {
     navigateur({}, { doNotTrack: "1" });
     expect(mesure.filtreSansConsentement({ event: "$pageview" })).toBeNull();
+  });
+
+  it("ne laisse rien partir après une opposition choisie sur la page Cookies", () => {
+    const stockage = new Map([["eb-opposition-mesure", "1"]]);
+    navigateur({}, { localStorage: { getItem: (cle) => stockage.get(cle) ?? null } });
+    expect(mesure.filtreSansConsentement({ event: "$pageview" })).toBeNull();
+    stockage.clear();
+    expect(mesure.filtreSansConsentement({ event: "$pageview" })).toEqual({ event: "$pageview" });
   });
 
   it("ne laisse rien partir avec Global Privacy Control", () => {
@@ -219,6 +240,17 @@ describe("startAnalytics, les deux régimes", () => {
     expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toEqual({
       event: "$autocapture",
     });
+    /* « Ne pas suivre » cède devant l'accord donné ici… */
+    globalThis.window.doNotTrack = "1";
+    expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toEqual({
+      event: "$autocapture",
+    });
+    /* …l'opposition de la page Cookies, non : plus rien ne part, rejeu compris. */
+    globalThis.window.localStorage = { getItem: (cle) => (cle === "eb-opposition-mesure" ? "1" : null) };
+    expect(mesure.filtreSansConsentement({ event: "$autocapture" })).toBeNull();
+    expect(mesure.filtreSansConsentement({ event: "$snapshot" })).toBeNull();
+    delete globalThis.window.localStorage;
+    delete globalThis.window.doNotTrack;
   });
 
   it("à la révocation, repasse sans cookie et efface ce qui a été posé", async () => {

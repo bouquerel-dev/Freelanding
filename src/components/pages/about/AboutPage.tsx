@@ -362,7 +362,13 @@ export function AboutParcours({
           />
         </div>
 
-        <div className="flex flex-col gap-[64px] tablet:pl-[30px] desktop:gap-[90px] desktop:pl-[40px]">
+        {/* SUR TÉLÉPHONE, UNE LIGNE PAR ÉTAPE (2026-12-09, demande d'Eliott :
+            le parcours faisait 1 920 px à 390, deux écrans et demi). Sous
+            810 px chaque étape se réduit à sa structure, sa nature, sa période
+            et son résumé court ; le rôle, le lieu, l'apport et les domaines ne
+            s'affichent qu'à partir de la tablette. Le texte reste dans le HTML :
+            il est lu par les moteurs et les lecteurs d'écran. */}
+        <div className="flex flex-col gap-[40px] tablet:gap-[64px] tablet:pl-[30px] desktop:gap-[90px] desktop:pl-[40px]">
           {parcours.groupes.map((groupe) => (
             <Reveal
               key={groupe.titre}
@@ -385,22 +391,22 @@ export function AboutParcours({
                 {groupe.etapes.map((etape) => (
                   <li
                     key={`${etape.structure}-${etape.periode}`}
-                    className="grid grid-cols-1 gap-[8px] border-t border-black/10 py-[18px] tablet:grid-cols-[130px_1fr] tablet:gap-x-[20px] desktop:grid-cols-[180px_1fr] desktop:py-[22px]"
+                    className="grid grid-cols-1 gap-[8px] border-t border-black/10 py-[12px] tablet:grid-cols-[130px_1fr] tablet:gap-x-[20px] tablet:py-[18px] desktop:grid-cols-[180px_1fr] desktop:py-[22px]"
                   >
-                    <p className="m-0 text-[12px] font-medium uppercase leading-[1.3] tracking-[-0.01em] text-background/60 tablet:pt-[6px]">
+                    <p className="m-0 hidden text-[12px] font-medium uppercase leading-[1.3] tracking-[-0.01em] text-background/60 tablet:block tablet:pt-[6px]">
                       {etape.periode}
                     </p>
-                    <div className="flex min-w-0 flex-col gap-[6px]">
+                    <div className="flex min-w-0 flex-col gap-[4px] tablet:gap-[6px]">
                       <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px]">
                         {etape.href ? (
                           <Link
                             href={etape.href}
-                            className="text-[20px] font-medium leading-[1.2] tracking-[-0.02em] text-background underline decoration-black/30 underline-offset-[5px] transition-colors duration-200 hover:decoration-background tablet:text-[22px] desktop:text-[26px]"
+                            className="text-[18px] font-medium leading-[1.2] tracking-[-0.02em] text-background underline decoration-black/30 underline-offset-[5px] transition-colors duration-200 hover:decoration-background tablet:text-[22px] desktop:text-[26px]"
                           >
                             {etape.structure}
                           </Link>
                         ) : (
-                          <p className="m-0 text-[20px] font-medium leading-[1.2] tracking-[-0.02em] text-background tablet:text-[22px] desktop:text-[26px]">
+                          <p className="m-0 text-[18px] font-medium leading-[1.2] tracking-[-0.02em] text-background tablet:text-[22px] desktop:text-[26px]">
                             {etape.structure}
                           </p>
                         )}
@@ -408,21 +414,28 @@ export function AboutParcours({
                           {etape.nature}
                         </span>
                       </div>
-                      <p className="m-0 text-[15px] font-medium leading-[1.35] tracking-[-0.01em] text-background">
+                      {/* Téléphone : période et résumé court sur une ligne. */}
+                      <p className="m-0 flex flex-wrap gap-x-[8px] text-[12px] font-medium uppercase leading-[1.3] tracking-[-0.01em] text-background/60 tablet:hidden">
+                        <span>{etape.periode}</span>
+                        <span className="normal-case text-background/80">
+                          {etape.court ?? etape.role}
+                        </span>
+                      </p>
+                      <p className="m-0 hidden text-[15px] font-medium leading-[1.35] tracking-[-0.01em] text-background tablet:block">
                         {etape.role}
                       </p>
                       {etape.lieu ? (
-                        <p className="m-0 text-[12px] font-medium uppercase leading-[1.3] tracking-[-0.01em] text-background/60">
+                        <p className="m-0 hidden tablet:block text-[12px] font-medium uppercase leading-[1.3] tracking-[-0.01em] text-background/60">
                           {etape.lieu}
                         </p>
                       ) : null}
                       {etape.apport ? (
-                        <p className="m-0 mt-[6px] max-w-[60ch] text-[15px] font-medium leading-[1.45] tracking-[-0.01em] text-background/70">
+                        <p className="m-0 mt-[6px] hidden max-w-[60ch] tablet:block text-[15px] font-medium leading-[1.45] tracking-[-0.01em] text-background/70">
                           {etape.apport}
                         </p>
                       ) : null}
                       {etape.domaines?.length ? (
-                        <ul className="m-0 mt-[6px] flex list-none flex-wrap gap-[6px] p-0">
+                        <ul className="m-0 mt-[6px] hidden list-none flex-wrap gap-[6px] p-0 tablet:flex">
                           {etape.domaines.map((domaine) => (
                             <li
                               key={domaine}

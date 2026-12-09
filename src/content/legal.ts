@@ -229,7 +229,8 @@ export const legalDocuments: readonly LegalDocument[] = [
     summary:
       "Ce que je collecte, pourquoi, combien de temps, et comment reprendre la main. Sans brouillard.",
     // Section 10 (API YouTube) ajoutée le 2026-11-26 pour l’audit Google du cockpit.
-    lastUpdated: "2026-11-26",
+    // 2026-12-09 : mesure sans cookie élargie aux clics de contact et à la lecture, page Cookies.
+    lastUpdated: "2026-12-09",
     body: [
       { type: "heading", level: 2, text: "1. Qui traite vos données" },
       {
@@ -285,7 +286,7 @@ export const legalDocuments: readonly LegalDocument[] = [
           "Tenir la comptabilité et répondre à l’administration fiscale. Base légale : obligation légale (art. 6.1.c RGPD). Données : identité, coordonnées de facturation, montants. Durée : 10 ans, article L. 123-22 du code de commerce.",
           "Bloquer les envois automatisés sur le formulaire. Base légale : intérêt légitime à protéger le service (art. 6.1.f RGPD). Données : signaux techniques du navigateur et adresse IP, traités par Google reCAPTCHA ou Cloudflare Turnstile. Durée : le temps de la vérification, aucune conservation de mon côté.",
           "Assurer le fonctionnement et la sécurité du serveur. Base légale : intérêt légitime à maintenir le service disponible et à détecter les abus (art. 6.1.f RGPD). Données : adresse IP, date et heure, page demandée, navigateur, code de réponse. Durée : 12 mois au maximum.",
-          "Compter les visites sans cookie ni identifiant durable, pour savoir quelles pages sont lues et d’où viennent les visiteurs. Base légale : intérêt légitime à mesurer la fréquentation du site (art. 6.1.f RGPD) ; ce comptage est dispensé de consentement parce qu’il se limite à cette finalité. Données : page vue, provenance, appareil, étapes franchies dans la prise de rendez-vous (sujet, créneau choisi, rendez-vous confirmé, jamais ce que vous saisissez), et une empreinte calculée chaque jour à partir de l’adresse IP et du navigateur, qui ne permet pas de vous suivre d’un jour à l’autre ni d’un site à l’autre. Durée : 13 mois au maximum. Vous pouvez vous y opposer en activant le signal « Ne pas suivre » ou Global Privacy Control de votre navigateur : le site n’envoie alors plus rien.",
+          "Compter les visites sans cookie ni identifiant durable, pour savoir quelles pages sont lues et d’où viennent les visiteurs. Base légale : intérêt légitime à mesurer la fréquentation du site (art. 6.1.f RGPD) ; ce comptage est dispensé de consentement parce qu’il se limite à cette finalité. Données : page vue, provenance, appareil, étapes franchies dans la prise de rendez-vous (sujet, créneau choisi, rendez-vous confirmé), clics sur les boutons d’appel, d’e-mail et de réservation, issue des formulaires, temps passé et profondeur de lecture, jamais ce que vous saisissez, et une empreinte calculée chaque jour à partir de l’adresse IP et du navigateur, qui ne permet pas de vous suivre d’un jour à l’autre ni d’un site à l’autre. Durée : 13 mois au maximum. Vous pouvez vous y opposer sur la page Cookies, ou en activant le signal « Ne pas suivre » ou Global Privacy Control de votre navigateur : le site n’envoie alors plus rien.",
           "Mesurer l’audience du site et comprendre ce qui vous a été utile. Base légale : votre consentement (art. 6.1.a RGPD), donné dans la bannière et retirable à tout moment. Données : pages vues, provenance, clics, progression, appareil, adresse IP. Cette adresse sert à situer la visite par pays, elle n’est jamais rapprochée de votre identité. Durée : 13 mois au maximum, conformément aux recommandations de la CNIL.",
           "Rejouer une navigation, sans identification nominative, pour repérer ce qui bloque. Base légale : votre consentement (art. 6.1.a RGPD), distinct du précédent. Données : parcours et interactions rattachés à un identifiant technique et non à votre nom, toute saisie étant masquée avant enregistrement. Durée : 1 mois.",
         ],
@@ -354,7 +355,7 @@ export const legalDocuments: readonly LegalDocument[] = [
         style: "unordered",
         items: [
           "Le cookie qui mémorise votre choix de consentement, six mois, pour ne pas vous reposer la question à chaque page. Sans lui, refuser ne servirait à rien.",
-          "PostHog, pour le comptage des visites sans cookie : aucun cookie ni stockage dans votre navigateur, seulement la page vue, la provenance et les étapes de la prise de rendez-vous. Le signal « Ne pas suivre » de votre navigateur le coupe.",
+          "PostHog, pour le comptage des visites sans cookie : aucun cookie ni stockage dans votre navigateur, seulement la page vue, la provenance, les étapes de la prise de rendez-vous, les clics sur les boutons de contact et la profondeur de lecture. L’interrupteur de la page Cookies ou le signal « Ne pas suivre » de votre navigateur le coupe.",
           "Google reCAPTCHA ou Cloudflare Turnstile, chargé au moment où vous commencez à remplir un formulaire, pour distinguer un humain d’un robot. La CNIL range cette finalité de sécurité parmi les traceurs exemptés de consentement : il ne sert ni à vous reconnaître d’un site à l’autre, ni à mesurer quoi que ce soit.",
         ],
       },
@@ -373,7 +374,7 @@ export const legalDocuments: readonly LegalDocument[] = [
       },
       {
         type: "paragraph",
-        text: "Votre choix se modifie à tout moment par le lien « Cookies », en pied de page, à côté des mentions légales. Refuser ne dégrade rien : le site fonctionne à l’identique. Votre navigateur permet aussi de bloquer les cookies, au risque de gêner d’autres sites que celui-ci.",
+        text: "Votre choix se modifie à tout moment sur la page Cookies, que le lien « Cookies » du pied de page ouvre depuis chaque page. Refuser ne dégrade rien : le site fonctionne à l’identique. Votre navigateur permet aussi de bloquer les cookies, au risque de gêner d’autres sites que celui-ci.",
       },
       { type: "heading", level: 2, text: "7. Sécurité" },
       {

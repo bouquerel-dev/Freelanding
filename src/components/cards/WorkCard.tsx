@@ -74,15 +74,32 @@ function padIndex(n: number): string {
 const LARGEUR_AFFICHE = 1080;
 const CLASSE_VIDEO = "absolute inset-0 block h-full w-full object-cover object-center";
 
+/** Sous cette largeur, la carte est en colonne et sa vignette fait 350 px. */
+const REQUETE_PETIT_ECRAN = "(max-width: 809px)";
+
+function petitEcran(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia(REQUETE_PETIT_ECRAN).matches;
+}
+
 function WorkCardVideo({
   src,
+  srcMobile,
   poster,
   reducedMotion,
+  afficheSeuleSurPetitEcran = false,
 }: {
   src: string;
+  /** Encodage léger, servi sous 810 px de large quand il existe. */
+  srcMobile?: string;
   /** Chemin du fichier, pas l'adresse optimisée. */
   poster: string;
   reducedMotion: boolean;
+  /**
+   * Fond flouté de la carte : sur téléphone, l'affiche suffit. Une vidéo
+   * floutée à 9 px et assombrie de 40 % ne se distingue pas d'une image fixe,
+   * et elle coûtait le même mégaoctet que la vignette nette.
+   */
+  afficheSeuleSurPetitEcran?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const urlAffiche = urlImageFond(poster, LARGEUR_AFFICHE);
@@ -104,6 +121,12 @@ function WorkCardVideo({
       pause();
       return;
     }
+    const surPetitEcran = petitEcran();
+    if (afficheSeuleSurPetitEcran && surPetitEcran) {
+      pause();
+      return;
+    }
+    const fichier = surPetitEcran && srcMobile ? srcMobile : src;
 
     /* LE FICHIER N'EST DEMANDÉ QU'À L'APPROCHE DE L'ÉCRAN. Avec `preload`
        dans le HTML, les quatre vidéos de projets partaient au chargement de
@@ -113,7 +136,7 @@ function WorkCardVideo({
     const charger = () => {
       if (source) return;
       source = true;
-      video.src = src;
+      video.src = fichier;
     };
 
     const play = () => {
@@ -149,7 +172,7 @@ function WorkCardVideo({
       observer.disconnect();
       pause();
     };
-  }, [reducedMotion, src]);
+  }, [afficheSeuleSurPetitEcran, reducedMotion, src, srcMobile]);
 
   return (
     <video
@@ -184,18 +207,22 @@ function WorkCardMedia({
   reducedMotion,
   alt,
   sizes,
+  afficheSeuleSurPetitEcran = false,
 }: {
   media: ResolvedWorkCardMedia;
   reducedMotion: boolean;
   alt: string;
   sizes: string;
+  afficheSeuleSurPetitEcran?: boolean;
 }) {
   if (media.kind === "video") {
     return (
       <WorkCardVideo
         src={media.src}
+        srcMobile={media.srcMobile}
         poster={media.poster.src}
         reducedMotion={reducedMotion}
+        afficheSeuleSurPetitEcran={afficheSeuleSurPetitEcran}
       />
     );
   }
@@ -381,11 +408,14 @@ export function WorkCardBackground({ work }: { work: WorkItem }) {
 
   return (
     <div className="absolute inset-0 z-[1] overflow-hidden [filter:brightness(0.6)]">
+      {/* `50vw` et non `100vw` : flouté à 9 px, le fond ne montre aucun
+          détail que la demi-définition perdrait. */}
       <WorkCardMedia
         media={media}
         reducedMotion={reducedMotion}
         alt=""
-        sizes="100vw"
+        sizes="50vw"
+        afficheSeuleSurPetitEcran
       />
       {/* framer-15xox3v : overlay flou (backdrop-filter blur 9px) */}
       <div className="absolute inset-0 backdrop-blur-[9px]" />

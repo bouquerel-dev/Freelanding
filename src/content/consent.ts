@@ -18,15 +18,26 @@
 export const consentCopy = {
   eyebrow: "Confidentialité",
   title: "Mesure d’audience",
-  body: "Sans votre accord, je compte les visites, sans cookie. Avec, je mesure aussi votre parcours.",
-  policyLabel: "politique de confidentialité",
-  /** Lien court de la barre fermée, suivi de « Personnaliser ». */
-  policyShort: "Détails",
-  policyHref: "/legal/politique-de-confidentialite",
+  /*
+   * PREMIER ÉCRAN EN UNE LIGNE (2026-12-09, demande d'Eliott : un bandeau
+   * réduit au minimum). La phrase nomme la finalité et dit que rien ne part
+   * sans accord ; le détail est derrière « Réglages » et sur la page Cookies.
+   */
+  body: "Cookies de mesure d’audience, avec votre accord.",
+  /** Phrase du panneau déplié, où la place permet de dire ce qui se passe sans accord. */
+  bodyPanel: "Sans votre accord, je compte seulement les visites, sans cookie. Avec, je mesure aussi votre parcours.",
+  policyLabel: "page Cookies",
+  policyHref: "/cookies",
 
-  acceptAll: "Tout accepter",
-  rejectAll: "Tout refuser",
-  customise: "Personnaliser",
+  /*
+   * ACCEPTER EST UN BOUTON, REFUSER UN LIEN À UN CLIC (2026-12-09, décision
+   * d'Eliott arbitrée par la conformité CNIL). « Continuer sans accepter » est
+   * la formule que la CNIL cite elle-même (recommandation du 17 septembre
+   * 2020) : un lien visible, lisible, dans le bandeau, qui refuse en un clic.
+   */
+  acceptAll: "Accepter",
+  rejectAll: "Continuer sans accepter",
+  customise: "Réglages",
   savePreferences: "Enregistrer mes choix",
   back: "Retour",
   close: "Fermer",

@@ -9,9 +9,12 @@
  *    `cookieless_mode: "on_reject"` : aucun cookie `ph_…`, aucune entrée
  *    `localStorage`, l'identité de visite est un hachage calculé par PostHog
  *    sur ses serveurs et renouvelé chaque jour. `filtreSansConsentement` ne
- *    laisse partir que les vues de page et la trace du choix : ni clics, ni
- *    défilement, ni carte de chaleur, ni rejeu. Ce périmètre (pages vues,
- *    provenance) est celui que la CNIL dispense de consentement.
+ *    laisse partir qu'une liste fermée : vues de page, étapes de réservation,
+ *    clics sur les boutons de contact, issue des formulaires, temps et
+ *    profondeur de lecture. Ni autocapture, ni carte de chaleur, ni rejeu. Ce
+ *    périmètre (audience et activité du site, pour le seul éditeur, sans
+ *    identifiant durable) est celui que la CNIL dispense de consentement. Le
+ *    visiteur s'y oppose sur la page `/cookies` ou par « Ne pas suivre ».
  *
  * 2. AVEC CONSENTEMENT : mesure complète, cookies et rejeu selon les cases.
  *
@@ -32,6 +35,7 @@ import {
 } from "./config";
 import { CONSENT_TTL_DAYS, type ConsentChoices } from "./consent";
 import { masquerJetons } from "./masque";
+import { lireOpposition } from "./opposition";
 
 type Properties = Record<string, unknown>;
 
@@ -43,7 +47,6 @@ let consentGranted = false;
 /**
  * Ce qui part SANS consentement, énuméré. Tout le reste est jeté avant l'envoi.
  * `consent_updated` y figure pour connaître la part de refus, sans identifiant.
- * `$pageleave` n'y est pas : il porte le temps de lecture et le défilement.
  */
 const EVENEMENTS_SANS_CONSENTEMENT = new Set([
   "$pageview",
@@ -64,6 +67,23 @@ const EVENEMENTS_SANS_CONSENTEMENT = new Set([
   "rdv_form_started",
   "rdv_confirmed",
   "rdv_failed",
+  /*
+   * LES CONVERSIONS ET LA LECTURE, depuis le 2026-12-09. Sans elles, la mesure
+   * exemptée disait d'où venaient les visiteurs mais pas s'ils appelaient,
+   * écrivaient ou lisaient la page : la question que pose Eliott chaque
+   * semaine. Ces événements restent dans la finalité exemptée (mesurer
+   * l'audience et l'activité du site, pour le seul éditeur) : un clic sur un
+   * bouton de contact, l'issue d'un formulaire sans rien de ce qui y est écrit,
+   * le temps actif et la profondeur de lecture à la sortie. Ni autocapture, ni
+   * carte de chaleur, ni rejeu : ceux-là restent sous consentement.
+   */
+  "$pageleave",
+  "cta_clicked",
+  "contact_phone_clicked",
+  "contact_email_clicked",
+  "form_submitted",
+  "form_succeeded",
+  "form_failed",
 ]);
 
 /**
@@ -76,6 +96,7 @@ function oppositionSignalee(): boolean {
   const nav = window.navigator as Navigator & { globalPrivacyControl?: unknown };
   const win = window as Window & { doNotTrack?: unknown };
   return (
+    lireOpposition() ||
     nav.doNotTrack === "1" ||
     win.doNotTrack === "1" ||
     nav.globalPrivacyControl === true
@@ -116,7 +137,14 @@ export function visiteAutomatisee(): boolean {
 export function filtreSansConsentement<T extends { event: string }>(
   event: T | null,
 ): T | null {
-  if (!event || consentGranted) return event;
+  if (!event) return event;
+  /* L'OPPOSITION CHOISIE SUR LA PAGE COOKIES COUPE TOUT, accord compris : la
+     page promet « il n'envoie plus rien », rejeu de session inclus (ses
+     `$snapshot` passent aussi par ce filtre). « Ne pas suivre » et GPC, réglés
+     une fois pour tous les sites, cèdent en revanche devant un accord donné
+     ici. */
+  if (lireOpposition()) return null;
+  if (consentGranted) return event;
   if (oppositionSignalee()) return null;
   return EVENEMENTS_SANS_CONSENTEMENT.has(event.event) ? event : null;
 }

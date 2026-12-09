@@ -44,4 +44,23 @@ describe("parcours de la page À propos", () => {
     const listes = html.match(/<ul\b/g) ?? [];
     expect(listes).toHaveLength(formation?.etapes.length ?? -1);
   });
+
+  it("sur téléphone, résume chaque ligne par sa période et son résumé court", () => {
+    const etape = experience?.etapes[0];
+    expect(etape?.court).toBeTruthy();
+    expect(html).toContain(`<span>${etape?.periode}</span>`);
+    expect(html).toContain(`>${etape?.court}</span>`);
+  });
+
+  it("sans résumé court ni lieu, le rôle prend la ligne et rien ne reste vide", () => {
+    const [premiere] = parcours.groupes[0].etapes;
+    const nue = { ...premiere, court: undefined, lieu: undefined };
+    const seul = renderToStaticMarkup(
+      createElement(AboutParcours, {
+        parcours: { ...parcours, groupes: [{ titre: "Expérience", etapes: [nue] }] },
+      }),
+    );
+    expect(seul).toContain(`normal-case text-background/80">${nue.role}</span>`);
+    expect(seul).not.toContain(premiere.lieu);
+  });
 });

@@ -15,6 +15,7 @@ describe("getWorkCardMedia", () => {
     expect(getWorkCardMedia(kpsull)).toEqual({
       kind: "video",
       src: "/work/kpsull/mockup.mp4",
+      srcMobile: "/work/kpsull/mockup-mobile.mp4",
       poster: kpsull.cardMockup.poster,
     });
   });
@@ -43,6 +44,7 @@ describe("getWorkCardMedia", () => {
     expect(getWorkCardMedia(sansPlateau)).toEqual({
       kind: "video",
       src: "/work/kpsull/demo.mp4",
+      srcMobile: "/work/kpsull/demo-mobile.mp4",
       poster: kpsull.cover,
     });
   });
