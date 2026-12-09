@@ -130,7 +130,7 @@ const nextConfig: NextConfig = {
        * Google les avait indexées. Chacune vise la page qui porte aujourd'hui la
        * même intention.
        */
-      { source: "/creation-site-internet", destination: "/services/logiciel-metier", statusCode: 301 },
+      { source: "/creation-site-internet", destination: "/services/creation-site-internet", statusCode: 301 },
       { source: "/logiciel-sur-mesure", destination: "/services/logiciel-metier", statusCode: 301 },
       { source: "/developpeur-web-caen", destination: "/logiciel-sur-mesure-caen", statusCode: 301 },
       /* Francisation des slugs légaux (2026-08-28). */
@@ -229,13 +229,18 @@ const nextConfig: NextConfig = {
       /*
        * UNE SEULE OFFRE, décision d'Eliott du 2026-10-30, en ligne le 2026-10-31.
        * Ces pages vendaient le site vitrine ou le CTO à temps partagé. Chacune
-       * vise la page qui porte le plus proche de son intention : la ville pour
-       * la ville, le prix pour le prix. Le blog garde ses adresses.
+       * vise la page qui porte le plus proche de son intention. Le blog garde
+       * ses adresses.
+       *
+       * LE SITE REVIENT LE 2026-12-09 (décision d'Eliott) : l'ancienne page du
+       * site vitrine, sa page de prix, sa page pour les artisans et sa page de
+       * Caen visent toutes la page du site, qui porte le prix et vise Caen dans
+       * son titre.
        */
-      { source: "/services/site-vitrine", destination: "/services/logiciel-metier", statusCode: 301 },
-      { source: "/services/site-vitrine/prix", destination: "/services/logiciel-metier/prix", statusCode: 301 },
-      { source: "/services/site-vitrine/artisans", destination: "/logiciel-metier", statusCode: 301 },
-      { source: "/creation-site-internet-caen", destination: "/logiciel-sur-mesure-caen", statusCode: 301 },
+      { source: "/services/site-vitrine", destination: "/services/creation-site-internet", statusCode: 301 },
+      { source: "/services/site-vitrine/prix", destination: "/services/creation-site-internet", statusCode: 301 },
+      { source: "/services/site-vitrine/artisans", destination: "/services/creation-site-internet", statusCode: 301 },
+      { source: "/creation-site-internet-caen", destination: "/services/creation-site-internet", statusCode: 301 },
       { source: "/services/cto-referent-ia", destination: "/services/automatisation", statusCode: 301 },
       /* Le transport passe sur le gabarit des pages métier (2026-10-31). */
       {

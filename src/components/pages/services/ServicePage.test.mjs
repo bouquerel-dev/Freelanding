@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it } from "bun:test";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 
 import { herosPages } from "@/content/heros-pages";
-import { prestations } from "@/content/offre";
+import { accompagnementsSite, prestation, prestations, prixMensuel } from "@/content/offre";
+import { pageCreationSite, pointAccompagnement } from "@/content/page-creation-site";
 import { pageLogicielCaen } from "@/content/page-logiciel-caen";
 import { pagesSecteur } from "@/content/pages-secteur";
 import { pagesTheme } from "@/content/pages-theme";
-import { marchesFilAriane, servicePageLabels } from "@/content/service-pages";
+import { marchesFilAriane, prixAffiche, servicePageLabels } from "@/content/service-pages";
 import { content } from "@/lib/content";
 import { PageTheme } from "./PageTheme";
 import { FilAriane, ServicePage } from "./ServicePage";
@@ -64,7 +65,7 @@ describe("FilAriane", () => {
 
 describe("ServicePage, fil d'Ariane en pied de page", async () => {
   const site = await content.getSiteConfig();
-  // Depuis le 2026-10-31, la seule prestation est le logiciel métier.
+  // Le logiciel métier ouvre la liste ; le site le suit depuis le 2026-12-09.
   const [logiciel] = prestations;
   const heroLogiciel = herosPages.prestations["logiciel-metier"];
 
@@ -73,7 +74,7 @@ describe("ServicePage, fil d'Ariane en pied de page", async () => {
   });
 
   it("clôt <main> sur la page de prestation", () => {
-    expect(prestations.map((p) => p.slug)).toEqual(["logiciel-metier"]);
+    expect(prestations.map((p) => p.slug)).toEqual(["logiciel-metier", "creation-site-internet"]);
     const main = principal(ServicePage({ prestation: logiciel, site }));
     const fil = dernier(main);
     expect(fil.type).toBe(FilAriane);
@@ -129,5 +130,67 @@ describe("PageTheme, fil d'Ariane en pied de page", async () => {
     const main = principal(PageTheme({ page: pagesTheme[0], site }));
     const enTete = trouve(main, (noeud) => noeud.type === "section");
     expect(enTete.props.className).toContain("min-h-[calc(70svh/var(--zoom-ecran,1))]");
+  });
+});
+
+/**
+ * LA PAGE DU SITE INTERNET (2026-12-09) : le même gabarit que le logiciel, avec
+ * son prix de départ, ses sections, ses formules au mois et sa FAQ. Le rendu
+ * passe par un flux, parce que le pied de page est un composant asynchrone.
+ */
+async function rendre(element) {
+  const flux = await renderToReadableStream(element);
+  await flux.allReady;
+  return new Response(flux).text();
+}
+
+/** Le contenu de `<main>`, sans l'en-tête, le pied de page ni le menu flottant. */
+const dansMain = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+
+describe("ServicePage du site internet", async () => {
+  const site = await content.getSiteConfig();
+  const pageSite = await rendre(ServicePage({ prestation: prestation("site"), site }));
+  const mainSite = dansMain(pageSite);
+  const mainLogiciel = dansMain(await rendre(ServicePage({ prestation: prestation("logiciel"), site })));
+
+  it("affiche le prix de départ dans le héros et dans l'offre", () => {
+    const prix = prixAffiche(prestation("site"));
+    expect(prix).toBe("À partir de 3 000 € HT");
+    expect(mainSite.split(prix).length - 1).toBeGreaterThanOrEqual(2);
+    expect(mainSite).not.toContain(servicePageLabels.chapoPrix);
+    expect(mainSite).toContain(pageCreationSite.reassurance);
+  });
+
+  it("pose ses sections autour de l'offre, dans l'ordre", () => {
+    const ordre = [
+      ...pageCreationSite.sectionsAvant.map((s) => `data-section="secteur-${s.id}"`),
+      'data-section="packs"',
+      ...pageCreationSite.sectionsApres.map((s) => `data-section="secteur-${s.id}"`),
+      'data-section="sur-mesure"',
+    ];
+    const positions = ordre.map((marque) => mainSite.indexOf(marque));
+    for (const position of positions) expect(position).toBeGreaterThan(-1);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  it("présente chaque formule au mois avec son prix, et sa propre FAQ", () => {
+    for (const a of accompagnementsSite) expect(mainSite).toContain(pointAccompagnement(a).titre);
+    for (const item of pageCreationSite.faq.items) expect(mainSite).toContain(item.question);
+  });
+
+  it("mène au rendez-vous sujet « site », jamais « logiciel »", () => {
+    const liens = [...mainSite.matchAll(/href="(\/rdv[^"]*)"/g)].map((m) => m[1]);
+    expect(liens.length).toBeGreaterThanOrEqual(2);
+    for (const lien of liens) expect(lien).toBe("/rdv?sujet=site");
+  });
+
+  it("laisse le logiciel sur devis, sans aucune section ni aucun prix du site", () => {
+    expect(mainLogiciel).toContain(servicePageLabels.chapoPrix);
+    expect(mainLogiciel).toContain(servicePageLabels.prixOffre);
+    expect(mainLogiciel).not.toMatch(/€ HT/u);
+    expect(mainLogiciel).not.toContain('data-section="secteur-objectif"');
+    for (const a of accompagnementsSite) expect(mainLogiciel).not.toContain(prixMensuel(a));
+    const liens = [...mainLogiciel.matchAll(/href="(\/rdv[^"]*)"/g)].map((m) => m[1]);
+    for (const lien of liens) expect(lien).toBe("/rdv?sujet=logiciel");
   });
 });

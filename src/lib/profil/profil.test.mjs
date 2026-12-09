@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { prestations } from "@/content/offre";
+import { prestation, prestations } from "@/content/offre";
+import { services } from "@/content/services";
 import { IDS_CLIENT, IDS_RENDEZ_VOUS, lienRendezVous } from "@/content/rendez-vous";
 import { workItems } from "@/content/work";
 import { faqItems } from "@/content/faq";
@@ -21,8 +22,14 @@ describe("profil complet de la vue Agent", () => {
     expect(markdown).toContain("Prix fixé au devis.");
     expect(markdown).not.toMatch(/\b6\s000|à partir de \d|prix de départ/iu);
     expect(consignesDuPrompt()).not.toMatch(/prix de départ/iu);
-    for (const prestation of prestations) {
-      for (const ligne of [...prestation.inclus, ...prestation.faitMonter]) {
+    // Le profil décrit les offres de l'accordéon, qui porte le logiciel seul.
+    // Le site, revenu le 2026-12-09, n'y est pas : son prix ne sort pas de sa
+    // page, et le profil n'en écrit aucun.
+    const decrites = prestations.filter((p) => services.some((s) => s.title === p.nom));
+    expect(decrites.map((p) => p.id)).toEqual(["logiciel"]);
+    expect(markdown).not.toContain(prestation("site").inclus[0]);
+    for (const offre of decrites) {
+      for (const ligne of [...offre.inclus, ...offre.faitMonter]) {
         expect(markdown).toContain(ligne);
       }
     }

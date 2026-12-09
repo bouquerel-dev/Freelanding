@@ -10,7 +10,15 @@
  * CE QUI NE FIGURE PAS ICI : les périmètres. Ils vivent dans
  * `offre.ts`, seule source des montants.
  */
-import type { Prestation, PrestationId } from "./offre";
+import {
+  aPartirDeHT,
+  capitale,
+  PLANCHER_SITE,
+  prixDEntree,
+  type Prestation,
+  type PrestationId,
+} from "./offre";
+import { pageCreationSite, type ContenuPrestation } from "./page-creation-site";
 import { lienVersPageLogicielCaen } from "./page-logiciel-caen";
 import { avantLienPrix, pagePrixLogiciel } from "./page-prix-logiciel";
 import { pageTheme } from "./pages-theme";
@@ -75,7 +83,35 @@ export const servicePageSeo: Record<
       "Remplacez Excel par un logiciel de gestion fait pour votre métier : la tâche qui vous bloque disparaît, l’IA fait le sale boulot. Sur mesure, le code à votre nom.",
     h1: "Logiciel métier sur mesure pour PME",
   },
+  /* Requête locale : la ville s'écrit dans le titre (voir plus haut). Le prix
+     de départ entre dans la description, composé depuis `offre.ts`. */
+  site: {
+    titre: "Création de site internet à Caen · Eliott Bouquerel",
+    description: `Un site qui fait appeler, réserver ou demander un devis, ${aPartirDeHT(PLANCHER_SITE)}. Ensuite, référencement local et Google Ads au mois.`,
+    h1: "Création de site internet",
+  },
 };
+
+/**
+ * LE CONTENU PROPRE À UNE PRESTATION, posé dans le gabarit commun : sections,
+ * phrase du prix et FAQ. Le logiciel métier n'en a pas, il garde le gabarit nu.
+ */
+export const contenuParPrestation: Partial<Record<PrestationId, ContenuPrestation>> = {
+  site: pageCreationSite,
+};
+
+/**
+ * LE PRIX AFFICHÉ D'UNE PRESTATION : « À partir de 3 000 € HT » quand elle
+ * porte un plancher (le site), `sansPrix` sinon (le logiciel) : « Sur devis »
+ * dans l'offre, « Prix sur devis » dans le chapô du héros.
+ */
+export function prixAffiche(
+  p: Prestation,
+  sansPrix: string = servicePageLabels.prixOffre,
+): string {
+  const prix = prixDEntree(p);
+  return prix === undefined ? sansPrix : capitale(prix);
+}
 
 export const servicePageLabels = {
   /*

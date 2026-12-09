@@ -3,10 +3,17 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  accompagnement,
+  accompagnementsSite,
+  aPartirDeHT,
+  capitale,
   euros,
+  PLANCHER_SITE,
   prestation,
   prestations,
   PRIX_AU_DEVIS,
+  prixDEntree,
+  prixMensuel,
   repereAgenceLogiciel,
   SUR_DEVIS,
 } from "./offre.ts";
@@ -24,13 +31,16 @@ import {
   lienRendezVous,
 } from "./rendez-vous.ts";
 
-/** Toutes les offres publiées : depuis le 2026-10-31, le logiciel métier seul. */
+/** Toutes les offres publiées : le logiciel métier et, depuis le 2026-12-09, le site. */
 const OFFRES = [...prestations];
 
+/** Les offres de l'accordéon de `/a-propos` : le logiciel seul, le site n'y entre pas. */
+const OFFRES_ACCORDEON = OFFRES.filter((p) => services.some((s) => s.title === p.nom));
+
 /**
- * AUCUN PRIX D'ELIOTT SUR LE SITE, décision du 2026-11-01 : « les prix c'est
- * uniquement sur devis ». Ces tests figeaient un plancher « à partir de » écrit
- * à un seul endroit ; ils gardent maintenant son absence.
+ * AUCUN PRIX D'ELIOTT SUR LE LOGICIEL, décision du 2026-11-01 : « les prix c'est
+ * uniquement sur devis ». Une seule exception depuis le 2026-12-09 : le site,
+ * « à partir de 3 000 € HT », et ses formules au mois, sur sa seule page.
  *
  * Les paliers à prix ferme du 2026-09-23 sont supprimés depuis le 2026-10-05.
  */
@@ -49,19 +59,49 @@ const PALIERS_SUPPRIMES = [
   "L’Automatisation",
 ];
 
-describe("l'offre ne porte aucun montant", () => {
-  test("une seule prestation, le logiciel métier, au slug unique", () => {
-    // Décision d'Eliott du 2026-10-30, appliquée le 2026-10-31 : une seule
-    // offre. Le site vitrine, l'intégration IA et le CTO n'existent plus.
-    expect(prestations.map((p) => p.id)).toEqual(["logiciel"]);
+describe("seul le site porte un montant", () => {
+  test("deux prestations, le logiciel métier et le site, aux slugs uniques", () => {
+    // Une seule offre du 2026-10-31 au 2026-12-09, puis le site revient
+    // (décision d'Eliott). L'intégration IA et le CTO n'existent toujours pas.
+    expect(prestations.map((p) => p.id)).toEqual(["logiciel", "site"]);
     expect(prestation("logiciel").nom).toBe("Logiciel métier");
+    expect(prestation("site").nom).toBe("Site internet");
+    expect(prestation("site").slug).toBe("creation-site-internet");
     const slugs = prestations.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  test("aucune offre ne porte de plancher", () => {
-    // Décision d'Eliott du 2026-11-01 : le prix se fixe au devis.
-    for (const offre of OFFRES) expect("plancher" in offre, offre.nom).toBe(false);
+  test("le logiciel reste sur devis, le site part de 3 000 € HT", () => {
+    // Décision d'Eliott du 2026-11-01 pour le logiciel, du 2026-12-09 pour le site.
+    expect("plancher" in prestation("logiciel")).toBe(false);
+    expect(prixDEntree(prestation("logiciel"))).toBeUndefined();
+    expect(PLANCHER_SITE).toBe(3000);
+    expect(prestation("site").plancher).toBe(PLANCHER_SITE);
+    expect(prixDEntree(prestation("site"))).toBe("à partir de 3\u00A0000\u00A0€\u00A0HT");
+    expect(aPartirDeHT(PLANCHER_SITE)).toBe(prixDEntree(prestation("site")));
+    expect(capitale(aPartirDeHT(PLANCHER_SITE))).toBe("À partir de 3\u00A0000\u00A0€\u00A0HT");
+  });
+
+  test("les formules au mois reprennent les montants du vault, et rien d'autre", () => {
+    // `offre-grille-prix.md`, « ENTRÉES ET RÉCURRENT » : maintenance 90,
+    // Visibilité (référencement local) 290, Google Ads seul 250, Croissance 690.
+    expect(accompagnementsSite.map((a) => [a.id, a.mensuel])).toEqual([
+      ["maintenance", 90],
+      ["referencement", 290],
+      ["google-ads", 250],
+      ["croissance", 690],
+    ]);
+    expect(prixMensuel(accompagnement("referencement"))).toBe("290\u00A0€\u00A0HT par mois");
+    // Seules les formules qui achètent des annonces annoncent le budget Google.
+    expect(accompagnementsSite.filter((a) => a.budgetGoogle).map((a) => a.id)).toEqual([
+      "google-ads",
+      "croissance",
+    ]);
+    for (const a of accompagnementsSite) {
+      expect(a.contenu.length, a.nom).toBeGreaterThan(60);
+      expect(a.contenu, a.nom).not.toMatch(/\u20AC/u);
+    }
+    expect(() => accompagnement("inexistante")).toThrow();
   });
 
   test("les anciennes offres ne sont plus exportées", () => {
@@ -70,7 +110,7 @@ describe("l'offre ne porte aucun montant", () => {
     const source = readFileSync(fileURLToPath(new URL("./offre.ts", import.meta.url)), "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, " ")
       .replace(/(^|[^:])\/\/[^\n]*/g, "$1 ");
-    for (const nom of ["integrationIA", "ctoReferentIA", "CTO_QUATRE_JOURS", "repereAgenceSite", "PERIODES", "prixPlancher", "prixAffiche", "aPartirDe", "plancherSuivi", "tauxSuivi", "TAUX_SUIVI", "PLANCHER_SUIVI", "suiviMensuel"]) {
+    for (const nom of ["integrationIA", "ctoReferentIA", "CTO_QUATRE_JOURS", "repereAgenceSite", "PERIODES", "prixPlancher", "prixAffiche", "plancherSuivi", "tauxSuivi", "TAUX_SUIVI", "PLANCHER_SUIVI", "suiviMensuel"]) {
       expect(source, `« ${nom} » est revenu dans offre.ts`).not.toContain(nom);
     }
     expect(() => prestation("vitrine")).toThrow();
@@ -220,13 +260,14 @@ describe("aucun nom de palier ne reste dans src/", () => {
   });
 });
 
-describe("le site dit « sur devis » partout où il parle de prix", () => {
-  test("l'accordéon annonce « sur devis », sans montant", () => {
-    for (const p of OFFRES) {
-      const presta = services.find((s) => s.title === p.nom);
-      expect(presta, `prestation « ${p.nom} » absente de services.ts`).toBeDefined();
-      expect(presta.price).toBe(SUR_DEVIS);
+describe("le site dit « sur devis » partout où il parle de prix, hors la page du site", () => {
+  test("l'accordéon porte le logiciel « sur devis », et pas le site", () => {
+    expect(OFFRES_ACCORDEON.map((p) => p.id)).toEqual(["logiciel"]);
+    for (const p of OFFRES_ACCORDEON) {
+      expect(services.find((s) => s.title === p.nom).price).toBe(SUR_DEVIS);
     }
+    // Le prix du site ne se lit que sur sa page : l'accordéon ne le porte pas.
+    expect(services.some((s) => s.title === prestation("site").nom)).toBe(false);
   });
 
   test("chaque prestation a une page SEO déclarée au manifeste, et À propos n’y mène pas", () => {
@@ -237,7 +278,7 @@ describe("le site dit « sur devis » partout où il parle de prix", () => {
     for (const p of prestations) {
       const attendu = `/services/${p.slug}`;
       expect(chemins, `${attendu} manque au manifeste`).toContain(attendu);
-      expect(services.find((s) => s.title === p.nom).cta?.href).not.toBe(attendu);
+      expect(services.find((s) => s.title === p.nom)?.cta?.href).not.toBe(attendu);
     }
   });
 
@@ -279,11 +320,12 @@ describe("le site dit « sur devis » partout où il parle de prix", () => {
       );
     }
     // La prestation passe par la table, jamais par son propre identifiant.
-    for (const p of prestations) {
+    for (const p of OFFRES_ACCORDEON) {
       const presta = services.find((s) => s.title === p.nom);
       expect(presta.rdvHref).toBe(lienRendezVous(RDV_PAR_PRESTATION[p.id]));
     }
     expect(RDV_PAR_PRESTATION.logiciel).toBe("logiciel");
+    expect(RDV_PAR_PRESTATION.site).toBe("site");
     // Logiciel, site, IA, autre (« decouverte »), puis les rendez-vous de clients.
     expect([...IDS_RENDEZ_VOUS]).toEqual(["logiciel", "site", "ia", "decouverte", "point-rapide", "demonstration", "proposition", "point-d-etape"]);
   });
@@ -410,7 +452,7 @@ describe("le site dit « sur devis » partout où il parle de prix", () => {
   test("aucune fourchette ni « et plus » ne reste dans l'offre publiée", () => {
     // La fourchette « de X à Y et plus » a quitté le site le 2026-10-05. Une
     // borne haute publiée devenait le prix attendu par le visiteur.
-    for (const p of prestations) {
+    for (const p of OFFRES_ACCORDEON) {
       const presta = services.find((s) => s.title === p.nom);
       expect(presta.price).not.toMatch(/ et plus$/u);
       for (const ligne of presta.body) expect(ligne).not.toMatch(/\bforfaits?\b/iu);
@@ -462,9 +504,10 @@ describe("la section tarifs ne peut pas diverger de l'offre", () => {
  * qu'Eliott vend. Une ligne qui n'est pas dans `offre.ts` n'y rentre pas par la
  * petite porte.
  */
-describe("l'accordéon porte l'offre unique", () => {
+describe("l'accordéon porte le logiciel seul", () => {
   test("une seule ligne, numérotée 01", () => {
     // Décision d'Eliott du 2026-10-30 : une seule offre, le logiciel métier.
+    // Le site revenu le 2026-12-09 n'y entre pas : son prix reste sur sa page.
     expect(services.map((s) => s.title)).toEqual([prestation("logiciel").nom]);
     expect(services.map((s) => s.number)).toEqual(["01"]);
   });
@@ -555,5 +598,46 @@ describe("aucun prix d'Eliott dans src/content", () => {
   test("le texte rendu ne les porte pas non plus", () => {
     const rendu = JSON.stringify([faqItems, services, homeContent]);
     expect(rendu).not.toMatch(/\b6[\s\u00A0\u202F]000[\s\u00A0\u202F]€|125[\s\u00A0\u202F]€/u);
+  });
+});
+
+/**
+ * LE PRIX DU SITE NE SORT PAS DE SA PAGE (décision d'Eliott du 2026-12-09).
+ *
+ * « À partir de 3 000 € HT » et les formules au mois se lisent sur
+ * `/services/creation-site-internet`, et nulle part ailleurs : ni sur
+ * l'accueil, ni dans la FAQ commune, ni dans l'accordéon, ni sur le logiciel.
+ * La garde lit le code : seuls les modules qui composent cette page ont le
+ * droit de toucher aux montants d'`offre.ts`.
+ */
+describe("le prix du site ne sort pas de sa page", () => {
+  const racine = fileURLToPath(new URL("../", import.meta.url));
+  const AUTORISES = [
+    join("content", "offre.ts"),
+    join("content", "page-creation-site.ts"),
+    join("content", "service-pages.ts"),
+    join("components", "pages", "services", "ServicePage.tsx"),
+  ];
+  const USAGE = /\b(?:PLANCHER_SITE|accompagnementsSite|accompagnement\(|prixDEntree|aPartirDeHT|prixMensuel|BUDGET_GOOGLE_CONSEILLE|prixAffiche)\b|\.plancher\b/u;
+  const fichiers = readdirSync(racine, { recursive: true })
+    .map(String)
+    .filter((f) => /\.(ts|tsx)$/u.test(f));
+
+  test("seuls les modules de la page du site lisent ses montants", () => {
+    const lecteurs = fichiers.filter((f) => {
+      const source = readFileSync(join(racine, f), "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, " ")
+        .replace(/(^|[^:])\/\/[^\n]*/g, "$1 ");
+      return USAGE.test(source);
+    });
+    expect(lecteurs.length).toBeGreaterThan(0);
+    for (const f of lecteurs) expect(AUTORISES, `${f} lit un prix du site`).toContain(f);
+  });
+
+  test("ni l'accueil, ni la FAQ commune, ni l'accordéon, ni le logiciel ne le portent", () => {
+    const rendu = JSON.stringify([faqItems, services, homeContent, prestation("logiciel")]);
+    const montants = [euros(PLANCHER_SITE), ...accompagnementsSite.map((a) => prixMensuel(a))];
+    for (const montant of montants) expect(rendu).not.toContain(montant);
+    expect(rendu).not.toMatch(/à partir de \d/iu);
   });
 });
