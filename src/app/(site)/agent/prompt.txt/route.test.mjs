@@ -39,4 +39,11 @@ describe("GET /agent/prompt.txt", () => {
     expect(corps.slice(debut, fin)).toContain(profilEnMarkdown(await construireProfil()).trimEnd());
     expect(corps.endsWith(`--- ${finProfil} ---`)).toBe(true);
   });
+
+  it("ne dit plus qu'aucun prix n'est publié : le site a son prix de départ", () => {
+    const consignes = JSON.stringify(vueAgentContent);
+    expect(consignes).not.toContain("ne publie aucun prix");
+    expect(consignes).toContain("La création de site internet démarre à partir de 3");
+    expect(consignes).toContain("Le logiciel métier n’a pas de prix publié");
+  });
 });

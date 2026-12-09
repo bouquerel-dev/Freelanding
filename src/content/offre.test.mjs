@@ -617,6 +617,9 @@ describe("le prix du site ne sort pas de sa page", () => {
     join("content", "page-creation-site.ts"),
     join("content", "service-pages.ts"),
     join("components", "pages", "services", "ServicePage.tsx"),
+    /* Ce que lisent les IA externes : elles doivent citer le même prix que la page. */
+    join("app", "llms.txt", "route.ts"),
+    join("content", "vue-agent.ts"),
   ];
   const USAGE = /\b(?:PLANCHER_SITE|accompagnementsSite|accompagnement\(|prixDEntree|aPartirDeHT|prixMensuel|BUDGET_GOOGLE_CONSEILLE|prixAffiche)\b|\.plancher\b/u;
   const fichiers = readdirSync(racine, { recursive: true })

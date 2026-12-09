@@ -53,4 +53,12 @@ describe("GET /llms.txt", () => {
     );
     expect(section).toContain("CC BY 4.0");
   });
+
+  it("donne le prix de départ du site et laisse le logiciel au devis", async () => {
+    const corps = await (await GET()).text();
+    expect(corps).toContain("Création de site internet\u202f: à partir de 3\u00a0000\u00a0€");
+    expect(corps).not.toContain("Le suivi et la maintenance se chiffrent aussi au devis");
+    expect(corps).toMatch(/creation-site-internet\) : ce qui est compris, le prix de départ et les formules mensuelles/u);
+    expect(corps).toMatch(/logiciel-metier\) : ce qui est compris, et ce qui fait varier le prix du devis/u);
+  });
 });
