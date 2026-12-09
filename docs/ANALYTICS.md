@@ -230,8 +230,9 @@ parcours-là, pas à faire des moyennes.
   site, pour le seul éditeur, sans identifiant durable ni recoupement). Ni
   autocapture, ni carte de chaleur, ni rejeu sans accord. Opposition : la page
   `/cookies` (drapeau `eb-opposition-mesure`), « Ne pas suivre » ou GPC.
-  Le drapeau de la page coupe tout, même après un accord (rejeu compris) ;
-  « Ne pas suivre » et GPC cèdent devant un accord donné sur le site. Il exige le réglage
+  Le drapeau de la page coupe tout, même après un accord (rejeu compris). Avec
+  « Ne pas suivre » ou GPC, un accord donné sur le site laisse passer les
+  événements, mais `respect_dnt: true` garde le SDK sans cookie. Il exige le réglage
   « Cookieless server hash mode » du projet PostHog, sinon ces visites sont
   jetées à la réception. Raison : la mesure ne voyait que les visiteurs qui
   acceptaient, et un prospect arrivé par une IA n'avait laissé aucune trace.
