@@ -45,4 +45,17 @@ describe("LegalPageView", () => {
     // Classe propre à la colonne de sommaire : absente quand `sommaire` est vide.
     expect(html).not.toContain("desktop:col-start-1");
   });
+
+  it("monte le bloc « avant » au-dessus du texte quand la page en donne un", async () => {
+    const [document, site] = await Promise.all([
+      content.getLegalDocument("mentions-legales"),
+      content.getSiteConfig(),
+    ]);
+    const avant = { type: "section", props: { id: "bloc-avant" }, key: null };
+    const sans = JSON.stringify(LegalPageView({ document, site }));
+    const avec = JSON.stringify(LegalPageView({ document, site, avant }));
+    expect(sans).not.toContain("bloc-avant");
+    expect(avec).toContain("bloc-avant");
+    expect(avec.indexOf("bloc-avant")).toBeLessThan(avec.indexOf('"blocks"'));
+  });
 });
