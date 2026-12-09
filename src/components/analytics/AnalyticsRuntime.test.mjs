@@ -195,22 +195,27 @@ describe("AnalyticsRuntime et ConsentBanner", () => {
     expect(evenements()).not.toContain("consent_updated");
   });
 
-  it("premier écran : une phrase, « Détails » et « Personnaliser », titre réservé aux lecteurs d'écran", async () => {
+  it("premier écran : une phrase, « Réglages », le refus en lien et « Accepter », titre réservé aux lecteurs d'écran", async () => {
     await monter();
     const titre = document.querySelector("h2");
     expect(titre.className).toBe("sr-only");
     expect(document.body.textContent).toContain(consentCopy.body);
-    const liens = [...document.querySelectorAll("a")].map((a) =>
-      a.textContent.trim(),
-    );
-    expect(liens).toContain(consentCopy.policyShort);
     expect(bouton(consentCopy.customise)).toBeDefined();
-    expect(bouton(consentCopy.rejectAll).className).toBe(
-      bouton(consentCopy.acceptAll).className.replace(
-        "bg-accent text-accent-ink",
-        "bg-foreground text-background",
-      ),
-    );
+    expect(bouton(consentCopy.rejectAll).className).toContain("underline");
+    expect(bouton(consentCopy.acceptAll).className).toContain("bg-accent");
+  });
+
+  it("« Continuer sans accepter » refuse en un clic", async () => {
+    await monter();
+    await act(async () => {
+      bouton(consentCopy.rejectAll).click();
+    });
+    const enregistre = JSON.parse(localStorage.getItem("eb-consent"));
+    expect(enregistre.choices).toEqual({ analytics: false, replay: false });
+    // Le refus part une fois, en comptage sans cookie : c'est la part de refus.
+    expect(envoyes.filter(([event]) => event === "consent_updated")).toEqual([
+      ["consent_updated", expect.objectContaining({ analytics: false, replay: false })],
+    ]);
   });
 
   it("panneau déplié : titre visible, puis l'accord part une seule fois", async () => {

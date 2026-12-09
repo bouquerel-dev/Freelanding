@@ -12,7 +12,10 @@
 | Pilotage du SDK PostHog | `src/lib/analytics/posthog.ts` |
 | État partagé du consentement | `src/components/consent/ConsentProvider.tsx` |
 | Bannière et panneau | `src/components/consent/ConsentBanner.tsx` |
-| Lien permanent de révocation | `src/components/consent/ConsentFooterBar.tsx` |
+| Lien « Cookies » du pied de page | `src/components/consent/ConsentPreferencesLink.tsx` |
+| Page Cookies (réglage, opposition) | `src/app/(site)/cookies/page.tsx`, `src/components/consent/GestionCookies.tsx`, `src/content/page-cookies.ts` |
+| Opposition à la mesure sans cookie | `src/lib/analytics/opposition.ts` |
+| Bandeau effacé devant l'action du haut | `src/components/consent/useMasqueParAction.ts` |
 | Textes de la bannière | `src/content/consent.ts` |
 | Courroie consentement → SDK | `src/components/analytics/AnalyticsRuntime.tsx` |
 | Vues, défilement, sections, temps | `src/components/analytics/PageAnalytics.tsx` |
@@ -219,22 +222,30 @@ parcours-là, pas à faire des moyennes.
 - **Aucun traceur avant le choix, mais un comptage sans cookie** (depuis le
   2026-10-26). Sans accord, ou tant que le visiteur n'a pas répondu, le SDK
   tourne en `cookieless_mode: "on_reject"` : zéro cookie, zéro entrée
-  `localStorage`, et `filtreSansConsentement` ne laisse partir que
-  `$pageview` et `consent_updated`. Périmètre dispensé de
-  consentement par la CNIL (pages vues, provenance). Il exige le réglage
+  `localStorage`, et `filtreSansConsentement` ne laisse partir qu'une liste
+  fermée : `$pageview`, `consent_updated`, les étapes `rdv_*` et, depuis le
+  2026-12-09, `$pageleave`, `cta_clicked`, `contact_phone_clicked`,
+  `contact_email_clicked`, `form_submitted`, `form_succeeded`, `form_failed`.
+  Périmètre dispensé de consentement par la CNIL (audience et activité du
+  site, pour le seul éditeur, sans identifiant durable ni recoupement). Ni
+  autocapture, ni carte de chaleur, ni rejeu sans accord. Opposition : la page
+  `/cookies` (drapeau `eb-opposition-mesure`), « Ne pas suivre » ou GPC. Il exige le réglage
   « Cookieless server hash mode » du projet PostHog, sinon ces visites sont
   jetées à la réception. Raison : la mesure ne voyait que les visiteurs qui
   acceptaient, et un prospect arrivé par une IA n'avait laissé aucune trace.
-- **Refuser est aussi simple qu'accepter.** Deux boutons de géométrie
-  strictement identique (même chaîne de classes), tous deux en aplat plein
-  fortement contrasté (blanc 20,6:1, volt 14,4:1), sur le PREMIER écran, avec
-  « Tout refuser » en premier dans l'ordre de lecture et de tabulation.
+- **Refuser est aussi simple qu'accepter** : un clic chacun, au PREMIER
+  écran. Depuis le 2026-12-09, « Accepter » est un bouton et le refus un lien
+  texte « Continuer sans accepter » (formule admise par la CNIL), blanc plein
+  souligné (20,6:1), placé avant « Accepter » dans l'ordre de lecture et de
+  tabulation. Le bandeau tient sur une ligne dès 810 px et s'efface tant qu'il
+  couvrirait le bouton d'action du premier écran.
 - **Trois finalités distinctes** : strictement nécessaire (le choix lui-même,
   exempté), mesure d'audience, enregistrement de session. Aucune case
   pré-cochée. Le rejeu est subordonné à la mesure — même SDK — et l'interface
   le dit.
 - **Six mois** pour l'acceptation COMME pour le refus.
-- **Révocable à tout moment** par le lien permanent en bas de chaque page.
+- **Révocable à tout moment** sur la page `/cookies`, que le lien « Cookies »
+  du pied de page ouvre depuis chaque page.
   La révocation efface le choix, coupe l'émission et **retire les cookies
   `ph_…` déjà posés**.
 - **Pas de blocage** : encart en bas, pas de voile, pas de modale plein écran.

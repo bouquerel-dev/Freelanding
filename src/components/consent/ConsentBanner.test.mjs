@@ -20,12 +20,24 @@ describe("ConsentBanner, rendu serveur", () => {
     expect(html).toMatch(/data-consent-ui="" data-consent-attente=""/u);
   });
 
-  it("colle au bas sur téléphone, coin bas droit au-delà, compacte", () => {
+  it("colle au bas sur téléphone, coin bas droit au-delà, sur une ligne", () => {
     expect(html).toContain("bottom-[max(12px,env(safe-area-inset-bottom))]");
-    expect(html).not.toContain("bottom-[88px]");
     expect(html).toContain("justify-end");
     expect(html).toContain("desktop:inset-x-[16px] desktop:bottom-[16px]");
-    expect(html).toContain("tablet:max-w-[360px]");
-    expect(html).not.toContain("desktop:max-w-[min(520px");
+    // Une ligne dès la tablette : la carte prend la largeur de son contenu.
+    expect(html).toContain("tablet:w-auto tablet:max-w-[680px]");
+    expect(html).toContain("tablet:flex-row");
+    expect(html).toContain("tablet:whitespace-nowrap");
+  });
+
+  it("refuse en un clic, par un lien visible, avant « Accepter »", () => {
+    const refus = html.indexOf(">Continuer sans accepter<");
+    const accord = html.indexOf(">Accepter<");
+    expect(refus).toBeGreaterThan(0);
+    expect(accord).toBeGreaterThan(refus);
+    // Blanc plein et souligné, jamais grisé.
+    const bouton = html.slice(html.lastIndexOf("<button", refus), refus);
+    expect(bouton).toContain("text-foreground underline");
+    expect(bouton).not.toMatch(/text-white\/[0-6]0/u);
   });
 });

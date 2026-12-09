@@ -10,13 +10,17 @@ import type { LegalDocument, SiteConfig } from "@/lib/content/types";
 import { Grain } from "@/components/effects/Grain";
 import { formatLongDate } from "@/components/format-date";
 import { uiLabels } from "@/content/ui";
+import type { ReactNode } from "react";
 
 export function LegalPageView({
   document,
   site,
+  avant,
 }: {
   document: LegalDocument;
   site: SiteConfig;
+  /** Bloc rendu au-dessus du texte, dans sa colonne (les réglages de `/cookies`). */
+  avant?: ReactNode;
 }) {
   const sommaire = sommaireDesBlocs(document.body);
   const photo = herosPages.legal[document.slug];
@@ -147,7 +151,8 @@ export function LegalPageView({
                 fourchette de confort admise de 45 à 75. La mesure de référence
                 pour un texte suivi est le nombre de caractères, pas la largeur
                 en pixels. */}
-            <div className="desktop:col-start-2 desktop:row-start-2">
+            <div className="flex flex-col gap-[36px] desktop:col-start-2 desktop:row-start-2">
+              {avant ? <div className="max-w-[620px]">{avant}</div> : null}
               <RichText blocks={document.body} className="max-w-[620px]" />
             </div>
           </div>

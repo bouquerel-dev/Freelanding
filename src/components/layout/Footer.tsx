@@ -260,8 +260,8 @@ export async function Footer({
                   {l.shortLabel ?? l.label}
                 </HoverPrefetchLink>
               ))}
-              {/* « Cookies » rouvre le choix de consentement (`ConsentProvider`). */}
-              <ConsentPreferencesLink />
+              {/* « Cookies » mène à la page de réglage (`/cookies`). */}
+              <ConsentPreferencesLink className={petitLienCls} />
             </div>
             <div className="flex items-center gap-[18px]">
               <div className="flex items-center gap-[12px]">

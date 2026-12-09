@@ -3,6 +3,7 @@ import { blogPosts } from "./blog";
 import { prestations } from "./offre";
 import { CHEMIN_HUB_METIERS, pagesMetier } from "./metiers";
 import { CHEMIN_PAGE_LOGICIEL_CAEN } from "./page-caen";
+import { CHEMIN_PAGE_COOKIES } from "./page-cookies";
 import { CHEMIN_PRIX_LOGICIEL, pagesSecteur } from "./pages-secteur";
 import { pagesTheme } from "./pages-theme";
 
@@ -128,6 +129,8 @@ export const contentRoutes: readonly ContentRoute[] = [
     kind: "legal",
     contentSlug: "conditions-generales-de-vente",
   },
+  /* LA PAGE COOKIES (2026-12-09) : réglage et explication, voir `page-cookies.ts`. */
+  { pathname: CHEMIN_PAGE_COOKIES, kind: "page" },
   // Les articles NE SONT PAS listés à la main : ils sont dérivés de
   // `blogPosts`, la seule source qui décide de leur existence.
   //

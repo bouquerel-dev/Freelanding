@@ -41,6 +41,7 @@ const PAGES_FIXES = [
   "/legal/mentions-legales",
   "/legal/politique-de-confidentialite",
   "/legal/conditions-generales-de-vente",
+  "/cookies",
 ];
 
 describe("file content repository", () => {
