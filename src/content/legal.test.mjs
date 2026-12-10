@@ -222,21 +222,28 @@ describe("documents légaux", () => {
     expect(texte).not.toContain("ni à résiliation");
   });
 
-  test("les CGV concèdent une licence au solde sans céder le code", () => {
-    // Décision d'Eliott du 2026-09-30 : le code reste chez lui jusqu'au solde
-    // (levier de paiement, art. 1219 C. civ.), et il garde le droit de le
-    // réutiliser et de le revendre. Sans écrit, aucun droit n'est cédé
-    // (CPI L111-1 al. 3, L131-3) : une « cession exclusive » qui réapparaîtrait
-    // lui retirerait cette liberté.
+  test("les CGV remettent une copie du code et cèdent ses droits sans exclusivité", () => {
+    // Décision d'Eliott du 2026-12-10 : « je gardais le contrôle du logiciel,
+    // mais je lui envoyais une copie du code dont il est propriétaire et il
+    // peut faire ce qu'il veut avec ». Le code reste chez lui jusqu'au solde
+    // (levier de paiement, art. 1219 C. civ.) ; ensuite le client reçoit une
+    // copie et une cession NON exclusive (utiliser, modifier, reproduire),
+    // sans limite d'usage. Une « licence » ou une « cession exclusive » qui
+    // réapparaîtrait recréerait la contradiction avec la FAQ ou retirerait à
+    // Eliott ses propres droits.
     const cgv = legalDocuments.find(
       ({ slug }) => slug === "conditions-generales-de-vente",
     );
     const texte = bodyText([cgv]);
 
-    expect(texte).toContain("licence non exclusive et irrévocable");
-    expect(texte).toContain("ni de vendre les livrables");
+    expect(texte).toContain("une copie complète du code source");
+    expect(texte).toContain("de façon non exclusive");
+    expect(texte).toContain("Sans limite d’usage");
     expect(texte).toContain("À l’encaissement du solde");
-    expect(texte).toContain("Je reste titulaire des droits d’auteur");
+    expect(texte).toContain("mes propres droits sur le code");
+    expect(texte).not.toContain("licence d’exploitation");
+    expect(texte).not.toContain("licence non exclusive");
+    expect(texte).not.toContain("ni de vendre les livrables");
     expect(texte).not.toContain("à titre exclusif");
     expect(texte).not.toContain("cession exclusive");
   });
