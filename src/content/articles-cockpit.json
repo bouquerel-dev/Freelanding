@@ -1,5 +1,21 @@
 [
   {
+    "slug": "digitaliser-processus-papier",
+    "title": "Digitaliser un process papier sans recopier quatre fois",
+    "date": "2026-12-10",
+    "category": "Méthode",
+    "description": "La même commande est recopiée trois fois entre le bureau et l’entrepôt : comment digitaliser un process papier pour une seule saisie, et que faire du papier.",
+    "readingTime": "7 min de lecture",
+    "tags": [
+      "digitaliser un processus",
+      "dématérialiser les documents",
+      "comment dématérialiser les documents",
+      "zéro papier en entreprise"
+    ],
+    "alt": "Liasse de quatre feuillets décalés, de plus en plus pâles, dont les lignes se recopient ; un fil vert les traverse tous et marque chaque feuillet d’un point",
+    "validationId": "acf2d0f5-7f8e-4cca-b28e-8fd05c3b4645"
+  },
+  {
     "slug": "tableau-de-bord-pme",
     "title": "Le tableau de bord de PME qui tient sur un écran",
     "date": "2026-12-09",
