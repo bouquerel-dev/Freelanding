@@ -192,7 +192,7 @@ export const legalDocuments: readonly LegalDocument[] = [
       },
       {
         type: "paragraph",
-        text: "Les livrables réalisés pour un client suivent un régime différent : ils lui sont cédés au paiement complet, dans les conditions prévues aux conditions générales de vente.",
+        text: "Les livrables réalisés pour un client suivent un régime différent : au paiement complet, le client reçoit une copie du code, avec le droit de l’utiliser, de le modifier et de le reproduire, dans les conditions prévues aux conditions générales de vente.",
       },
       { type: "heading", level: 2, text: "5. Ce que vaut le contenu du site" },
       {
@@ -616,30 +616,30 @@ export const legalDocuments: readonly LegalDocument[] = [
       },
       {
         type: "paragraph",
-        text: "À l’encaissement du solde, je mets le logiciel en production sur votre nom de domaine et je vous remets le code source complet, son historique et la documentation d’installation. Jusque-là, aucun droit ne vous est concédé : l’usage se limite aux tests sur la version de démonstration.",
+        text: "À l’encaissement du solde, je mets le logiciel en production sur votre nom de domaine et je vous remets une copie complète du code source, avec son historique et la documentation d’installation. Cette copie est à vous. Avant ce paiement, aucun droit ne vous est cédé : l’usage se limite aux tests sur la version de démonstration.",
       },
       {
         type: "paragraph",
-        text: "Au solde, je vous concède une licence d’exploitation sur les livrables, dans les termes suivants :",
+        text: "Au même moment, je vous cède sur cette copie, de façon non exclusive, les droits suivants :",
       },
       {
         type: "list",
         style: "unordered",
         items: [
-          "Droits concédés, distinctement : le droit de reproduction, soit reproduire, stocker et dupliquer le code source, le code exécutable et la documentation sur tout support ; le droit de représentation, soit exécuter les livrables et les diffuser sur tout réseau ; le droit d’adaptation, soit les modifier, les corriger, les faire évoluer et les intégrer à d’autres éléments, vous-même ou par le prestataire de votre choix.",
-          "Étendue : licence non exclusive et irrévocable, transmise avec votre entreprise en cas de cession de votre fonds de commerce, de votre activité ou de votre société.",
-          "Destination : les besoins de votre activité professionnelle. La licence ne permet ni de vendre les livrables, ni de les concéder ou de les mettre à disposition d’une autre entreprise.",
-          "Lieu : le monde entier.",
-          "Durée : la durée légale de protection du droit d’auteur.",
+          "L’utiliser : installer le logiciel, le faire tourner et le mettre en ligne sur tout support et tout réseau.",
+          "Le modifier : le corriger, le faire évoluer, l’intégrer à d’autres logiciels, vous-même ou avec le prestataire de votre choix.",
+          "Le reproduire : copier, stocker et dupliquer le code source, le code exécutable et la documentation.",
+          "Sans limite d’usage : pour votre activité ou une autre, y compris la revente ou la transmission de votre copie, et avec votre entreprise si vous la cédez.",
+          "Partout dans le monde, pour toute la durée légale du droit d’auteur, sans retour possible une fois le solde payé.",
         ],
       },
       {
         type: "paragraph",
-        text: "Le prix de cette licence est compris dans le prix de la prestation. Une exclusivité peut se prévoir au devis.",
+        text: "Le prix de cette cession est compris dans le prix de la prestation. Une exclusivité peut se prévoir au devis.",
       },
       {
         type: "paragraph",
-        text: "Je reste titulaire des droits d’auteur sur le code et je peux le réutiliser pour d’autres clients. Vos données, vos contenus, votre marque et les informations confidentielles de votre activité restent à vous et n’entrent dans aucune réutilisation.",
+        text: "Non exclusive veut dire que je garde aussi mes propres droits sur le code et sur mes outils génériques, que je peux réutiliser pour d’autres clients. Si vous me confiez l’hébergement et la maintenance, je reste maître de la version que j’exploite pour vous : les changements y passent par moi, votre copie reste libre. Vos données, vos contenus, votre marque et les informations confidentielles de votre activité restent à vous et n’entrent dans aucune réutilisation.",
       },
       {
         type: "list",
