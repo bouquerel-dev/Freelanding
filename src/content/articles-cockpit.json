@@ -1,5 +1,22 @@
 [
   {
+    "slug": "cto-a-temps-partage",
+    "title": "CTO à temps partagé : en avez-vous besoin en PME ?",
+    "date": "2026-12-12",
+    "category": "Méthode",
+    "description": "Personne ne tranche les choix techniques chez vous et vos outils s’empilent ? Ce que fait un CTO à temps partagé en PME, son coût et quand le prendre.",
+    "readingTime": "8 min de lecture",
+    "tags": [
+      "cto à temps partagé",
+      "cto externalisé",
+      "cto externalisé pme",
+      "combien coûte un cto externalisé",
+      "cto à temps partiel"
+    ],
+    "alt": "Quatre plans gris d’entreprises en décalé, chacun une grille d’outils ; un fil vert les traverse et allume une case dans chacune avant de filer vers la droite",
+    "validationId": "cc7d0df4-0a0b-4aae-9fc1-1f5a3c5a31f9"
+  },
+  {
     "slug": "logiciel-rapport-intervention",
     "title": "Un logiciel de rapport d’intervention qui facture le soir",
     "date": "2026-12-11",
