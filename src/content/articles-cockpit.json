@@ -1,5 +1,22 @@
 [
   {
+    "slug": "annuaire-facturation-electronique",
+    "title": "Annuaire de facturation électronique : le « Non » du SIRET",
+    "date": "2026-12-13",
+    "category": "Méthode",
+    "description": "Votre SIRET affiche « Non » dans l’annuaire de la facturation électronique ? Lisez d’abord la ligne du SIREN : chaque cas et son geste pour cette semaine.",
+    "readingTime": "10 min de lecture",
+    "tags": [
+      "annuaire facturation électronique",
+      "adresse de facturation active",
+      "aucune adresse de facturation active pour cet établissement",
+      "annuaire facturation électronique siret",
+      "adresse de facturation non active que faire"
+    ],
+    "alt": "Une grille de lignes grises sur fond noir ; seule la ligne du haut, celle du SIREN, cerclée de vert, porte un point vert d’où part un fil vert jusqu’à un bac de réception",
+    "validationId": "ef1191dd-a41c-4848-8580-788bb7727d40"
+  },
+  {
     "slug": "cto-a-temps-partage",
     "title": "CTO à temps partagé : en avez-vous besoin en PME ?",
     "date": "2026-12-12",
