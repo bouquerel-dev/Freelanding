@@ -880,3 +880,69 @@ describe("ReservationRendezVous — protection anti-robot non configurée", () =
     }
   });
 });
+
+describe("ReservationRendezVous — lien personnel d’un client", () => {
+  const etat = nettoyage();
+  const JETON = "J".repeat(59);
+  const CONNU = { nom: "Paule Lien", entreprise: "Cliente du lien", emailMasque: "p•••@lien-rdv.fr" };
+
+  it("le client connu voit son nom au lieu des champs ; rien de ses coordonnées ne part du navigateur", async () => {
+    etat.contexte = installerDom();
+    const envois = simulerServeur([{ status: 200, corps: { ok: true } }]);
+    etat.montage = await monter("point-d-etape", { clientConnu: CONNU, jetonClient: JETON });
+    const { conteneur } = etat.montage;
+    await cliquer(bouton(conteneur, "15:00"));
+    await continuer(conteneur);
+    expect(titre(conteneur)).toBe(C.etapes.titres[2]);
+    expect(texte(conteneur)).toContain(C.formulaire.connuLibelle);
+    expect(texte(conteneur)).toContain("Paule Lien");
+    expect(texte(conteneur)).toContain("p•••@lien-rdv.fr");
+    expect(champ(conteneur, "nom")).toBeNull();
+    expect(champ(conteneur, "email")).toBeNull();
+    await soumettre(conteneur);
+    expect(envois).toHaveLength(1);
+    expect(envois[0]).toMatchObject({ type: "point-d-etape", nom: "", email: "", telephone: "", jetonClient: JETON });
+    expect(texte(conteneur)).toContain(C.succes.titre);
+  });
+
+  it("« Ce n’est pas vous ? » rouvre des champs vides ; la réservation garde le jeton", async () => {
+    etat.contexte = installerDom();
+    const envois = simulerServeur([{ status: 200, corps: { ok: true } }]);
+    etat.montage = await monter("point-d-etape", { clientConnu: CONNU, jetonClient: JETON });
+    const { conteneur } = etat.montage;
+    await cliquer(bouton(conteneur, "15:00"));
+    await continuer(conteneur);
+    await cliquer(bouton(conteneur, C.formulaire.pasVous));
+    expect(champ(conteneur, "nom").value).toBe("");
+    expect(texte(conteneur)).not.toContain("Paule Lien");
+    await saisir(conteneur, "nom", "Marc Collègue");
+    await saisir(conteneur, "email", "marc@exemple.fr");
+    await soumettre(conteneur);
+    expect(envois[0]).toMatchObject({ nom: "Marc Collègue", email: "marc@exemple.fr", jetonClient: JETON });
+  });
+
+  it("une coordonnée refusée par le serveur rouvre les champs pour la corriger", async () => {
+    etat.contexte = installerDom();
+    simulerServeur([{ status: 400, corps: { message: "Indiquez votre nom.", champ: "nom" } }]);
+    etat.montage = await monter("point-d-etape", { clientConnu: CONNU, jetonClient: JETON });
+    const { conteneur } = etat.montage;
+    await cliquer(bouton(conteneur, "15:00"));
+    await continuer(conteneur);
+    await soumettre(conteneur);
+    expect(champ(conteneur, "nom")).not.toBeNull();
+    expect(texte(conteneur)).toContain("Indiquez votre nom.");
+  });
+
+  it("sans lien personnel, rien ne change : aucun jeton n’est envoyé", async () => {
+    etat.contexte = installerDom();
+    const envois = simulerServeur([{ status: 200, corps: { ok: true } }]);
+    etat.montage = await monter("point-d-etape");
+    const { conteneur } = etat.montage;
+    await cliquer(bouton(conteneur, "15:00"));
+    await continuer(conteneur);
+    await saisir(conteneur, "nom", "Camille Renard");
+    await saisir(conteneur, "email", "camille@exemple.fr");
+    await soumettre(conteneur);
+    expect("jetonClient" in envois[0]).toBe(false);
+  });
+});
