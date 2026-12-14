@@ -1,5 +1,21 @@
 [
   {
+    "slug": "moteur-de-calcul",
+    "title": "Un moteur de calcul de logiciel métier juste au centime",
+    "date": "2026-12-14",
+    "category": "Outils métier",
+    "description": "Vos tarifs, remises et commissions vivent dans un tableur que seul un collègue comprend ? Voici comment un moteur de calcul les rend justes et vérifiables.",
+    "readingTime": "9 min de lecture",
+    "tags": [
+      "moteur de calcul logiciel métier",
+      "moteur de calcul",
+      "moteur de règles métier",
+      "arrondi tva facture ligne ou total"
+    ],
+    "alt": "Une came grise à quatre paliers tourne sous un poussoir ; la tige trace en vert une ligne qui monte par paliers vers la droite.",
+    "validationId": "7e4109db-7eca-434d-a847-dd4f40503b27"
+  },
+  {
     "slug": "annuaire-facturation-electronique",
     "title": "Annuaire de facturation électronique : le « Non » du SIRET",
     "date": "2026-12-13",

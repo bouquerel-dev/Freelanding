@@ -1,0 +1,96 @@
+Le moteur de calcul est la partie d’un logiciel métier qui transforme vos données en chiffres selon vos règles : le prix d’un client, une remise par quantité, une commission, une prime, un délai, une quantité à commander. Il est fiable à quatre conditions. Vos règles vivent dans des tables que vous pouvez lire et modifier. Chaque règle garde sa date d’effet. Chaque résultat s’explique ligne par ligne. Et le tout est éprouvé sur une liste d’exemples que vous avez validés. L’erreur la plus fréquente se cache dans l’arrondi : sur 10 000 factures simulées de 10 lignes à 20 % de TVA, 53,8 % donnent un montant de TVA différent d’au moins un centime selon qu’on arrondit ligne par ligne ou sur le total.
+
+Je conçois et je développe seul des logiciels métier pour des PME, du cadrage à la mise en service. Le [moteur de calcul d’un logiciel métier](/services/logiciel-metier) est souvent la pièce qui justifie le projet, parce que c’est elle qui sort vos devis et vos factures. Pendant [un appel en visio](/rdv?sujet=logiciel), montrez-moi le tableur qui fait vos prix aujourd’hui : je vous dis quelles règles il contient et ce qu’un moteur vous rendrait.
+
+## Qu’est-ce qu’un moteur de calcul dans un logiciel métier ?
+
+C’est l’endroit unique où le logiciel applique vos règles chiffrées. Le reste de l’outil saisit, range, affiche et envoie. Le moteur, lui, reçoit des entrées et rend un résultat. Selon votre métier, il calcule par exemple :
+
+- **en négoce** : le prix net d’un article pour un client donné, avec son tarif, sa remise par palier de quantité et le franco de port ;
+- **dans le bâtiment** : le devis tiré d’un métré, avec les coefficients de chute, de main-d’œuvre et de marge ;
+- **chez un courtier** : la commission due par chaque compagnie, selon le produit et l’ancienneté du contrat ;
+- **dans le transport** : le tarif au poids et à la zone, plus une surcharge indexée sur le prix du gazole ;
+- **dans les services** : le prorata d’un abonnement commencé en cours de mois et sa révision annuelle sur un indice publié.
+
+Les éditeurs vendent aussi des « moteurs de règles » génériques, souvent appelés BRMS (Business Rules Management System). Ils sont conçus pour des organisations qui gèrent des milliers de règles avec une équipe dédiée. Une PME a rarement plus de quelques dizaines de règles : son moteur se construit comme un module de son logiciel, branché sur ses propres données.
+
+<Figure src="/images/blog/corps/moteur-de-calcul-1.jpg" alt="À gauche, trois entrées empilées. Elles passent par une table de règles au centre, dont une ligne est en vert. À droite sortent le résultat et, en dessous, une trace qui reprend chaque étape." caption="Les entrées passent par une seule table de règles, et chaque résultat sort avec la trace qui l’explique." />
+
+## Pourquoi le tableur finit par se tromper
+
+Dans beaucoup de PME, le moteur de calcul existe déjà. Il tient dans un classeur Excel que deux personnes savent ouvrir sans rien casser. Les règles sont dans les formules, parfois dans une colonne masquée, parfois dans la tête de celui qui a créé le fichier. Trois choses finissent toujours par arriver :
+
+- **une formule recopiée qui glisse d’une ligne**, et un tarif faux pendant des semaines avant que quelqu’un s’en aperçoive ;
+- **un tarif modifié au 1er janvier**, et plus aucun moyen de savoir quel prix a servi pour le devis de novembre que le client conteste ;
+- **un résultat que personne ne sait expliquer**, parce que la seule trace du calcul est le chiffre final.
+
+Le tableur reste un bon outil pour essayer une règle. Il devient un risque quand il produit les documents qui partent chez vos clients. L’article sur [le remplacement d’Excel par un logiciel](/blog/remplacer-excel-par-un-logiciel) détaille le moment où ce passage se justifie.
+
+## Ce qu’un moteur fiable sait faire
+
+**Il lit vos règles comme des données.** Un tarif, un palier de remise ou un taux de commission est une ligne dans une table, que vous modifiez depuis un écran. Changer une remise ne demande pas de développeur.
+
+**Il garde la date d’effet de chaque règle.** Le nouveau tarif s’applique à partir du 1er janvier, et l’ancien reste en base. Un devis de novembre se recalcule avec la règle de novembre, et vous pouvez le prouver.
+
+**Il explique chaque résultat.** À côté du prix, le logiciel garde la trace du chemin : tarif de base, remise du palier de 50 pièces, arrondi, TVA. Quand un client conteste, la réponse tient en une capture d’écran.
+
+**Il passe une batterie d’exemples avant chaque changement.** Vous fournissez vingt ou trente cas réels avec le bon résultat, y compris les cas tordus. À chaque modification, le logiciel les recalcule tous et bloque la mise en service si un seul change sans raison.
+
+<Figure src="/images/blog/corps/moteur-de-calcul-2.jpg" alt="Une ligne du temps coupée par un trait vertical vert. À gauche du trait, la règle ancienne en gris ; à droite, la nouvelle. Un devis placé avant le trait est relié à la règle ancienne." caption="Chaque règle garde sa date d’effet : un devis ancien se recalcule avec la règle de sa date." />
+
+## L’arrondi, la règle que personne n’écrit
+
+Il existe deux façons de calculer la TVA d’une facture : arrondir la TVA de chaque ligne puis additionner, ou additionner les montants hors taxe par taux puis calculer la TVA une fois. La norme européenne de facture électronique EN 16931 retient la seconde : sa règle BR-CO-17 fixe le montant de TVA d’un taux à la base de ce taux multipliée par le taux, [arrondie à deux décimales](https://docs.peppol.eu/poacc/billing/3.0/rules/ubl-tc434/BR-CO-17/). En France, toutes les entreprises doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026, et les PME devront les émettre au 1er septembre 2027. Un moteur qui arrondit ligne par ligne s’écarte de cette règle dès que la facture compte plusieurs lignes.
+
+Pour mesurer l’ampleur de ces écarts, j’ai simulé 10 000 factures par cas, avec des prix unitaires de 1 à 500 € hors taxe et des quantités de 1 à 10 par ligne.
+
+| Lignes par facture | TVA 20 % | TVA 10 % | TVA 5,5 % |
+|---|---|---|---|
+| 3 | 25,9 % (écart max 1 ct) | 30,4 % (1 ct) | 33,5 % (1 ct) |
+| 5 | 37,8 % (2 ct) | 45,1 % (2 ct) | 45,1 % (2 ct) |
+| 10 | 53,8 % (3 ct) | 60,2 % (3 ct) | 59,1 % (3 ct) |
+| 20 | 65,6 % (4 ct) | 75,5 % (5 ct) | 70,1 % (5 ct) |
+| 50 | 78,7 % (7 ct) | 88,4 % (11 ct) | 81,5 % (9 ct) |
+
+*Part des factures dont la TVA arrondie ligne par ligne diffère de la TVA calculée sur le total par taux, et écart maximal observé en centimes. Simulation de 10 000 factures par cas, générateur à graine fixe, arrondi au centime le plus proche ; mesure réalisée par Eliott Bouquerel le 27 novembre 2026. Reprise libre avec la source.*
+
+Un centime paraît négligeable. Sur une facture de 50 lignes, l’écart monte à 11 centimes, et un client qui rapproche ses factures de ses commandes le voit. Le moteur doit donc porter une règle d’arrondi écrite, la même pour le devis, la facture et l’avoir.
+
+<Figure src="/images/blog/corps/moteur-de-calcul-3.jpg" alt="Deux piles de blocs. À gauche, chaque bloc est arrondi puis empilé ; à droite, les blocs sont empilés puis arrondis une fois. Les sommets ne s’alignent pas, l’écart est en vert." caption="Arrondir chaque ligne ou arrondir le total ne donne pas la même TVA : le moteur doit choisir et s’y tenir." />
+
+## Le moteur de calcul que j’utilise chaque matin
+
+Je pilote mon activité avec un cockpit que j’ai construit pour moi. Une partie de cet outil est un moteur de calcul : chaque matin, il dit combien de contenus il faut préparer pour chaque canal. Pour le blog, ce 27 novembre 2026, il lit 13 articles validés en stock et un rythme de sortie de 1,4 par jour, soit 9,3 jours d’avance. La cible est de 14 articles, il manque donc 1 article, et la règle plafonne la production à deux par passage pour garder la qualité.
+
+Cette règle a changé le 23 novembre. Avant, elle demandait un article chaque jour ouvré, quel que soit le stock. Depuis, elle vise deux semaines d’avance. Le calcul compte aussi les articles qui attendent ma relecture : sans eux, il ferait produire en double ce qui est déjà écrit. Et les sujets d’actualité restent hors du compte, parce qu’ils doivent sortir dans la semaine.
+
+## Module sur mesure ou moteur de règles du marché ?
+
+| Critère | Tableur | Moteur de règles générique | Module de calcul dans votre logiciel |
+|---|---|---|---|
+| Qui modifie une règle | celui qui connaît le fichier | une équipe formée à l’outil | vous, depuis un écran prévu pour vos règles |
+| Version et date d’effet | à la main, par copie du fichier | oui | oui |
+| Trace de chaque résultat | non | oui | oui |
+| Branché sur vos clients, stocks et factures | par copier-coller | par une intégration à construire | directement |
+| Taille adaptée | quelques règles | des milliers de règles | quelques dizaines à quelques centaines |
+
+Un module sur mesure se paie une fois, à un prix fixé au devis, et le code vous appartient. Le détail de ce qui fait varier ce prix est sur la page [logiciel métier](/services/logiciel-metier).
+
+## Par où commencer ?
+
+<Steps items={[
+  "Listez les calculs qui sortent de chez vous : devis, factures, commissions, primes, réassort. Notez qui les fait et dans quel fichier.",
+  "Rassemblez vingt cas réels avec le résultat juste, y compris les cas qui posent problème aujourd’hui. Ils deviendront la batterie d’exemples du moteur.",
+  "Écrivez votre règle d’arrondi : par ligne ou par total, au centime le plus proche, et sur quels documents.",
+  "Faites tourner l’ancien calcul et le nouveau en parallèle pendant un mois, et comparez chaque écart avant de basculer."
+]} />
+
+## Questions fréquentes
+
+**Peut-on garder Excel pour saisir les tarifs ?** Oui. Le moteur peut importer une grille tarifaire depuis un fichier Excel, la contrôler, puis l’appliquer à partir de sa date d’effet. Le tableur sert alors de formulaire, et le calcul reste dans le logiciel.
+
+**Qui modifie un tarif une fois l’outil livré ?** Vous ou la personne que vous désignez, depuis un écran. Une nouvelle règle, comme une remise d’un type que l’outil ne connaît pas, demande une évolution du code, testée sur la batterie d’exemples.
+
+**L’IA peut-elle calculer mes devis ?** Elle peut lire une demande, un plan ou une phrase dictée et en tirer les quantités. Le calcul du prix doit rester au moteur, qui donne le même résultat à chaque fois et sait l’expliquer. Un modèle de langage ne garantit ni l’un ni l’autre.
+
+**Combien de temps faut-il pour construire un moteur de calcul ?** Cela dépend du nombre de règles et des outils à brancher. Le cadrage commence par vos vingt cas réels : ils disent combien de règles existent vraiment et lesquelles se contredisent.
