@@ -448,7 +448,7 @@ export const blogPosts: BlogPost[] = [
     slug: "site-e-commerce-lent-ce-que-ca-coute",
     title: "Site e-commerce lent : ce que ça coûte et comment l’accélérer",
     date: "2026-08-28",
-    updated: "2026-11-24",
+    updated: "2026-12-14",
     dateSource: "editorial",
     listedInIndex: true,
     category: "Performance",
