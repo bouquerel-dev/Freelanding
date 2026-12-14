@@ -8,6 +8,7 @@ import {
   lireClient,
   obtenirDurees,
   recupererCreneaux,
+  DELAI_ECRITURE_MS,
 } from "./cockpit.ts";
 
 /**
@@ -447,5 +448,13 @@ describe("lien personnel d’un client", () => {
     const autres = simuler([TYPES], [{ id: "r" }, 201]);
     await creerReservation({ ...RESERVATION, jetonClient: "court" }, ENV);
     expect(JSON.parse(autres.at(-1).options.body).jetonClient).toBeUndefined();
+  });
+});
+
+describe("délai d’écriture", () => {
+  // Mesuré le 2026-12-14 : une réservation réussie a mis 20 s sur le VPS
+  // chargé. En dessous de 30 s, le client lit un échec pour un rendez-vous pris.
+  it("laisse au cockpit le temps d’une réservation lente", () => {
+    expect(DELAI_ECRITURE_MS).toBeGreaterThanOrEqual(30_000);
   });
 });

@@ -24,10 +24,17 @@ import type { Durees } from "./durees";
 
 /**
  * Délais maximaux. L'écriture est plus longue : le cockpit crée l'événement
- * Google et son lien Meet avant de répondre.
+ * Google et son lien Meet, range le CRM et envoie la confirmation avant de
+ * répondre.
+ *
+ * 45 S ET NON 15 (2026-12-14) : sur le VPS chargé, une réservation réussie a
+ * mis 20 s. Le site abandonnait à 15 s, le client lisait « n'a pas pu être
+ * enregistré » alors que son rendez-vous existait, et Eliott recevait une
+ * fausse alerte « réservation ratée ». Mieux vaut un client qui attend que
+ * deux rendez-vous ou un client perdu.
  */
 const DELAI_LECTURE_MS = 8_000;
-const DELAI_ECRITURE_MS = 15_000;
+export const DELAI_ECRITURE_MS = 45_000;
 
 export type EchecCockpit =
   /** Le cockpit a répondu en refusant ; `detail` porte son code (`creneau_pris`…). */
