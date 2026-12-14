@@ -335,6 +335,9 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
       expect(reponse.status).toBe(200);
       const corps = JSON.parse(envois[0].options.body);
       expect(corps).toMatchObject({ nom: "Marc Collègue", email: "marc@gmail.com", jetonClient: JETON });
+      // Le numéro du client du lien ne part jamais sous le nom d'un autre.
+      expect(corps.telephone).toBeUndefined();
+      expect(JSON.stringify(corps)).not.toContain("06 12 34 56 78");
     });
 
     it("un jeton refusé par le cockpit : formulaire ordinaire, le nom manquant est demandé", async () => {

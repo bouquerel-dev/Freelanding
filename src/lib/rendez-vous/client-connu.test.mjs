@@ -25,6 +25,14 @@ describe("client du lien personnel", () => {
     expect(prenom("  Paule   Lien ")).toBe("Paule");
   });
 
+  it("ne complète que le client du lien (ni nom ni adresse tapés), jamais un tiers", () => {
+    // « Ce n'est pas vous ? » : un autre a tapé son nom et son adresse, téléphone vide.
+    expect(completerIdentite({ nom: "Marc", email: "marc@gmail.com", telephone: "" }, CLIENT)).toEqual({ nom: "Marc", email: "marc@gmail.com", telephone: "" });
+    expect(completerIdentite({ nom: "", email: "marc@gmail.com" }, CLIENT)).toEqual({ nom: "", email: "marc@gmail.com" });
+    expect(completerIdentite({ nom: "Marc", email: "" }, CLIENT)).toEqual({ nom: "Marc", email: "" });
+    expect(completerIdentite({ nom: "", email: "" }, { ...CLIENT, email: null })).toEqual({ nom: "Paule Lien", email: "", telephone: "06 12 34 56 78" });
+  });
+
   it("complète les champs vides, garde ce qui a été tapé, écarte un numéro invalide", () => {
     expect(completerIdentite({ nom: "", email: " ", telephone: "", type: "x" }, CLIENT)).toEqual({
       nom: "Paule Lien",
@@ -32,12 +40,12 @@ describe("client du lien personnel", () => {
       telephone: "06 12 34 56 78",
       type: "x",
     });
-    expect(completerIdentite({ nom: "Marc", email: "marc@gmail.com", telephone: "07 00 00 00 00" }, CLIENT)).toEqual({
-      nom: "Marc",
-      email: "marc@gmail.com",
+    expect(completerIdentite({ nom: "", email: "", telephone: "07 00 00 00 00" }, CLIENT)).toEqual({
+      nom: "Paule Lien",
+      email: "paule@lien-rdv.fr",
       telephone: "07 00 00 00 00",
     });
-    expect(completerIdentite({ nom: "" }, { ...CLIENT, telephone: "n/a" })).toEqual({ nom: "Paule Lien", email: "paule@lien-rdv.fr" });
+    expect(completerIdentite({ nom: "", email: "" }, { ...CLIENT, telephone: "n/a" })).toEqual({ nom: "Paule Lien", email: "paule@lien-rdv.fr" });
     expect(completerIdentite(null, CLIENT)).toBeNull();
   });
 });

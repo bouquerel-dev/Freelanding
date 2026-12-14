@@ -66,19 +66,21 @@ export function prenom(nom: string): string {
 const vide = (v: unknown) => typeof v !== "string" || v.trim() === "";
 
 /**
- * Complète un corps de réservation avec ce que le cockpit sait : seuls les
- * champs laissés vides, et un numéro seulement s'il passe notre propre
- * validation (un numéro mal saisi au cockpit ne doit pas faire refuser la
- * réservation). Ce que le client a tapé gagne toujours.
+ * Complète un corps de réservation avec ce que le cockpit sait, SEULEMENT si
+ * le formulaire n'a envoyé ni nom ni adresse : c'est le client du lien. S'il
+ * a tapé une identité (« Ce n'est pas vous ? »), rien n'est complété, pas même
+ * le numéro : celui du client ne doit jamais partir sous le nom d'un tiers. Le
+ * numéro ne se reprend que s'il passe notre propre validation.
  */
 export function completerIdentite(corps: unknown, client: ClientConnu): unknown {
   if (typeof corps !== "object" || corps === null) return corps;
   const o = corps as Record<string, unknown>;
+  if (!vide(o.nom) || !vide(o.email)) return corps;
   const tel = client.telephone ? lireTelephone(client.telephone) : undefined;
   return {
     ...o,
-    ...(vide(o.nom) ? { nom: client.nom } : {}),
-    ...(vide(o.email) && client.email ? { email: client.email } : {}),
+    nom: client.nom,
+    ...(client.email ? { email: client.email } : {}),
     ...(vide(o.telephone) && tel?.ok && tel.valeur ? { telephone: tel.valeur } : {}),
   };
 }
