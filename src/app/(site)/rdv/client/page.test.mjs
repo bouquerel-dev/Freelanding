@@ -67,6 +67,17 @@ describe("page /rdv/client", () => {
     expect(texteDe(arbre)).toContain(C.client.chapeauConnu("Paule"));
   });
 
+  it("cockpit muet : formulaire ordinaire, mais le jeton reste pour rattacher la réservation", async () => {
+    process.env.RDV_TOKEN = "jeton-de-test";
+    globalThis.fetch = async () => {
+      throw new TypeError("réseau");
+    };
+    const arbre = await RdvClient(avecLien(JETON));
+    const [formulaire] = elementsNommes(arbre, "ReservationAvecSujet");
+    expect(formulaire.props.clientConnu).toBeUndefined();
+    expect(formulaire.props.jetonClient).toBe(JETON);
+  });
+
   it("lien refusé ou mal formé : le formulaire ordinaire, sans jeton ni erreur", async () => {
     process.env.RDV_TOKEN = "jeton-de-test";
     globalThis.fetch = async () => new Response(JSON.stringify({ erreur: "introuvable" }), { status: 404 });

@@ -23,6 +23,7 @@ describe("client du lien personnel", () => {
     expect(clientAffiche({ ...CLIENT, email: null })).toBeUndefined();
     expect(masquerEmail("pas-une-adresse")).toBe("•••");
     expect(prenom("  Paule   Lien ")).toBe("Paule");
+    expect(prenom("   ")).toBe("   ");
   });
 
   it("ne complète que le client du lien (ni nom ni adresse tapés), jamais un tiers", () => {
@@ -47,5 +48,6 @@ describe("client du lien personnel", () => {
     });
     expect(completerIdentite({ nom: "", email: "" }, { ...CLIENT, telephone: "n/a" })).toEqual({ nom: "Paule Lien", email: "paule@lien-rdv.fr" });
     expect(completerIdentite(null, CLIENT)).toBeNull();
+    expect(completerIdentite({ nom: "", email: "" }, { ...CLIENT, telephone: null })).toEqual({ nom: "Paule Lien", email: "paule@lien-rdv.fr" });
   });
 });

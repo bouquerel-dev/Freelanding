@@ -60,7 +60,7 @@ export function clientAffiche(client: ClientConnu | undefined): ClientAffiche | 
 
 /** Le prénom pour le chapeau : le premier mot du nom. */
 export function prenom(nom: string): string {
-  return nom.trim().split(/\s+/)[0] ?? nom;
+  return nom.trim().split(/\s+/)[0] || nom;
 }
 
 const vide = (v: unknown) => typeof v !== "string" || v.trim() === "";
