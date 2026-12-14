@@ -6,6 +6,11 @@
  * formulaire réduit : seuls le nom et l'e-mail sont exigés, le téléphone et la
  * ligne libre sont facultatifs. `?sujet=point-rapide|demonstration|proposition|
  * point-d-etape` présélectionne le bouton. Page non indexée.
+ *
+ * LIEN PERSONNEL (2026-12-14) : `?c=<jeton>`, fabriqué par le cockpit sur la
+ * fiche du client. Le serveur demande au cockpit qui est derrière ; le client
+ * voit son nom au lieu des champs et n'a plus qu'à choisir son créneau. Jeton
+ * faux ou cockpit muet : le formulaire ordinaire, sans un mot d'erreur.
  */
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -15,6 +20,8 @@ import { ReservationAvecSujet } from "@/components/rendez-vous/ReservationAvecSu
 import { CLASSE_LIBELLE, CLASSE_TEXTE, ReservationRendezVous } from "@/components/rendez-vous/ReservationRendezVous";
 import { rendezVousContent } from "@/content/rendez-vous";
 import { content } from "@/lib/content";
+import { clientAffiche, estJetonClient, prenom } from "@/lib/rendez-vous/client-connu";
+import { lireClient } from "@/lib/rendez-vous/cockpit";
 import { resoudreConfiguration, typesClient } from "@/lib/rendez-vous/config";
 
 const contenu = rendezVousContent;
@@ -25,8 +32,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function RdvClient() {
-  const site = await content.getSiteConfig();
+/** Le jeton du lien personnel, lu et vérifié au cockpit ; rien sinon. */
+async function clientDuLien(brut: string | string[] | undefined) {
+  const jeton = typeof brut === "string" && estJetonClient(brut) ? brut : undefined;
+  if (!jeton) return { jeton: undefined, client: undefined };
+  const lu = await lireClient(jeton);
+  // Un jeton refusé ne rattache rien : on ne le renvoie pas avec la réservation.
+  if (!lu.ok) return { jeton: lu.raison === "indisponible" ? jeton : undefined, client: undefined };
+  return { jeton, client: clientAffiche(lu.donnees) };
+}
+
+export default async function RdvClient({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [site, { jeton, client }] = await Promise.all([
+    content.getSiteConfig(),
+    searchParams.then((p) => clientDuLien(p.c)),
+  ]);
   const { typesDisponibles } = resoudreConfiguration();
   const types = typesClient(contenu.types.filter((type) => typesDisponibles.includes(type.id)));
   const email = site.contact.email;
@@ -44,13 +68,17 @@ export default async function RdvClient() {
               <h1 className="m-0 text-[40px] font-semibold uppercase leading-[0.9] tracking-[-0.05em] tablet:text-[62px]">
                 {contenu.client.titre}
               </h1>
-              <p className={`${CLASSE_TEXTE} m-0 max-w-[560px]`}>{contenu.client.chapeau}</p>
+              <p className={`${CLASSE_TEXTE} m-0 max-w-[560px]`}>
+                {client ? contenu.client.chapeauConnu(prenom(client.nom)) : contenu.client.chapeau}
+              </p>
             </div>
             {types.length > 0 ? (
               <Suspense
-                fallback={<ReservationRendezVous types={types} emailContact={email} />}
+                fallback={
+                  <ReservationRendezVous types={types} emailContact={email} clientConnu={client} jetonClient={jeton} />
+                }
               >
-                <ReservationAvecSujet types={types} emailContact={email} client />
+                <ReservationAvecSujet types={types} emailContact={email} client clientConnu={client} jetonClient={jeton} />
               </Suspense>
             ) : (
               <p className={`${CLASSE_TEXTE} m-0`}>{contenu.creneaux.indisponible}</p>

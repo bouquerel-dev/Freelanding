@@ -72,6 +72,7 @@ import type {
   JourDeCreneaux,
   ReponseCreneaux,
 } from "@/lib/rendez-vous/creneaux";
+import type { ClientAffiche } from "@/lib/rendez-vous/client-connu";
 import { estTypeClient, SUJET_PAR_DEFAUT } from "@/lib/rendez-vous/config";
 import { LONGUEUR_LIGNE_MAX } from "@/lib/rendez-vous/questionnaire";
 
@@ -574,6 +575,8 @@ export function ReservationRendezVous({
   emailContact,
   typeInitial,
   typeParDefaut,
+  clientConnu,
+  jetonClient,
 }: {
   /** Types RÉELLEMENT configurés, résolus côté serveur. Jamais vide ici. */
   types: readonly TypeRendezVous[];
@@ -591,6 +594,14 @@ export function ReservationRendezVous({
    * sans clic préalable, dans le pied de page comme sur `/rdv`.
    */
   typeParDefaut?: IdRendezVous;
+  /**
+   * Client du lien personnel (`/rdv/client?c=`) : son nom remplace les champs
+   * de la dernière étape. Il n'y a ni adresse ni numéro ici : notre route les
+   * relit au cockpit à l'envoi (`client-connu.ts`).
+   */
+  clientConnu?: ClientAffiche;
+  /** Jeton du lien personnel, renvoyé avec la réservation pour la rattacher. */
+  jetonClient?: string;
 }) {
   // Préfixe des identifiants et des groupes de boutons radio : la page de
   // contact et le pied de page peuvent monter deux réservations à la fois.
@@ -679,6 +690,8 @@ export function ReservationRendezVous({
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
   const [message, setMessage] = useState("");
+  /** Vrai tant que le client du lien personnel n'a pas dit « ce n'est pas vous ». */
+  const [identiteConnue, setIdentiteConnue] = useState(clientConnu !== undefined);
   /** Un client en cours (`/rdv/client`) ne donne que nom et e-mail : le reste est facultatif. */
   const client = estTypeClient(type);
   const typeChoisi = types.find((entree) => entree.id === type);
@@ -963,6 +976,8 @@ export function ReservationRendezVous({
     setChampEnErreur(champ);
     const cible = ETAPE_DU_CHAMP[champ];
     if (cible !== undefined) setEtape(cible);
+    // Une coordonnée refusée se corrige dans son champ : on les rouvre.
+    if (cible === 2) setIdentiteConnue(false);
   };
 
   /** Valide l'étape affichée, puis passe à la suivante. */
@@ -1010,7 +1025,7 @@ export function ReservationRendezVous({
     }
 
     // Même lecture que le serveur : numéro requis, format plausible.
-    const lecture = lireTelephone(telephone);
+    const lecture = lireTelephone(identiteConnue ? "" : telephone);
     if (!lecture.ok || (!lecture.valeur && !client)) {
       refuser(
         lecture.ok
@@ -1047,10 +1062,12 @@ export function ReservationRendezVous({
         body: JSON.stringify({
           type,
           debut: creneau.debut,
-          nom,
-          email,
-          telephone,
+          // Client connu : notre route complète nom, adresse et numéro.
+          nom: identiteConnue ? "" : nom,
+          email: identiteConnue ? "" : email,
+          telephone: identiteConnue ? "" : telephone,
           message,
+          ...(jetonClient ? { jetonClient } : {}),
           debutMs: refDebut.current,
           [NOM_CHAMP_PIEGE]: piege,
           jetonCaptcha,
@@ -1306,50 +1323,75 @@ export function ReservationRendezVous({
           >
             {rappelCreneau}
             <p className={`${CLASSE_TEXTE} m-0`}>{contenu.formulaire.apres}</p>
-            <ChampTexte
-              id={`${instance}-nom`}
-              nom="nom"
-              legende={contenu.formulaire.nomLabel}
-              valeur={nom}
-              onChanger={setNom}
-              placeholder={contenu.formulaire.nomPlaceholder}
-              erreur={champEnErreur === "nom" ? messageEnvoi : undefined}
-              autoComplete="name"
-              requis
-            />
-            {/* E-mail et téléphone côte à côte dès que la colonne le permet :
-                l'étape tient en trois lignes au lieu de cinq. */}
-            <div className="@container">
-              <div className="grid grid-cols-1 gap-[16px] @md:grid-cols-2">
+            {identiteConnue && clientConnu ? (
+              <div className="flex flex-col gap-[10px] rounded-card border border-white/15 bg-white/[0.03] p-[16px] tablet:flex-row tablet:items-center tablet:justify-between">
+                <div className="flex min-w-0 flex-col gap-[4px]">
+                  <span className={CLASSE_LIBELLE}>{contenu.formulaire.connuLibelle}</span>
+                  <p className="m-0 text-[17px] font-medium leading-[1.25] tracking-[-0.02em] text-foreground">
+                    {clientConnu.nom}
+                    <span className="text-foreground-60"> · {clientConnu.entreprise}</span>
+                  </p>
+                  <p className={`${CLASSE_TEXTE} m-0`}>{clientConnu.emailMasque}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    effacerEtat();
+                    setIdentiteConnue(false);
+                  }}
+                  className="min-h-[44px] shrink-0 self-start rounded-control px-[4px] text-[12px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-foreground-60 underline-offset-4 transition-colors hover:text-accent hover:underline motion-reduce:transition-none tablet:self-center"
+                >
+                  {contenu.formulaire.pasVous}
+                </button>
+              </div>
+            ) : (
+              <>
                 <ChampTexte
-                  id={`${instance}-email`}
-                  nom="email"
-                  type="email"
-                  legende={contenu.formulaire.emailLabel}
-                  valeur={email}
-                  onChanger={setEmail}
-                  placeholder={contenu.formulaire.emailPlaceholder}
-                  erreur={champEnErreur === "email" ? messageEnvoi : undefined}
-                  autoComplete="email"
-                  inputMode="email"
+                  id={`${instance}-nom`}
+                  nom="nom"
+                  legende={contenu.formulaire.nomLabel}
+                  valeur={nom}
+                  onChanger={setNom}
+                  placeholder={contenu.formulaire.nomPlaceholder}
+                  erreur={champEnErreur === "nom" ? messageEnvoi : undefined}
+                  autoComplete="name"
                   requis
                 />
-                <ChampTexte
-                  id={`${instance}-telephone`}
-                  nom="telephone"
-                  type="tel"
-                  legende={client ? contenu.formulaire.telephoneLabelClient : contenu.formulaire.telephoneLabel}
-                  aide={client ? undefined : contenu.formulaire.telephoneAide}
-                  valeur={telephone}
-                  onChanger={setTelephone}
-                  placeholder={contenu.formulaire.telephonePlaceholder}
-                  erreur={champEnErreur === "telephone" ? messageEnvoi : undefined}
-                  autoComplete="tel"
-                  inputMode="tel"
-                  requis={!client}
-                />
-              </div>
-            </div>
+                {/* E-mail et téléphone côte à côte dès que la colonne le permet :
+                    l'étape tient en trois lignes au lieu de cinq. */}
+                <div className="@container">
+                  <div className="grid grid-cols-1 gap-[16px] @md:grid-cols-2">
+                    <ChampTexte
+                      id={`${instance}-email`}
+                      nom="email"
+                      type="email"
+                      legende={contenu.formulaire.emailLabel}
+                      valeur={email}
+                      onChanger={setEmail}
+                      placeholder={contenu.formulaire.emailPlaceholder}
+                      erreur={champEnErreur === "email" ? messageEnvoi : undefined}
+                      autoComplete="email"
+                      inputMode="email"
+                      requis
+                    />
+                    <ChampTexte
+                      id={`${instance}-telephone`}
+                      nom="telephone"
+                      type="tel"
+                      legende={client ? contenu.formulaire.telephoneLabelClient : contenu.formulaire.telephoneLabel}
+                      aide={client ? undefined : contenu.formulaire.telephoneAide}
+                      valeur={telephone}
+                      onChanger={setTelephone}
+                      placeholder={contenu.formulaire.telephonePlaceholder}
+                      erreur={champEnErreur === "telephone" ? messageEnvoi : undefined}
+                      autoComplete="tel"
+                      inputMode="tel"
+                      requis={!client}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         ) : null}
 

@@ -5,6 +5,7 @@ import {
   deplacerRendezVous,
   estJetonGestion,
   lireGestion,
+  lireClient,
   obtenirDurees,
   recupererCreneaux,
 } from "./cockpit.ts";
@@ -418,5 +419,33 @@ describe("réponses inattendues du cockpit", () => {
         detail: "charge_illisible",
       });
     }
+  });
+});
+
+describe("lien personnel d’un client", () => {
+  const JETON_CLIENT = "J".repeat(59);
+  const CLIENT = { nom: "Paule Lien", email: "paule@lien-rdv.fr", telephone: null, entreprise: "Cliente du lien" };
+
+  it("lit le client derrière le jeton", async () => {
+    const appels = simuler([CLIENT]);
+    expect(await lireClient(JETON_CLIENT, ENV)).toEqual({ ok: true, donnees: CLIENT });
+    expect(appels[0].url).toBe(`https://cockpit.test/api/rdv/client/${JETON_CLIENT}`);
+  });
+
+  it("refuse un jeton mal formé sans appeler le cockpit, et une réponse illisible", async () => {
+    const appels = simuler([{ nom: "" }], [{ erreur: "introuvable" }, 404]);
+    expect(await lireClient("../types", ENV)).toEqual({ ok: false, raison: "refuse", statut: 404, detail: "introuvable" });
+    expect(appels).toHaveLength(0);
+    expect(await lireClient(JETON_CLIENT, ENV)).toEqual({ ok: false, raison: "indisponible", detail: "charge_illisible" });
+    expect(await lireClient(JETON_CLIENT, ENV)).toMatchObject({ ok: false, raison: "refuse", statut: 404 });
+  });
+
+  it("transmet le jeton bien formé avec la réservation, jamais un autre", async () => {
+    const appels = simuler([TYPES], [{ id: "r" }, 201]);
+    await creerReservation({ ...RESERVATION, jetonClient: JETON_CLIENT }, ENV);
+    expect(JSON.parse(appels.at(-1).options.body).jetonClient).toBe(JETON_CLIENT);
+    const autres = simuler([TYPES], [{ id: "r" }, 201]);
+    await creerReservation({ ...RESERVATION, jetonClient: "court" }, ENV);
+    expect(JSON.parse(autres.at(-1).options.body).jetonClient).toBeUndefined();
   });
 });
