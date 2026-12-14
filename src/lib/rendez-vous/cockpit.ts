@@ -370,3 +370,47 @@ export async function deplacerRendezVous(
   }
   return { ok: true, donnees: { debut, fin, jetonGestion } };
 }
+
+/* ───────────────────────── Échec signalé ───────────────────────── */
+
+/** Délai court : l'alerte ne doit pas retenir la réponse au prospect. */
+const DELAI_SIGNALEMENT_MS = 5_000;
+
+export interface EchecReservation {
+  /** Clé du type côté cockpit. */
+  readonly cible: string;
+  /** Code de l'échec, lisible au journal du cockpit (`cockpit_502`, `captcha_refuse`…). */
+  readonly motif: string;
+  readonly debutUtc: string;
+  readonly nom: string;
+  readonly email: string;
+  readonly telephone?: string;
+}
+
+/**
+ * UNE RÉSERVATION RATÉE N'EST JAMAIS SILENCIEUSE (2026-12-14). Un client a
+ * tenté quatre fois de réserver son point d'étape, refusé à chaque fois, sans
+ * qu'Eliott le sache. Chaque échec d'un visiteur probablement humain part au
+ * cockpit (`POST /api/rdv/echec`), qui notifie Eliott et lui pose une tâche
+ * de rappel avec les coordonnées. Rend `false` si l'alerte n'est pas partie :
+ * la route le journalise, elle n'en fait pas une seconde erreur.
+ */
+export async function signalerEchec(
+  echec: EchecReservation,
+  env: Environnement = process.env,
+): Promise<boolean> {
+  const corps: Record<string, unknown> = {
+    type: echec.cible,
+    motif: echec.motif.slice(0, 100),
+    debut: echec.debutUtc,
+    nom: echec.nom,
+    email: echec.email,
+  };
+  if (echec.telephone) corps.telephone = echec.telephone;
+  const resultat = await appeler(
+    "/api/rdv/echec",
+    { methode: "POST", corps, delaiMs: DELAI_SIGNALEMENT_MS },
+    env,
+  );
+  return resultat.ok;
+}

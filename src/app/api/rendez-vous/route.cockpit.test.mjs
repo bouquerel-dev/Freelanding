@@ -78,7 +78,7 @@ function reserver(corps = {}) {
 }
 
 describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
-  it("un refus anti-robot nomme son champ pour la mesure, sans rien envoyer au cockpit", async () => {
+  it("un refus anti-robot nomme son champ, ne réserve rien et alerte Eliott", async () => {
     const envois = [];
     globalThis.fetch = async (url, options = {}) => {
       if (String(url).includes("challenges.cloudflare.com")) {
@@ -90,8 +90,46 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
     };
     const reponse = await reserver();
     expect(reponse.status).toBe(403);
-    expect((await reponse.json()).champ).toBe("jetonCaptcha");
+    const charge = await reponse.json();
+    expect(charge.champ).toBe("jetonCaptcha");
+    expect(charge.message).toContain("06 32 21 37 11");
+    // Aucun formulaire suspect par ailleurs : sans doute un humain mal noté.
+    expect(envois.map((e) => e.url)).toEqual(["https://cockpit-reservation.test/api/rdv/echec"]);
+    expect(JSON.parse(envois[0].options.body).motif).toBe("captcha_jeton_refuse");
+  });
+
+  it("un refus anti-robot sur un formulaire déjà suspect n'alerte personne", async () => {
+    const envois = [];
+    globalThis.fetch = async (url, options = {}) => {
+      if (String(url).includes("challenges.cloudflare.com")) {
+        return new Response(JSON.stringify({ success: false }), { status: 200 });
+      }
+      envois.push({ url: String(url), options });
+      return new Response("{}", { status: 500 });
+    };
+    const reponse = await reserver({ referenceInterne: "https://spam.example" });
+    expect(reponse.status).toBe(403);
     expect(envois).toHaveLength(0);
+  });
+
+  // Régression du 09/12 : Chrome a rempli le champ piège en même temps que le
+  // nom et l'e-mail d'un client, refusé quatre fois sans que personne le sache.
+  it("réserve quand le remplissage automatique a rempli le champ piège", async () => {
+    const envois = simuler([{ id: "rdv_auto", jetonGestion: "a" }, 201]);
+    const reponse = await reserver({
+      type: "point-d-etape",
+      telephone: "",
+      referenceInterne: "Lionel Exemple SA",
+    });
+    expect(reponse.status).toBe(200);
+    expect(envois.map((e) => e.url)).toEqual(["https://cockpit-reservation.test/api/rdv"]);
+  });
+
+  it("réserve malgré une horloge de PC en avance", async () => {
+    const envois = simuler([{ id: "rdv_h", jetonGestion: "h" }, 201]);
+    const reponse = await reserver({ debutMs: Date.now() + 5 * 60_000 });
+    expect(reponse.status).toBe(200);
+    expect(envois).toHaveLength(1);
   });
 
   it("réserve et garde le téléphone en première ligne des notes", async () => {
@@ -208,23 +246,59 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
     expect(envois).toHaveLength(0);
   });
 
-  it("traduit le 409 `creneau_pris` en invitation à choisir un autre créneau", async () => {
-    simuler([{ erreur: "creneau_pris" }, 409]);
+  it("traduit le 409 `creneau_pris` en invitation à choisir un autre créneau, sans alerte", async () => {
+    const envois = simuler([{ erreur: "creneau_pris" }, 409]);
     const reponse = await reserver();
     expect(reponse.status).toBe(409);
     expect((await reponse.json()).champ).toBe("creneau");
+    expect(envois.map((e) => e.url)).toEqual(["https://cockpit-reservation.test/api/rdv"]);
   });
 
-  it("ne relaie pas un 401 du cockpit : 502 et repli par e-mail", async () => {
-    simuler([{ erreur: "jeton_invalide" }, 401]);
+  it("ne relaie pas un 401 du cockpit : 502, téléphone et e-mail, et alerte Eliott", async () => {
+    const envois = simuler([{ erreur: "jeton_invalide" }, 401]);
     const reponse = await reserver();
     expect(reponse.status).toBe(502);
-    expect((await reponse.json()).message).toContain("Écrivez-moi");
+    const message = (await reponse.json()).message;
+    expect(message).toContain("Appelez-moi au 06 32 21 37 11");
+    expect(message).toContain("contact@eliottbouquerel.fr");
+    const alerte = envois.find((e) => e.url.endsWith("/api/rdv/echec"));
+    expect(alerte).toBeDefined();
+    const corps = JSON.parse(alerte.options.body);
+    expect(corps).toMatchObject({
+      type: "logiciel",
+      motif: "cockpit_401_jeton_invalide",
+      nom: "Camille Renard",
+      email: "camille@exemple.fr",
+      telephone: "06 12 34 56 78",
+    });
+    expect(alerte.options.headers.authorization).toBe("Bearer jeton-de-test");
   });
 
-  it("répond 504 quand le cockpit ne répond pas", async () => {
-    simuler(new TypeError("fetch failed"));
+  it("un client sans téléphone dont la réservation échoue est signalé, alerte reçue", async () => {
+    const alertes = [];
+    globalThis.fetch = async (url, options = {}) => {
+      const adresse = String(url);
+      if (adresse.includes("challenges.cloudflare.com")) {
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
+      }
+      if (adresse.endsWith("/api/rdv/types?prive=1")) return new Response(JSON.stringify(TYPES), { status: 200 });
+      if (adresse.endsWith("/api/rdv/echec")) {
+        alertes.push(JSON.parse(options.body));
+        return new Response(JSON.stringify({ ok: true, neuve: true }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ erreur: "agenda_en_panne" }), { status: 502 });
+    };
+    const reponse = await reserver({ type: "point-d-etape", telephone: "" });
+    expect(reponse.status).toBe(502);
+    expect(alertes).toHaveLength(1);
+    expect(alertes[0].motif).toBe("cockpit_502_agenda_en_panne");
+    expect(alertes[0]).not.toHaveProperty("telephone");
+  });
+
+  it("répond 504 quand le cockpit ne répond pas, et tente l'alerte quand même", async () => {
+    const envois = simuler(new TypeError("fetch failed"));
     const reponse = await reserver();
     expect(reponse.status).toBe(504);
+    expect(envois.some((e) => e.url.endsWith("/api/rdv/echec"))).toBe(true);
   });
 });

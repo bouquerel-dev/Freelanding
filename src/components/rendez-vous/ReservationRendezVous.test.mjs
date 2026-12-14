@@ -574,7 +574,7 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(texte(conteneur)).toContain("La connexion a échoué.");
     expect(titre(conteneur)).toBe(C.etapes.titres[2]);
     await soumettre(conteneur);
-    expect(texte(conteneur)).toContain("Écrivez-moi directement à contact@exemple.fr");
+    expect(texte(conteneur)).toContain("Appelez-moi au 06 32 21 37 11 ou écrivez-moi à contact@exemple.fr");
     expect(titre(conteneur)).toBe(C.etapes.titres[2]);
     expect(champ(conteneur, "nom").value).toBe("Camille Renard");
   });

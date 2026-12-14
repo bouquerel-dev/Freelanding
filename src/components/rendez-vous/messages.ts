@@ -9,9 +9,15 @@
  * `src/components/forms/useEnvoiFormulaire.ts`, pour la même raison.
  */
 
+import { siteConfig } from "@/content/site";
+
+/** Un autre moyen de joindre Eliott, le téléphone d'abord, à chaque échec. */
+function repli(emailContact: string): string {
+  return `Appelez-moi au ${siteConfig.contact.phone} ou écrivez-moi à ${emailContact}.`;
+}
+
 /** Coupure réseau côté navigateur : la requête n'a jamais atteint le serveur. */
-export const MESSAGE_RESEAU =
-  "La connexion a échoué. Vérifiez votre réseau et réessayez.";
+export const MESSAGE_RESEAU = `La connexion a échoué. Vérifiez votre réseau et réessayez, ou appelez-moi au ${siteConfig.contact.phone}.`;
 
 /**
  * Clef Turnstile absente.
@@ -21,10 +27,10 @@ export const MESSAGE_RESEAU =
  * roue qui tourne.
  */
 export function messageProtectionAbsente(emailContact: string): string {
-  return `La réservation est momentanément indisponible (protection anti-robot non configurée). Écrivez-moi directement à ${emailContact}.`;
+  return `La réservation est momentanément indisponible (protection anti-robot non configurée). ${repli(emailContact)}`;
 }
 
 /** Réponse d'erreur sans message exploitable : dernier repli. */
 export function messageEchecInconnu(emailContact: string): string {
-  return `Le rendez-vous n’a pas pu être enregistré. Écrivez-moi directement à ${emailContact}.`;
+  return `Le rendez-vous n’a pas pu être enregistré. ${repli(emailContact)}`;
 }
