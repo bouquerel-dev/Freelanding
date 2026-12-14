@@ -13,10 +13,7 @@ import { siteConfig } from "@/content/site";
 
 /** Un autre moyen de joindre Eliott, le téléphone d'abord, à chaque échec. */
 function repli(emailContact: string): string {
-  const telephone = siteConfig.contact.phone;
-  return telephone
-    ? `Appelez-moi au ${telephone} ou écrivez-moi à ${emailContact}.`
-    : `Écrivez-moi directement à ${emailContact}.`;
+  return `Appelez-moi au ${siteConfig.contact.phone} ou écrivez-moi à ${emailContact}.`;
 }
 
 /** Coupure réseau côté navigateur : la requête n'a jamais atteint le serveur. */

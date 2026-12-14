@@ -274,6 +274,27 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
     expect(alerte.options.headers.authorization).toBe("Bearer jeton-de-test");
   });
 
+  it("un client sans téléphone dont la réservation échoue est signalé, alerte reçue", async () => {
+    const alertes = [];
+    globalThis.fetch = async (url, options = {}) => {
+      const adresse = String(url);
+      if (adresse.includes("challenges.cloudflare.com")) {
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
+      }
+      if (adresse.endsWith("/api/rdv/types?prive=1")) return new Response(JSON.stringify(TYPES), { status: 200 });
+      if (adresse.endsWith("/api/rdv/echec")) {
+        alertes.push(JSON.parse(options.body));
+        return new Response(JSON.stringify({ ok: true, neuve: true }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ erreur: "agenda_en_panne" }), { status: 502 });
+    };
+    const reponse = await reserver({ type: "point-d-etape", telephone: "" });
+    expect(reponse.status).toBe(502);
+    expect(alertes).toHaveLength(1);
+    expect(alertes[0].motif).toBe("cockpit_502_agenda_en_panne");
+    expect(alertes[0]).not.toHaveProperty("telephone");
+  });
+
   it("répond 504 quand le cockpit ne répond pas, et tente l'alerte quand même", async () => {
     const envois = simuler(new TypeError("fetch failed"));
     const reponse = await reserver();

@@ -24,7 +24,7 @@ import { EMAIL_CONTACT_PAR_DEFAUT } from "@/lib/contact/mailer";
 import { adresseAppelante, creerLimiteur } from "@/lib/contact/rate-limit";
 import { creerReservation, obtenirDurees, signalerEchec } from "@/lib/rendez-vous/cockpit";
 import type { EchecReservation } from "@/lib/rendez-vous/cockpit";
-import { resoudreConfiguration } from "@/lib/rendez-vous/config";
+import { CLES_COCKPIT, resoudreConfiguration } from "@/lib/rendez-vous/config";
 import { LIMITE_RESERVATION } from "@/lib/rendez-vous/limites";
 import { composerNotes, reponsesLisibles } from "@/lib/rendez-vous/questionnaire";
 import { validerReservation } from "@/lib/rendez-vous/validation";
@@ -37,15 +37,13 @@ const journaliser = creerJournal("rendez-vous");
 const limiteur = creerLimiteur(LIMITE_RESERVATION);
 
 const EMAIL_CONTACT = siteConfig.contact.email || EMAIL_CONTACT_PAR_DEFAUT;
-const TELEPHONE_CONTACT = siteConfig.contact.phone;
 
 /**
  * Repli affiché chaque fois que la réservation ne peut pas aboutir : deux
- * autres moyens de joindre Eliott, le téléphone d'abord.
+ * autres moyens de joindre Eliott, le téléphone d'abord (publié depuis le
+ * 2026-08-28, voir `siteConfig.contact.phone`).
  */
-const REPLI_DIRECT = TELEPHONE_CONTACT
-  ? `Appelez-moi au ${TELEPHONE_CONTACT} ou écrivez-moi à ${EMAIL_CONTACT}.`
-  : `Écrivez-moi directement à ${EMAIL_CONTACT}.`;
+const REPLI_DIRECT = `Appelez-moi au ${siteConfig.contact.phone} ou écrivez-moi à ${EMAIL_CONTACT}.`;
 
 /**
  * Message client d'un rejet de validation.
@@ -176,7 +174,7 @@ export async function POST(requete: Request): Promise<Response> {
     const parti = await signalerEchec(echec);
     if (!parti) journaliser("alerte_non_partie", { motif, contact: empreinte(reservation.email) });
   };
-  const cibleAlerte = cibles[reservation.type] ?? reservation.type;
+  const cibleAlerte = CLES_COCKPIT[reservation.type];
 
   const jeton =
     typeof (corps as Record<string, unknown>).jetonCaptcha === "string"
@@ -224,7 +222,6 @@ export async function POST(requete: Request): Promise<Response> {
   // `!` non typé et fait tenir la promesse « aucun `any`, aucune assertion ».
   const cible = cibles[reservation.type];
   if (!cible) {
-    await alerter("type_sans_cible", cibleAlerte);
     return json(
       {
         message: `La prise de rendez-vous en ligne est momentanément indisponible. ${REPLI_DIRECT}`,
