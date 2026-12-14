@@ -43,6 +43,17 @@ export const LONGUEUR_MESSAGE_MAX = LONGUEUR_LIGNE_MAX;
  */
 export const PREAVIS_MINIMAL_MS = 60 * 60 * 1000;
 
+/**
+ * INDICES DE ROBOT, PAS DES REFUS (2026-12-14). Le piège, le temps de
+ * remplissage et l'horodatage ne refusent plus rien à eux seuls : le 09/12, le
+ * remplissage automatique de Chrome a renseigné le champ piège en même temps
+ * que le nom et l'e-mail d'un client, qui a été refusé quatre fois de suite
+ * avec « Rechargez la page » et n'a jamais pu réserver. Une horloge de PC
+ * déréglée fait de même avec l'horodatage. Le captcha, obligatoire sur cette
+ * route (503 sans clef), reste la barrière ; ces indices sont journalisés.
+ */
+export type SignalRobot = "piege_rempli" | "trop_rapide" | "horodatage_invalide";
+
 export interface ReservationValide {
   readonly type: IdRendezVous;
   /** Instant de début, normalisé en ISO 8601 UTC (ce qu'attend le cockpit). */
@@ -60,9 +71,6 @@ export interface ReservationValide {
 
 export type MotifRejetReservation =
   | { readonly type: "corps_illisible" }
-  | { readonly type: "piege_rempli" }
-  | { readonly type: "trop_rapide" }
-  | { readonly type: "horodatage_invalide" }
   | {
       readonly type: "champ_invalide";
       readonly champ:
@@ -77,7 +85,12 @@ export type MotifRejetReservation =
     };
 
 export type ResultatValidationReservation =
-  | { readonly ok: true; readonly reservation: ReservationValide }
+  | {
+      readonly ok: true;
+      readonly reservation: ReservationValide;
+      /** Indices de robot relevés, journalisés par la route, jamais bloquants seuls. */
+      readonly signaux: readonly SignalRobot[];
+    }
   | { readonly ok: false; readonly motif: MotifRejetReservation };
 
 export interface OptionsValidationReservation {
@@ -104,22 +117,19 @@ export function validerReservation(
   }
   const champs = corps as Record<string, unknown>;
 
-  // PIÈGE D'ABORD, comme sur le formulaire de contact : inutile de valider quoi
-  // que ce soit quand le champ que seul un robot remplit porte une valeur.
+  const signaux: SignalRobot[] = [];
   if (lireChaine(champs, "referenceInterne").trim().length > 0) {
-    return { ok: false, motif: { type: "piege_rempli" } };
+    signaux.push("piege_rempli");
   }
-
   const debutMs = champs.debutMs;
-  if (typeof debutMs !== "number" || !Number.isFinite(debutMs)) {
-    return { ok: false, motif: { type: "horodatage_invalide" } };
-  }
-  const delaiMs = options.maintenantMs - debutMs;
-  if (delaiMs < 0 || delaiMs > DELAI_MAXIMAL_MS) {
-    return { ok: false, motif: { type: "horodatage_invalide" } };
-  }
-  if (delaiMs < DELAI_MINIMAL_MS) {
-    return { ok: false, motif: { type: "trop_rapide" } };
+  const delaiMs =
+    typeof debutMs === "number" && Number.isFinite(debutMs)
+      ? options.maintenantMs - debutMs
+      : Number.NaN;
+  if (Number.isNaN(delaiMs) || delaiMs < 0 || delaiMs > DELAI_MAXIMAL_MS) {
+    signaux.push("horodatage_invalide");
+  } else if (delaiMs < DELAI_MINIMAL_MS) {
+    signaux.push("trop_rapide");
   }
 
   /* Un sujet retiré se traduit : un onglet ouvert avant le 2026-10-31 l'envoie. */
@@ -208,6 +218,7 @@ export function validerReservation(
 
   return {
     ok: true,
+    signaux,
     reservation: {
       type,
       // Le cockpit reçoit l'instant en UTC. `toISOString` le garantit quel que soit

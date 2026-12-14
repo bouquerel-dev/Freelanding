@@ -22,7 +22,8 @@ import { creerJournal, empreinte, json, origineEtrangere } from "@/lib/api/repon
 import { lireFournisseur, resoudreVerificateur } from "@/lib/contact/captcha";
 import { EMAIL_CONTACT_PAR_DEFAUT } from "@/lib/contact/mailer";
 import { adresseAppelante, creerLimiteur } from "@/lib/contact/rate-limit";
-import { creerReservation, obtenirDurees } from "@/lib/rendez-vous/cockpit";
+import { creerReservation, obtenirDurees, signalerEchec } from "@/lib/rendez-vous/cockpit";
+import type { EchecReservation } from "@/lib/rendez-vous/cockpit";
 import { resoudreConfiguration } from "@/lib/rendez-vous/config";
 import { LIMITE_RESERVATION } from "@/lib/rendez-vous/limites";
 import { composerNotes, reponsesLisibles } from "@/lib/rendez-vous/questionnaire";
@@ -36,9 +37,15 @@ const journaliser = creerJournal("rendez-vous");
 const limiteur = creerLimiteur(LIMITE_RESERVATION);
 
 const EMAIL_CONTACT = siteConfig.contact.email || EMAIL_CONTACT_PAR_DEFAUT;
+const TELEPHONE_CONTACT = siteConfig.contact.phone;
 
-/** Repli affiché au prospect chaque fois que la réservation ne peut pas aboutir. */
-const REPLI_DIRECT = `Écrivez-moi directement à ${EMAIL_CONTACT}.`;
+/**
+ * Repli affiché chaque fois que la réservation ne peut pas aboutir : deux
+ * autres moyens de joindre Eliott, le téléphone d'abord.
+ */
+const REPLI_DIRECT = TELEPHONE_CONTACT
+  ? `Appelez-moi au ${TELEPHONE_CONTACT} ou écrivez-moi à ${EMAIL_CONTACT}.`
+  : `Écrivez-moi directement à ${EMAIL_CONTACT}.`;
 
 /**
  * Message client d'un rejet de validation.
@@ -86,7 +93,7 @@ function messageRejet(motif: MotifRejetReservation): {
     }
   }
   return {
-    message: "Cette demande n’a pas pu être vérifiée. Rechargez la page et réessayez.",
+    message: `Cette demande n’a pas pu être vérifiée. ${REPLI_DIRECT}`,
   };
 }
 
@@ -147,7 +154,29 @@ export async function POST(requete: Request): Promise<Response> {
     const { message, champ } = messageRejet(validation.motif);
     return json(champ ? { message, champ } : { message }, 400);
   }
-  const { reservation } = validation;
+  const { reservation, signaux } = validation;
+  if (signaux.length > 0) {
+    // Indices seulement : le captcha tranche (voir `SignalRobot`).
+    journaliser("signal_robot", {
+      signaux: signaux.join(","),
+      appelant: empreinte(adresse),
+    });
+  }
+
+  /** Alerte Eliott ; ne lève jamais, ne retient la réponse que cinq secondes au plus. */
+  const alerter = async (motif: string, cibleCockpit: string) => {
+    const echec: EchecReservation = {
+      cible: cibleCockpit,
+      motif,
+      debutUtc: reservation.debutUtc,
+      nom: reservation.nom,
+      email: reservation.email,
+      ...(reservation.telephone ? { telephone: reservation.telephone } : {}),
+    };
+    const parti = await signalerEchec(echec);
+    if (!parti) journaliser("alerte_non_partie", { motif, contact: empreinte(reservation.email) });
+  };
+  const cibleAlerte = cibles[reservation.type] ?? reservation.type;
 
   const jeton =
     typeof (corps as Record<string, unknown>).jetonCaptcha === "string"
@@ -167,6 +196,7 @@ export async function POST(requete: Request): Promise<Response> {
       contact: empreinte(reservation.email),
     });
     if (captcha.raison === "non_configure") {
+      await alerter("captcha_non_configure", cibleAlerte);
       return json(
         {
           message: `La prise de rendez-vous en ligne est momentanément indisponible. ${REPLI_DIRECT}`,
@@ -174,10 +204,12 @@ export async function POST(requete: Request): Promise<Response> {
         503,
       );
     }
+    // Un refus sans autre indice de robot est sans doute un humain mal noté :
+    // Eliott le sait et rappelle. Avec indices, c'est un robot : rien.
+    if (signaux.length === 0) await alerter(`captcha_${captcha.raison}`, cibleAlerte);
     return json(
       {
-        message:
-          "La vérification anti-robot n’a pas abouti. Rechargez la page et réessayez.",
+        message: `La vérification anti-robot n’a pas abouti. ${REPLI_DIRECT}`,
         // Nommé pour la mesure : `rdv_failed.field = jetonCaptcha` sépare un
         // refus anti-robot d'une validation trop stricte.
         champ: "jetonCaptcha",
@@ -192,6 +224,7 @@ export async function POST(requete: Request): Promise<Response> {
   // `!` non typé et fait tenir la promesse « aucun `any`, aucune assertion ».
   const cible = cibles[reservation.type];
   if (!cible) {
+    await alerter("type_sans_cible", cibleAlerte);
     return json(
       {
         message: `La prise de rendez-vous en ligne est momentanément indisponible. ${REPLI_DIRECT}`,
@@ -251,6 +284,12 @@ export async function POST(requete: Request): Promise<Response> {
         409,
       );
     }
+    await alerter(
+      creation.raison === "refuse"
+        ? `cockpit_${creation.statut}_${creation.detail}`
+        : `cockpit_indisponible_${creation.detail}`,
+      cible,
+    );
     return json(
       { message: `Le rendez-vous n’a pas pu être enregistré. ${REPLI_DIRECT}` },
       creation.raison === "indisponible" ? 504 : 502,

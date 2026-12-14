@@ -187,28 +187,28 @@ describe("validerReservation : identité", () => {
 });
 
 describe("validerReservation : anti-robot", () => {
-  it("refuse un piège rempli, AVANT toute autre vérification", () => {
-    const resultat = validerReservation(
-      { referenceInterne: "https://spam.example" },
-      { typesAutorises: TYPES, maintenantMs: MAINTENANT },
-    );
-    expect(resultat.motif).toEqual({ type: "piege_rempli" });
+  // Le captcha tranche (route) : ces indices ne refusent plus un humain dont
+  // le navigateur a rempli le piège ou dont l'horloge est déréglée (09/12).
+  it("relève un piège rempli sans refuser la demande", () => {
+    const resultat = valider({ referenceInterne: "Société Exemple" });
+    expect(resultat.ok).toBe(true);
+    expect(resultat.signaux).toEqual(["piege_rempli"]);
   });
 
-  it("refuse un formulaire rempli trop vite", () => {
-    expect(valider({ debutMs: MAINTENANT - 100 }).motif).toEqual({
-      type: "trop_rapide",
-    });
+  it("relève un formulaire rempli trop vite", () => {
+    expect(valider({ debutMs: MAINTENANT - 100 }).signaux).toEqual(["trop_rapide"]);
   });
 
-  it("refuse un horodatage absent, futur ou trop vieux", () => {
-    expect(valider({ debutMs: undefined }).motif.type).toBe("horodatage_invalide");
-    expect(valider({ debutMs: MAINTENANT + 5000 }).motif.type).toBe(
-      "horodatage_invalide",
-    );
-    expect(valider({ debutMs: MAINTENANT - 13 * 3600 * 1000 }).motif.type).toBe(
-      "horodatage_invalide",
-    );
+  it("relève un horodatage absent, futur ou trop vieux", () => {
+    for (const debutMs of [undefined, MAINTENANT + 5000, MAINTENANT - 13 * 3600 * 1000]) {
+      const resultat = valider({ debutMs });
+      expect(resultat.ok).toBe(true);
+      expect(resultat.signaux).toEqual(["horodatage_invalide"]);
+    }
+  });
+
+  it("ne relève rien sur une demande humaine", () => {
+    expect(valider().signaux).toEqual([]);
   });
 
   it("refuse un corps qui n’est pas un objet", () => {
