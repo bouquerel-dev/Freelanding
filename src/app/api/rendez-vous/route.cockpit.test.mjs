@@ -301,4 +301,55 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
     expect(reponse.status).toBe(504);
     expect(envois.some((e) => e.url.endsWith("/api/rdv/echec"))).toBe(true);
   });
+
+  describe("lien personnel d’un client", () => {
+    const JETON = "J".repeat(59);
+    const CLIENT = { nom: "Paule Lien", email: "paule@lien-rdv.fr", telephone: "06 12 34 56 78", entreprise: "Cliente du lien" };
+
+    /** Le cockpit connaît le client du jeton, puis réserve. */
+    function simulerClient(client = [CLIENT, 200]) {
+      const envois = [];
+      globalThis.fetch = async (url, options = {}) => {
+        const adresse = String(url);
+        if (adresse.includes("challenges.cloudflare.com")) return new Response(JSON.stringify({ success: true }), { status: 200 });
+        if (adresse.endsWith("/api/rdv/types?prive=1")) return new Response(JSON.stringify(TYPES), { status: 200 });
+        if (adresse.endsWith(`/api/rdv/client/${JETON}`)) return new Response(JSON.stringify(client[0]), { status: client[1] });
+        envois.push({ url: adresse, options });
+        return new Response(JSON.stringify({ id: "rdv_lien", jetonGestion: "a" }), { status: 201 });
+      };
+      return envois;
+    }
+
+    it("complète nom, adresse et numéro au cockpit, et renvoie le jeton pour rattacher", async () => {
+      const envois = simulerClient();
+      const reponse = await reserver({ type: "point-d-etape", nom: "", email: "", telephone: "", jetonClient: JETON });
+      expect(reponse.status).toBe(200);
+      const corps = JSON.parse(envois[0].options.body);
+      expect(envois[0].url).toBe("https://cockpit-reservation.test/api/rdv");
+      expect(corps).toMatchObject({ nom: "Paule Lien", email: "paule@lien-rdv.fr", telephone: "06 12 34 56 78", entreprise: "Cliente du lien", jetonClient: JETON });
+    });
+
+    it("ce que le client a tapé gagne (ce n’est pas lui), et la réservation reste rattachée", async () => {
+      const envois = simulerClient();
+      const reponse = await reserver({ type: "point-d-etape", nom: "Marc Collègue", email: "marc@gmail.com", telephone: "", jetonClient: JETON });
+      expect(reponse.status).toBe(200);
+      const corps = JSON.parse(envois[0].options.body);
+      expect(corps).toMatchObject({ nom: "Marc Collègue", email: "marc@gmail.com", jetonClient: JETON });
+    });
+
+    it("un jeton refusé par le cockpit : formulaire ordinaire, le nom manquant est demandé", async () => {
+      const envois = simulerClient([{ erreur: "introuvable" }, 404]);
+      const reponse = await reserver({ type: "point-d-etape", nom: "", email: "", jetonClient: JETON });
+      expect(reponse.status).toBe(400);
+      expect((await reponse.json()).champ).toBe("nom");
+      expect(envois).toHaveLength(0);
+    });
+
+    it("un jeton mal formé n’est ni lu ni transmis", async () => {
+      const envois = simulerClient();
+      const reponse = await reserver({ type: "point-d-etape", jetonClient: "court" });
+      expect(reponse.status).toBe(200);
+      expect(JSON.parse(envois[0].options.body).jetonClient).toBeUndefined();
+    });
+  });
 });

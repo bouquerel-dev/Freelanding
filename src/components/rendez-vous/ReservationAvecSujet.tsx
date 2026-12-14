@@ -29,6 +29,7 @@ import { useSearchParams } from "next/navigation";
 import { ReservationRendezVous } from "@/components/rendez-vous/ReservationRendezVous";
 import { PARAM_SUJET } from "@/content/rendez-vous";
 import type { IdRendezVous, TypeRendezVous } from "@/content/rendez-vous";
+import type { ClientAffiche } from "@/lib/rendez-vous/client-connu";
 import { resoudreSujet, typesClient, typesVisibles } from "@/lib/rendez-vous/config";
 
 export function ReservationAvecSujet({
@@ -36,6 +37,8 @@ export function ReservationAvecSujet({
   emailContact,
   client = false,
   sujetParDefaut,
+  clientConnu,
+  jetonClient,
 }: {
   types: readonly TypeRendezVous[];
   emailContact: string;
@@ -43,6 +46,9 @@ export function ReservationAvecSujet({
   client?: boolean;
   /** Sujet pris quand l'URL n'en donne aucun : les créneaux s'affichent dès l'arrivée. */
   sujetParDefaut?: IdRendezVous;
+  /** Lien personnel (`/rdv/client?c=`) : voir `ReservationRendezVous`. */
+  clientConnu?: ClientAffiche;
+  jetonClient?: string;
 }) {
   const demande = resoudreSujet(useSearchParams().get(PARAM_SUJET));
   // Deux filtres, pas un : le sujet doit être connu du contenu ET réellement
@@ -56,6 +62,8 @@ export function ReservationAvecSujet({
     <ReservationRendezVous
       types={proposes}
       emailContact={emailContact}
+      clientConnu={clientConnu}
+      jetonClient={jetonClient}
       typeInitial={typeInitial}
       typeParDefaut={
         sujetParDefaut && proposes.some((type) => type.id === sujetParDefaut)

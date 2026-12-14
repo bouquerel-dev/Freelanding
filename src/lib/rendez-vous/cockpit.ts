@@ -16,6 +16,8 @@
  */
 import { resoudreAcces } from "./config";
 import type { Environnement } from "./config";
+import { estJetonClient, lireClientConnu } from "./client-connu";
+import type { ClientConnu } from "./client-connu";
 import { ajouterJours, FUSEAU } from "./creneaux";
 import { lireDurees } from "./durees";
 import type { Durees } from "./durees";
@@ -188,6 +190,8 @@ export interface DemandeReservation {
   readonly notes?: string;
   /** Réponses du questionnaire en clair (`reponsesLisibles`), pour le cockpit. */
   readonly reponses?: Readonly<Record<string, string>>;
+  /** Lien personnel du client : le cockpit rattache la réservation à sa société. */
+  readonly jetonClient?: string;
 }
 
 export interface ReservationCreee {
@@ -224,6 +228,7 @@ export async function creerReservation(
   if (demande.reponses && Object.keys(demande.reponses).length > 0) {
     corps.reponses = demande.reponses;
   }
+  if (demande.jetonClient && estJetonClient(demande.jetonClient)) corps.jetonClient = demande.jetonClient;
 
   const resultat = await appeler(
     "/api/rdv",
@@ -232,6 +237,29 @@ export async function creerReservation(
   );
   if (!resultat.ok) return resultat;
   return { ok: true, donnees: { uid: lireTexte(resultat.donnees, "id") } };
+}
+
+/* ───────────────────────── Lien personnel d'un client ───────────────────────── */
+
+/**
+ * Qui est derrière un lien `/rdv/client?c=<jeton>`. Jeton faux ou société
+ * supprimée : refus 404, et la page montre le formulaire ordinaire.
+ */
+export async function lireClient(
+  jeton: string,
+  env: Environnement = process.env,
+): Promise<ResultatCockpit<ClientConnu>> {
+  if (!estJetonClient(jeton)) return { ok: false, raison: "refuse", statut: 404, detail: "introuvable" };
+  const resultat = await appeler(
+    `/api/rdv/client/${encodeURIComponent(jeton)}`,
+    { delaiMs: DELAI_LECTURE_MS },
+    env,
+  );
+  if (!resultat.ok) return resultat;
+  const client = lireClientConnu(resultat.donnees);
+  return client
+    ? { ok: true, donnees: client }
+    : { ok: false, raison: "indisponible", detail: "charge_illisible" };
 }
 
 /* ───────────────────────── Gestion par jeton ───────────────────────── */

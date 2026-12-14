@@ -93,6 +93,8 @@ export interface ContenuRendezVous {
     readonly chapeau: string;
     readonly metaTitre: string;
     readonly metaDescription: string;
+    /** Lien personnel (`?c=`) : le client connu n'a plus qu'à choisir son créneau. */
+    readonly chapeauConnu: (prenom: string) => string;
   };
   /** Légendes des trois blocs du formulaire. */
   readonly blocs: {
@@ -162,6 +164,9 @@ export interface ContenuRendezVous {
     readonly choisirHeure: string;
     /** Lu au lecteur d'écran quand une heure est choisie : le bouton est plus bas. */
     readonly confirmerCiDessous: string;
+    /** Client du lien personnel : son identité à la place des champs. */
+    readonly connuLibelle: string;
+    readonly pasVous: string;
     readonly mention: string;
     readonly mentionLien: string;
     readonly mentionHref: string;
@@ -363,6 +368,8 @@ export const rendezVousContent: ContenuRendezVous = {
       "Un point rapide, une démonstration, la présentation d’une proposition ou un point d’étape : choisissez un créneau, il ne manque que votre nom et votre e-mail.",
     metaTitre: "Rendez-vous client · Eliott Bouquerel",
     metaDescription: "Réservez un point rapide, une démonstration, une proposition ou un point d’étape avec Eliott Bouquerel.",
+    chapeauConnu: (prenom) =>
+      `Bonjour ${prenom}, choisissez votre créneau : j’ai déjà vos coordonnées.`,
   },
 
   blocs: {
@@ -423,6 +430,8 @@ export const rendezVousContent: ContenuRendezVous = {
     choisirSujet: "Choisissez un sujet pour voir les créneaux libres.",
     choisirHeure: "Choisissez un jour puis une heure pour continuer.",
     confirmerCiDessous: "Heure retenue. Confirmez avec le bouton plus bas.",
+    connuLibelle: "Rendez-vous au nom de",
+    pasVous: "Ce n’est pas vous ?",
     mention:
       "Votre nom, votre adresse et votre numéro sont enregistrés dans mon outil de gestion et dans mon agenda, dans le seul but de créer ce rendez-vous. Détail dans la",
     mentionLien: "politique de confidentialité",

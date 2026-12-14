@@ -22,7 +22,9 @@ import { creerJournal, empreinte, json, origineEtrangere } from "@/lib/api/repon
 import { lireFournisseur, resoudreVerificateur } from "@/lib/contact/captcha";
 import { EMAIL_CONTACT_PAR_DEFAUT } from "@/lib/contact/mailer";
 import { adresseAppelante, creerLimiteur } from "@/lib/contact/rate-limit";
-import { creerReservation, obtenirDurees, signalerEchec } from "@/lib/rendez-vous/cockpit";
+import { completerIdentite, estJetonClient } from "@/lib/rendez-vous/client-connu";
+import type { ClientConnu } from "@/lib/rendez-vous/client-connu";
+import { creerReservation, lireClient, obtenirDurees, signalerEchec } from "@/lib/rendez-vous/cockpit";
 import type { EchecReservation } from "@/lib/rendez-vous/cockpit";
 import { CLES_COCKPIT, resoudreConfiguration } from "@/lib/rendez-vous/config";
 import { LIMITE_RESERVATION } from "@/lib/rendez-vous/limites";
@@ -140,7 +142,19 @@ export async function POST(requete: Request): Promise<Response> {
     );
   }
 
-  const validation = validerReservation(corps, {
+  // LIEN PERSONNEL D'UN CLIENT : le formulaire n'a envoyé ni l'adresse ni le
+  // numéro, que le navigateur n'a jamais reçus. On les relit au cockpit et on
+  // complète les champs laissés vides. Jeton illisible : formulaire ordinaire.
+  const brutJeton = (corps as Record<string, unknown> | null)?.jetonClient;
+  const jetonClient = estJetonClient(brutJeton) ? brutJeton : undefined;
+  let client: ClientConnu | undefined;
+  if (jetonClient) {
+    const lu = await lireClient(jetonClient);
+    if (lu.ok) client = lu.donnees;
+    else journaliser("client_illisible", { raison: lu.raison, detail: lu.detail });
+  }
+
+  const validation = validerReservation(client ? completerIdentite(corps, client) : corps, {
     typesAutorises: typesDisponibles,
     maintenantMs: Date.now(),
   });
@@ -256,6 +270,8 @@ export async function POST(requete: Request): Promise<Response> {
     nom: reservation.nom,
     email: reservation.email,
     ...(reservation.telephone ? { telephone: reservation.telephone } : {}),
+    ...(client ? { entreprise: client.entreprise } : {}),
+    ...(jetonClient ? { jetonClient } : {}),
     // Le téléphone reste AUSSI en tête des notes : c'est elles que l'agenda montre.
     notes: composerNotes(reservation),
     reponses: reponsesLisibles(reservation),
