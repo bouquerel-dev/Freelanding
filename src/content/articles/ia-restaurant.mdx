@@ -1,0 +1,88 @@
+Dans un restaurant, l’IA ne touche ni à la cuisine ni à l’accueil : elle prend le travail de bureau qui s’accumule entre deux services. Elle tient à jour le tableau des allergènes à partir de vos fiches techniques, prépare les réponses aux avis Google dans votre registre, répond aux demandes de réservation écrites qui arrivent pendant le coup de feu, propose la commande fournisseur du lendemain et range les factures reçues. Sur un restaurant de 60 couverts, ce bureau représente un peu plus de cinq heures par semaine, faites le soir ou le jour de fermeture. L’outil en prépare la plus grande partie ; vous gardez la validation de tout ce qui part vers un client, un fournisseur ou une page publique.
+
+Je conçois et je branche ce type d’automatisation pour des TPE, sur les outils qu’elles utilisent déjà : messagerie, fiche Google, tableur des recettes, logiciel de caisse quand il s’ouvre. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi votre semaine de bureau : je vous dis ce qui peut se préparer seul et ce qui doit rester entre vos mains.
+
+## Où part le temps d’un restaurant hors du service ?
+
+Prenons un restaurant de 60 couverts, ouvert cinq jours, avec une carte qui change à chaque saison et un plat du jour. Le tableau ci-dessous chiffre son travail de bureau d’une semaine ordinaire. Les volumes et les durées sont des hypothèses de calcul, à remplacer par les vôtres ; le calcul, lui, reste le même.
+
+| Tâche | Volume par semaine | Temps à la main | Temps avec l’outil | Ce que vous gardez |
+| --- | --- | --- | --- | --- |
+| Réponses aux avis Google | 10 avis | 10 × 4 min = 40 min | 10 × 1 min = 10 min | La relecture de chaque réponse |
+| Demandes de réservation écrites (mail, messagerie, formulaire) | 35 demandes | 35 × 2 min = 70 min | 5 cas à trancher × 2 min = 10 min | Les groupes, les privatisations, les exceptions |
+| Commande fournisseurs | 3 commandes | 3 × 30 min = 90 min | 3 × 10 min = 30 min | L’ajustement selon le marché et la météo |
+| Factures fournisseurs | 15 factures | 15 × 4 min = 60 min | 15 × 1 min = 15 min | Le contrôle des écarts de prix |
+| Tableau des allergènes | 1 plat du jour par service, 10 services | 10 × 6 min = 60 min | 10 × 1 min = 10 min | La validation du chef |
+| **Total** | | **5 h 20** | **1 h 15** | |
+
+Sur cet exemple, l’outil rend un peu plus de quatre heures par semaine. Ce sont des heures de soirée ou de jour de fermeture, celles que le patron passe aujourd’hui à son bureau après le service.
+
+<Figure src="/images/blog/corps/ia-restaurant-1.jpg" alt="Une journée en deux bandes horizontales : en haut, deux blocs pleins pour les services et des petites tâches grises empilées ; en bas, ces tâches réunies en un bloc vert la nuit" caption="Les tâches de bureau qui s’empilent entre les services sont préparées la nuit ; il ne reste qu’une relecture le matin." />
+
+## Le tableau des allergènes, refait à chaque changement de carte
+
+Depuis le décret n° 2015-447 du 17 avril 2015, un restaurant doit informer ses clients par écrit de la présence des 14 allergènes que liste le règlement européen n° 1169/2011, pour chaque plat servi. Le document est libre : une colonne sur la carte, un classeur, un tableau affiché. Il doit être exact au moment où le plat est servi, plat du jour compris.
+
+Le calcul explique pourquoi ce tableau est souvent en retard : une carte de 25 plats croisée avec 14 allergènes donne 350 cases, et chaque changement de recette en remet une partie en cause. Le piège se cache dans les sous-recettes. Le plat contient une sauce, la sauce contient un fond, le fond contient du céleri, et personne ne pense au céleri en écrivant le nom du plat.
+
+L’outil travaille à partir de vos fiches techniques, celles que vous tenez déjà dans un tableur ou un logiciel de recettes :
+
+- il lit chaque ingrédient, descend dans les sous-recettes et coche les allergènes concernés ;
+- il signale les ingrédients qu’il ne sait pas classer, une marque de pâte de curry par exemple, au lieu de deviner ;
+- il produit le tableau du jour, prêt à imprimer ou à publier, avec la date de mise à jour ;
+- il garde la version précédente, pour savoir ce qui était affiché tel jour.
+
+Le chef valide avant l’impression, sur une liste de changements plutôt que sur 350 cases. La responsabilité reste celle de l’établissement, comme aujourd’hui.
+
+<Figure src="/images/blog/corps/ia-restaurant-2.jpg" alt="Une grille de 25 lignes sur 14 colonnes aux cases grises ; une ligne de plat mène à deux sous-recettes reliées, et trois cases vertes marquent les allergènes venus d’elles" caption="Les allergènes oubliés viennent des sous-recettes : l’outil les remonte jusqu’au plat et vous montre ce qui a changé." />
+
+## Répondre aux avis, oui ; en écrire, jamais
+
+Répondre à chaque avis Google montre aux futurs clients qu’une personne lit ce qu’ils écrivent. L’outil lit l’avis, repère le sujet (attente, prix, plat cité, accueil), propose une réponse dans votre registre et place en tête de file les avis négatifs, ceux à traiter le jour même. Vous corrigez, vous publiez.
+
+La limite est nette. Publier ou faire publier de faux avis, ou déformer des avis à des fins commerciales, est puni de deux ans d’emprisonnement et de 300 000 euros d’amende, montant qui peut aller jusqu’à 10 % du chiffre d’affaires annuel, d’après la [réponse du gouvernement publiée au Journal officiel le 1er août 2023](https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE519.pdf), qui cite la restauration parmi les secteurs exposés. Un outil sérieux n’écrit donc aucun avis, ne supprime rien et ne promet pas de remise contre une note.
+
+## Les demandes écrites qui arrivent pendant le coup de feu
+
+Une table pour quatre jeudi soir, un groupe de douze en janvier, une question sur le menu enfant : ces demandes arrivent par mail, par la messagerie de la fiche Google ou par le formulaire du site, souvent à 12 h 30 ou à 20 h. Elles attendent la fin du service, et certains clients réservent ailleurs entre-temps.
+
+L’outil lit la demande, vérifie la disponibilité dans votre planning de réservation, prépare la réponse et l’envoie seul quand le cas est simple : une table libre, une date ouverte, un nombre de couverts courant. Tout le reste attend votre décision, avec un résumé de la demande : groupe, privatisation, allergie grave, date de fermeture. Le téléphone, lui, reste à l’accueil ; c’est la partie que vos clients attendent d’une personne.
+
+## Commandes et factures : les mêmes chiffres, saisis une seule fois
+
+La commande fournisseur part de trois chiffres que vous avez déjà : le stock compté, les réservations des prochains jours et ce que vous vendez d’habitude le même jour de la semaine. L’outil les croise et propose les quantités ; vous ajustez selon le marché, la météo ou l’arrivage du jour.
+
+Côté factures, toutes les entreprises doivent pouvoir recevoir des factures électroniques depuis le 1er septembre 2026. Une facture électronique arrive en données qu’un programme lit sans les deviner. L’outil la rapproche de la commande, signale un prix qui a bougé depuis la dernière livraison et la prépare pour votre comptable. Le détail du circuit est dans l’article sur [l’automatisation des factures fournisseurs](/blog/automatisation-factures-fournisseurs).
+
+## Les restaurants normands et leur site, en chiffres
+
+Pour qu’une demande de réservation écrite arrive quelque part, il faut une adresse où l’écrire. En 2026, j’ai relevé 25 736 fiches Google Maps d’entreprises normandes, dont 4 194 restaurants, puis vérifié le site de chacune. Le détail par secteur et par département est dans [l’étude des sites des entreprises normandes](/blog/etat-des-sites-des-entreprises-normandes-2026).
+
+| Restaurants normands sur Google Maps (relevé 2026, source : étude Eliott Bouquerel) | Valeur |
+| --- | --- |
+| Fiches relevées | 4 194 |
+| Sans site renseigné sur la fiche | 1 592 (37,96 %) |
+| Avec un réseau social pour seule adresse | 488 |
+| Sans site propre (aucun site, réseau social seul ou plateforme tierce) | 50,26 % |
+
+Un restaurant sur deux n’a donc pas d’adresse à lui où un client peut réserver par écrit. Ses demandes passent par le téléphone, une plateforme qui prend sa commission, ou une messagerie de réseau social que personne ne surveille pendant le service. Une page de réservation reliée à votre planning est souvent la première brique : sans elle, l’outil n’a rien à lire.
+
+<Stat value="50,26 %" label="des restaurants normands relevés sur Google Maps n’ont pas de site à eux (étude 2026, 4 194 fiches)" />
+
+## Par où commencer dans votre restaurant ?
+
+<Steps items={["Notez pendant une semaine le temps passé au bureau, tâche par tâche, comme dans le tableau plus haut.", "Choisissez la tâche qui revient le plus souvent et dont l’erreur coûte peu : les réponses aux avis ou les demandes de réservation écrites.", "Rassemblez ce que l’outil doit lire : vos fiches techniques, votre planning, vos derniers avis.", "Faites tourner l’outil deux semaines en brouillon seul : il prépare, vous comparez avec ce que vous auriez fait.", "Laissez-le envoyer seul les cas simples quand ses brouillons ne demandent plus de correction."]} />
+
+Les données de vos clients (noms, téléphones, allergies déclarées) se traitent avec les mêmes précautions que dans n’importe quelle entreprise : ce qui part vers un modèle d’IA, sous quelle forme, et chez quel fournisseur. Les règles à suivre sont dans l’article [IA et RGPD](/blog/ia-et-rgpd).
+
+## Questions fréquentes
+
+**Faut-il changer de logiciel de caisse ou de réservation ?** Non. L’outil se branche sur ce que vous avez quand ce logiciel permet d’en sortir les données (export, connexion prévue par l’éditeur). Quand il ne le permet pas, la partie concernée reste à la main et le reste fonctionne quand même.
+
+**L’IA peut-elle répondre au téléphone ?** Des outils le font. Dans un restaurant de quartier, le client qui appelle attend souvent une personne, et une erreur de réservation au téléphone se paie à la porte. Je commence par l’écrit, où chaque réponse se relit.
+
+**Qui est responsable si le tableau des allergènes est faux ?** L’établissement, comme aujourd’hui. C’est pour cela que l’outil vous montre ce qui a changé et attend la validation du chef avant de produire le document affiché.
+
+**Combien coûte ce type d’outil ?** La mise en place se chiffre au devis, selon le nombre de tâches et d’outils à brancher, puis se paie une fois. L’usage du modèle d’IA se facture à la consommation, et son plafond se fixe dans le code pour qu’aucune facture ne vous surprenne. Le détail de l’offre est sur la page [automatisation et intégration d’IA](/services/automatisation).
+
+**Combien de temps avant que l’outil tourne ?** Une tâche simple, comme les réponses aux avis, tourne en quelques jours. Le tableau des allergènes demande d’abord des fiches techniques à jour ; si elles n’existent pas, c’est le vrai chantier.

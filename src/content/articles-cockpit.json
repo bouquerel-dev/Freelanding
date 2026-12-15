@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ia-restaurant",
+    "title": "Les heures que l’IA rend à un restaurant de 60 couverts",
+    "date": "2026-12-15",
+    "category": "Méthode",
+    "description": "Vos soirées partent dans les avis, les allergènes et les commandes ? Voici ce que l’IA prépare pour votre restaurant, chiffré sur 60 couverts et cinq services.",
+    "readingTime": "9 min de lecture",
+    "tags": [
+      "ia restaurant",
+      "ia pour restaurant",
+      "agent ia pour restaurant",
+      "tableau allergènes restaurant"
+    ],
+    "alt": "Une assiette vue de dessus dont le bord porte un cadran de 24 heures : deux arcs gris pour les services, un arc vert la nuit ponctué de six points, une fourchette à gauche",
+    "validationId": "5079d064-01e8-4ac2-8a7d-864ac0dd4a4e"
+  },
+  {
     "slug": "moteur-de-calcul",
     "title": "Un moteur de calcul de logiciel métier juste au centime",
     "date": "2026-12-14",
