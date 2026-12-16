@@ -101,7 +101,7 @@ export function useDepixelisation({
       setEtape(null);
     };
     // `estChargee` et `charger` sont lus au moment du jeu, pas suivis.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [cible, src, actif, reduit]);
 
   return etape;
