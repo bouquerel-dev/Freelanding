@@ -1,4 +1,5 @@
-# Contrôle de chaque pull request vers main : dépendances figées, lint, tests.
+# Contrôle de chaque pull request vers main : dépendances figées, lint (oxlint puis
+# ESLint), typage (TypeScript 7), tests.
 # Mêmes versions et commandes que publier-article.yml. Un lint rouge fait échouer
 # le job « verifier », que la protection de main exige avant tout merge.
 name: CI
@@ -25,6 +26,7 @@ jobs:
           bun-version: 1.4.3
       - run: bun install --frozen-lockfile
       - run: bun run lint
+      - run: bun run typecheck
       - run: bun test
         env:
           NEXT_TELEMETRY_DISABLED: "1"

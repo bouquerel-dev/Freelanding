@@ -1,7 +1,11 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import oxlint from "eslint-plugin-oxlint";
 
+// oxlint (.oxlintrc.json, tiré de cette config par @oxlint/migrate) passe d'abord et tient
+// la plupart des règles. ESLint ne garde que celles qu'oxlint n'a pas, ou qu'il applique
+// autrement : la dernière entrée éteint ici chaque règle qu'oxlint active.
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -25,6 +29,7 @@ const eslintConfig = defineConfig([
     // extraction pipeline, never linted.
     "src/content/framer-html/**",
   ]),
+  ...oxlint.buildFromOxlintConfigFile("./.oxlintrc.json"),
 ]);
 
 export default eslintConfig;
