@@ -86,18 +86,16 @@ export default async function GererRendezVous({
   } else {
     corps = (
       <>
-        {rdv ? (
-          <AjoutAgenda
-            agenda={{
-              titre: TITRE_AGENDA,
-              debut: rdv.debut,
-              fin: rdv.fin,
-              // Le lien de la page peut être transféré : la visio reste dans le mail et l'invitation.
-              lienMeet: null,
-              lienGestion: absoluteUrl(`/rdv/gerer/${jeton}`),
-            }}
-          />
-        ) : null}
+        <AjoutAgenda
+          agenda={{
+            titre: TITRE_AGENDA,
+            debut: lecture.donnees.debut,
+            fin: lecture.donnees.fin,
+            // Le lien de la page peut être transféré : la visio reste dans le mail et l'invitation.
+            lienMeet: null,
+            lienGestion: absoluteUrl(`/rdv/gerer/${jeton}`),
+          }}
+        />
         <GestionRendezVous jeton={jeton} />
       </>
     );
