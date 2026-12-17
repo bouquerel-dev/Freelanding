@@ -542,7 +542,7 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(new URL(lien(C.succes.google).href).searchParams.get("dates")).toBe("20261103T140000Z/20261103T144500Z");
     expect(new URL(lien(C.succes.outlook).href).searchParams.get("body")).toContain(`/rdv/gerer/${jeton}`);
     expect(lien(C.succes.ics).getAttribute("download")).toBe("rendez-vous-eliott-bouquerel.ics");
-    expect(lien(C.succes.ics).getAttribute("href")).toStartWith("data:text/calendar");
+    expect(lien(C.succes.ics).getAttribute("href").startsWith("data:text/calendar")).toBe(true);
     expect(lien(C.succes.gerer).getAttribute("href")).toBe(`/rdv/gerer/${jeton}`);
   });
 
