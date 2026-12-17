@@ -505,6 +505,47 @@ describe("ReservationRendezVous — trois étapes", () => {
     expect(champ(conteneur, "nom").value).toBe("Camille Renard");
   });
 
+  it("la confirmation dit quand, ce qui suit, et donne l'agenda et la page de gestion", async () => {
+    etat.contexte = installerDom();
+    const jeton = "g".repeat(43);
+    simulerServeur([
+      {
+        status: 200,
+        corps: {
+          ok: true,
+          rendezVous: {
+            debut: "2026-11-03T14:00:00.000Z",
+            fin: "2026-11-03T14:45:00.000Z",
+            lienMeet: "https://meet.google.com/abc-defg-hij",
+            jetonGestion: jeton,
+          },
+        },
+      },
+    ]);
+    etat.montage = await monter("logiciel");
+    const { conteneur } = etat.montage;
+    await allerAuxCoordonnees(conteneur);
+    await donnerCoordonnees(conteneur);
+    await soumettre(conteneur);
+
+    const vu = texte(conteneur);
+    expect(vu).toContain("mardi 3 novembre à 15:00");
+    expect(vu).toContain(C.succes.duree(45));
+    expect(vu).toContain(C.succes.mail("camille@exemple.fr"));
+    expect(vu).toContain(C.succes.rappels);
+    expect(vu).toContain(C.succes.preparer);
+    expect(vu).not.toContain(C.succes.texte);
+    // L'adresse reste d'un bloc, sans coupure au tiret.
+    const insecables = [...conteneur.querySelectorAll("span.whitespace-nowrap")].map((n) => n.textContent);
+    expect(insecables).toEqual(["camille@exemple.fr", "rendez-vous@eliottbouquerel.fr"]);
+    const lien = (libelle) => [...conteneur.querySelectorAll("a")].find((a) => a.textContent === libelle);
+    expect(new URL(lien(C.succes.google).href).searchParams.get("dates")).toBe("20261103T140000Z/20261103T144500Z");
+    expect(new URL(lien(C.succes.outlook).href).searchParams.get("body")).toContain(`/rdv/gerer/${jeton}`);
+    expect(lien(C.succes.ics).getAttribute("download")).toBe("rendez-vous-eliott-bouquerel.ics");
+    expect(lien(C.succes.ics).getAttribute("href")).toStartWith("data:text/calendar");
+    expect(lien(C.succes.gerer).getAttribute("href")).toBe(`/rdv/gerer/${jeton}`);
+  });
+
   it("après une réservation, « Prendre un autre rendez-vous » revient au créneau, coordonnées gardées", async () => {
     etat.contexte = installerDom();
     simulerServeur([{ status: 200, corps: { ok: true } }]);
@@ -903,6 +944,24 @@ describe("ReservationRendezVous — lien personnel d’un client", () => {
     expect(envois).toHaveLength(1);
     expect(envois[0]).toMatchObject({ type: "point-d-etape", nom: "", email: "", telephone: "", jetonClient: JETON });
     expect(texte(conteneur)).toContain(C.succes.titre);
+    expect(texte(conteneur)).toContain(C.succes.texte);
+  });
+
+  it("client connu : la confirmation parle de « votre boîte », sans adresse", async () => {
+    etat.contexte = installerDom();
+    simulerServeur([
+      {
+        status: 200,
+        corps: { ok: true, rendezVous: { debut: "2026-11-03T14:00:00.000Z", fin: "2026-11-03T14:30:00.000Z", lienMeet: null, jetonGestion: "h".repeat(43) } },
+      },
+    ]);
+    etat.montage = await monter("point-d-etape", { clientConnu: CONNU, jetonClient: JETON });
+    const { conteneur } = etat.montage;
+    await cliquer(bouton(conteneur, "15:00"));
+    await continuer(conteneur);
+    await soumettre(conteneur);
+    expect(texte(conteneur)).toContain(C.succes.mail(undefined));
+    expect(C.succes.mail(undefined)).toContain("votre boîte");
   });
 
   it("« Ce n’est pas vous ? » rouvre des champs vides ; la réservation garde le jeton", async () => {
