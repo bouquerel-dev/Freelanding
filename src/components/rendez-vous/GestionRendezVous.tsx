@@ -13,10 +13,15 @@
  * APRÈS UN DÉPLACEMENT, le cockpit rend un jeton neuf : l'adresse est
  * remplacée (`router.replace`) pour que la page rechargée ou mise en favori
  * gère le bon rendez-vous, et le message de succès reste affiché.
+ *
+ * L'AJOUT À L'AGENDA (`agenda`) s'affiche tant que le rendez-vous tient :
+ * il disparaît dès l'annulation ou le déplacement, sans recharger la page.
  */
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { MessageEtat } from "@/components/forms/ProtectionFormulaire";
+import { AjoutAgenda } from "@/components/rendez-vous/AjoutAgenda";
+import type { RdvAgenda } from "@/lib/rendez-vous/ajout-agenda";
 import type { EtatEnvoi } from "@/components/forms/useEnvoiFormulaire";
 import { MESSAGE_RESEAU } from "@/components/rendez-vous/messages";
 import {
@@ -63,7 +68,7 @@ async function envoyer(url: string, corps: Record<string, unknown>): Promise<Res
   });
 }
 
-export function GestionRendezVous({ jeton }: { jeton: string }) {
+export function GestionRendezVous({ jeton, agenda }: { jeton: string; agenda?: RdvAgenda }) {
   const router = useRouter();
   const instance = `gestion${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [mode, setMode] = useState<Mode>("choix");
@@ -175,6 +180,7 @@ export function GestionRendezVous({ jeton }: { jeton: string }) {
 
   return (
     <div className="flex flex-col gap-[24px]">
+      {agenda ? <AjoutAgenda agenda={agenda} /> : null}
       {mode === "choix" ? (
         <div className="flex flex-col gap-[12px] tablet:flex-row">
           <button type="button" className={CLASSE_BOUTON_PRINCIPAL} onClick={() => changerMode("deplacer")}>

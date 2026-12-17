@@ -13,7 +13,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SvgSprite } from "@/components/SvgSprite";
 import { FloatingNav, Footer, Header } from "@/components/layout";
-import { AjoutAgenda } from "@/components/rendez-vous/AjoutAgenda";
 import { GestionRendezVous } from "@/components/rendez-vous/GestionRendezVous";
 import { CLASSE_LIBELLE, CLASSE_TEXTE } from "@/components/rendez-vous/ReservationRendezVous";
 import { rendezVousContent } from "@/content/rendez-vous";
@@ -85,19 +84,17 @@ export default async function GererRendezVous({
     corps = <BlocEtat etat={gestion.etats.passe} reserver />;
   } else {
     corps = (
-      <>
-        <AjoutAgenda
-          agenda={{
-            titre: TITRE_AGENDA,
-            debut: lecture.donnees.debut,
-            fin: lecture.donnees.fin,
-            // Le lien de la page peut être transféré : la visio reste dans le mail et l'invitation.
-            lienMeet: null,
-            lienGestion: absoluteUrl(`/rdv/gerer/${jeton}`),
-          }}
-        />
-        <GestionRendezVous jeton={jeton} />
-      </>
+      <GestionRendezVous
+        jeton={jeton}
+        agenda={{
+          titre: TITRE_AGENDA,
+          debut: lecture.donnees.debut,
+          fin: lecture.donnees.fin,
+          // Le lien de la page peut être transféré : la visio reste dans le mail et l'invitation.
+          lienMeet: null,
+          lienGestion: absoluteUrl(`/rdv/gerer/${jeton}`),
+        }}
+      />
     );
   }
 
