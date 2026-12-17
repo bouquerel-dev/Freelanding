@@ -132,6 +132,19 @@ describe("POST /api/rendez-vous : jusqu’au cockpit", () => {
     expect(envois).toHaveLength(1);
   });
 
+  it("rend à l’écran de confirmation l’heure, la visio et le jeton de gestion", async () => {
+    const jeton = "b".repeat(43);
+    simuler([
+      { id: "rdv_c", debut: "2026-11-10T09:00:00.000Z", fin: "2026-11-10T09:45:00.000Z", lienMeet: "https://meet.google.com/abc-defg-hij", jetonGestion: jeton },
+      201,
+    ]);
+    const reponse = await reserver();
+    expect(await reponse.json()).toEqual({
+      ok: true,
+      rendezVous: { debut: "2026-11-10T09:00:00.000Z", fin: "2026-11-10T09:45:00.000Z", lienMeet: "https://meet.google.com/abc-defg-hij", jetonGestion: jeton },
+    });
+  });
+
   it("réserve et garde le téléphone en première ligne des notes", async () => {
     const envois = simuler([{ id: "rdv_1", jetonGestion: "x" }, 201]);
     const reponse = await reserver();

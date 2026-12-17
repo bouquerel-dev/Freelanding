@@ -201,9 +201,29 @@ export interface DemandeReservation {
   readonly jetonClient?: string;
 }
 
+/** Ce que l'écran de confirmation montre : l'heure, la visio, la page de gestion. */
+export interface RendezVousPris {
+  readonly debut: string;
+  readonly fin: string;
+  readonly lienMeet: string | null;
+  readonly jetonGestion: string;
+}
+
 export interface ReservationCreee {
   /** Identifiant du rendez-vous au cockpit, utile au journal. */
   readonly uid: string;
+  /** Absent si la réponse du cockpit ne le donne pas lisiblement : l'écran s'en passe. */
+  readonly rendezVous?: RendezVousPris;
+}
+
+/** Le rendez-vous de la réponse du cockpit, ou rien s'il manque l'heure ou le jeton. */
+function lireRendezVousPris(charge: unknown): RendezVousPris | undefined {
+  const debut = lireTexte(charge, "debut");
+  const fin = lireTexte(charge, "fin");
+  const jetonGestion = lireTexte(charge, "jetonGestion");
+  if (!estInstant(debut) || !estInstant(fin) || !estJetonGestion(jetonGestion)) return undefined;
+  const lienMeet = lireTexte(charge, "lienMeet");
+  return { debut, fin, lienMeet: lienMeet.startsWith("https://") ? lienMeet : null, jetonGestion };
 }
 
 function lireTexte(charge: unknown, champ: string): string {
@@ -243,7 +263,8 @@ export async function creerReservation(
     env,
   );
   if (!resultat.ok) return resultat;
-  return { ok: true, donnees: { uid: lireTexte(resultat.donnees, "id") } };
+  const rendezVous = lireRendezVousPris(resultat.donnees);
+  return { ok: true, donnees: { uid: lireTexte(resultat.donnees, "id"), ...(rendezVous ? { rendezVous } : {}) } };
 }
 
 /* ───────────────────────── Lien personnel d'un client ───────────────────────── */

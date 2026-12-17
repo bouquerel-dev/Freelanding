@@ -49,9 +49,11 @@ import {
   messageEchecInconnu,
   messageProtectionAbsente,
 } from "@/components/rendez-vous/messages";
+import { ConfirmationRendezVous } from "@/components/rendez-vous/ConfirmationRendezVous";
 import { Icon, Spinner } from "@/components/ui";
 import { rendezVousContent } from "@/content/rendez-vous";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
+import { lireRendezVousConfirme, type RendezVousConfirme } from "@/lib/rendez-vous/ajout-agenda";
 import { capture } from "@/lib/analytics/posthog";
 import { lireTelephone } from "@/lib/contact/validation";
 import type { IdRendezVous, TypeRendezVous } from "@/content/rendez-vous";
@@ -686,6 +688,8 @@ export function ReservationRendezVous({
 
   /** Le créneau réservé, gardé pour l'écran de confirmation (le formulaire disparaît). */
   const [resumeSucces, setResumeSucces] = useState("");
+  const [rendezVousPris, setRendezVousPris] = useState<RendezVousConfirme | undefined>(undefined);
+  const [emailSucces, setEmailSucces] = useState<string | undefined>(undefined);
   const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
@@ -1078,6 +1082,8 @@ export function ReservationRendezVous({
 
       if (reponse.ok) {
         setResumeSucces(creneau.resume);
+        setRendezVousPris(lireRendezVousConfirme(charge));
+        setEmailSucces(identiteConnue || !email.trim() ? undefined : email.trim());
         setEtatEnvoi("succes");
         setMessageEnvoi("");
         protection.reinitialiser();
@@ -1121,26 +1127,13 @@ export function ReservationRendezVous({
 
   if (etatEnvoi === "succes") {
     return (
-      <div className="flex flex-col gap-[16px] rounded-card border border-accent bg-accent/[0.07] p-[20px]">
-        <p
-          ref={refSucces}
-          tabIndex={-1}
-          className="m-0 text-[22px] font-medium leading-[1.1] tracking-[-0.02em] text-foreground outline-none"
-        >
-          {contenu.succes.titre}
-        </p>
-        <p className="m-0 text-[16px] font-medium leading-[1.2] tracking-[-0.01em] text-foreground">
-          {resumeSucces}
-        </p>
-        <p className={`${CLASSE_TEXTE} m-0`}>{contenu.succes.texte}</p>
-        <button
-          type="button"
-          onClick={recommencer}
-          className="mt-[4px] flex h-[50px] w-full items-center justify-center rounded-control border border-border px-[20px] text-[13px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-foreground transition-colors hover:border-accent hover:text-accent motion-reduce:transition-none tablet:w-fit"
-        >
-          {contenu.succes.autre}
-        </button>
-      </div>
+      <ConfirmationRendezVous
+        resume={resumeSucces}
+        email={emailSucces}
+        rendezVous={rendezVousPris}
+        refTitre={refSucces}
+        onAutre={recommencer}
+      />
     );
   }
 
