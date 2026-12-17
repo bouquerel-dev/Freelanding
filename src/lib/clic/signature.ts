@@ -71,11 +71,13 @@ const MEMOIRE_OFFRES_MAX = 2_000;
 export const DESTINATION_OUVERTURE = "https://eliottbouquerel.fr/images/eliott-bouquerel-avatar.jpg";
 
 /**
- * Le buste de la carte de visite (depuis le 2026-11-02), détouré en PNG transparent depuis
- * `eliott-nature-bloc.jpg`, pour `/o/<id>?forme=buste`. Deux cibles
- * littérales choisies par un drapeau : rien de la requête n'entre dans l'URL.
+ * Le buste de la carte de visite, pour `/o/<id>?forme=buste` : en couleur sur
+ * un aplat volt, la tête au-dessus (décision d'Eliott du 2026-12-17, plus vivant
+ * que le noir et blanc du 2026-11-02, qui reste servi aux anciens liens directs).
+ * Deux cibles littérales choisies par un drapeau : rien de la requête n'entre
+ * dans l'URL.
  */
-export const DESTINATION_BUSTE = "https://eliottbouquerel.fr/images/eliott-carte.png";
+export const DESTINATION_BUSTE = "https://eliottbouquerel.fr/images/eliott-carte-couleur.png";
 
 /** Au-delà, le cockpit est jugé injoignable. La redirection, elle, est déjà partie. */
 const DELAI_COCKPIT_MS = 5_000;
