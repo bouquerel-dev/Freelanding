@@ -103,6 +103,20 @@ describe("/rdv/gerer/[jeton]", () => {
     expect(actions.props.jeton).toBe(JETON);
   });
 
+  it("à venir : l’ajout à l’agenda, avec le lien de gestion et sans la visio", async () => {
+    simuler([{ ...RDV, lienMeet: "https://meet.google.com/abc-defg-hij" }]);
+    const { html } = await ouvrir();
+    expect(html).toContain(rendezVousContent.succes.agendaTitre);
+    const google = /href="(https:\/\/calendar\.google\.com[^"]+)"/.exec(html)?.[1] ?? "";
+    const parametres = new URL(google.replaceAll("&amp;", "&")).searchParams;
+    expect(parametres.get("dates")).toBe("20300312T090000Z/20300312T094500Z");
+    expect(parametres.get("details")?.includes(`/rdv/gerer/${JETON}`)).toBe(true);
+    expect(parametres.get("location")).toBeNull();
+    expect(html.includes("meet.google.com")).toBe(false);
+    expect(html.includes('href="https://outlook.live.com/')).toBe(true);
+    expect(html.includes('download="rendez-vous-eliott-bouquerel.ics"')).toBe(true);
+  });
+
   it.each([
     ["ANNULE", G.etats.annule, true],
     ["DEPLACE", G.etats.deplace, false],
@@ -113,6 +127,7 @@ describe("/rdv/gerer/[jeton]", () => {
     expect(html).toContain(etat.texte);
     expect(html).toContain(RDV.titre);
     expect(html.includes(`href="${G.lienReserver}"`)).toBe(reserver);
+    expect(html).not.toContain(rendezVousContent.succes.agendaTitre);
     expect(trouver(arbre, (element) => element.type === GestionRendezVous)).toBeUndefined();
   });
 

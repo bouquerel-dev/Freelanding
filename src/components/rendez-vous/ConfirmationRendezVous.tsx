@@ -10,19 +10,12 @@
 import Link from "next/link";
 import type { RefObject } from "react";
 import { rendezVousContent } from "@/content/rendez-vous";
-import {
-  adresseIcs,
-  lienGoogleAgenda,
-  lienOutlook,
-  type RendezVousConfirme,
-} from "@/lib/rendez-vous/ajout-agenda";
+import { TITRE_AGENDA, type RendezVousConfirme } from "@/lib/rendez-vous/ajout-agenda";
+import { AjoutAgenda } from "./AjoutAgenda";
 
 const contenu = rendezVousContent.succes;
-const TITRE_AGENDA = "Rendez-vous avec Eliott Bouquerel";
 
 const CLASSE_LIGNE = "m-0 text-[15px] leading-[1.45] tracking-[-0.005em] text-foreground-60";
-const CLASSE_LIEN_AGENDA =
-  "flex min-h-[44px] items-center justify-center rounded-control border border-border px-[16px] text-[13px] font-medium leading-[1.2] tracking-[-0.01em] text-foreground transition-colors hover:border-accent hover:text-accent motion-reduce:transition-none";
 
 /** Une adresse e-mail ne se coupe pas à son tiret : elle reste d'un bloc. */
 function sansCoupure(ligne: string) {
@@ -102,22 +95,7 @@ export function ConfirmationRendezVous({
             </ol>
           </div>
 
-          <div className="flex flex-col gap-[10px] border-t border-border pt-[18px]">
-            <p className="m-0 text-[12px] font-medium uppercase leading-[1.2] tracking-[0.02em] text-foreground-60">
-              {contenu.agendaTitre}
-            </p>
-            <div className="flex flex-wrap gap-[8px]">
-              <a className={CLASSE_LIEN_AGENDA} href={lienGoogleAgenda(agenda)} target="_blank" rel="noopener noreferrer">
-                {contenu.google}
-              </a>
-              <a className={CLASSE_LIEN_AGENDA} href={lienOutlook(agenda)} target="_blank" rel="noopener noreferrer">
-                {contenu.outlook}
-              </a>
-              <a className={CLASSE_LIEN_AGENDA} href={adresseIcs(agenda)} download="rendez-vous-eliott-bouquerel.ics">
-                {contenu.ics}
-              </a>
-            </div>
-          </div>
+          <AjoutAgenda agenda={agenda} className="border-t border-border pt-[18px]" />
         </>
       ) : (
         <p className={CLASSE_LIGNE}>{contenu.texte}</p>
