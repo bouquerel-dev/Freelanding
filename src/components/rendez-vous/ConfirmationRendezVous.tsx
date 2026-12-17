@@ -28,7 +28,7 @@ const CLASSE_LIEN_AGENDA =
 function sansCoupure(ligne: string) {
   return ligne.split(/(\S+@\S+?)(?=[.,]?(?:\s|$))/).map((morceau, index) =>
     index % 2 === 1 ? (
-      <span key={morceau} className="whitespace-nowrap">
+      <span key={`${index}-${morceau}`} className="whitespace-nowrap">
         {morceau}
       </span>
     ) : (
