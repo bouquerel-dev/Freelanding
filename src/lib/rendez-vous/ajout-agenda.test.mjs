@@ -38,6 +38,7 @@ describe("ajout à l’agenda", () => {
     const rendezVous = { debut: RDV.debut, fin: RDV.fin, lienMeet: RDV.lienMeet, jetonGestion: "j".repeat(43) };
     expect(lireRendezVousConfirme({ ok: true, rendezVous })).toEqual(rendezVous);
     expect(lireRendezVousConfirme({ ok: true })).toBeUndefined();
+    expect(lireRendezVousConfirme(null)).toBeUndefined();
     expect(lireRendezVousConfirme({ ok: true, rendezVous: { ...rendezVous, jetonGestion: "../x" } })).toBeUndefined();
     expect(lireRendezVousConfirme({ ok: true, rendezVous: { ...rendezVous, lienMeet: "javascript:alert(1)" } })?.lienMeet).toBeNull();
   });
