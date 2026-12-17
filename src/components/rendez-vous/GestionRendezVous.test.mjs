@@ -225,7 +225,7 @@ describe("GestionRendezVous", () => {
     contexte = undefined;
   });
 
-  async function monter() {
+  async function monter(proprietes = {}) {
     contexte = installerDom();
     const serveur = simulerServeur();
     const { routeur, remplacements } = routeurFactice();
@@ -234,7 +234,7 @@ describe("GestionRendezVous", () => {
     racine = createRoot(conteneur);
     await act(async () => {
       racine.render(
-        createElement(AppRouterContext.Provider, { value: routeur }, createElement(GestionRendezVous, { jeton: JETON })),
+        createElement(AppRouterContext.Provider, { value: routeur }, createElement(GestionRendezVous, { jeton: JETON, ...proprietes })),
       );
       await attendre(10);
     });
@@ -283,6 +283,33 @@ describe("GestionRendezVous", () => {
     expect(texte(conteneur)).toContain(G.succes.annule.texte);
     expect(document.activeElement.textContent).toBe(G.succes.annule.titre);
     expect(boutonExiste(conteneur, G.actions.annuler)).toBe(false);
+  });
+
+  it("montre l’ajout à l’agenda tant que le rendez-vous tient, plus après l’annulation", async () => {
+    const agenda = {
+      titre: "Rendez-vous avec Eliott Bouquerel",
+      debut: "2026-11-03T14:00:00.000Z",
+      fin: "2026-11-03T14:30:00.000Z",
+      lienMeet: null,
+      lienGestion: `https://eliottbouquerel.fr/rdv/gerer/${JETON}`,
+    };
+    const { conteneur, serveur } = await monter({ agenda });
+    const titreAgenda = rendezVousContent.succes.agendaTitre;
+    expect(texte(conteneur)).toContain(titreAgenda);
+    expect(conteneur.querySelector('a[href^="https://calendar.google.com/"]')).not.toBeNull();
+    await cliquer(bouton(conteneur, G.actions.annuler));
+    expect(texte(conteneur)).toContain(titreAgenda);
+    await saisirMotif(conteneur, "");
+    serveur.ecrire("suspendu");
+    await cliquer(bouton(conteneur, G.actions.confirmerAnnulation));
+    await serveur.liberer({ status: 200, corps: { ok: true } });
+    expect(texte(conteneur)).toContain(G.succes.annule.titre);
+    expect(texte(conteneur)).not.toContain(titreAgenda);
+  });
+
+  it("sans agenda donné, pas de bloc d’ajout", async () => {
+    const { conteneur } = await monter();
+    expect(texte(conteneur)).not.toContain(rendezVousContent.succes.agendaTitre);
   });
 
   it("dit pourquoi l’annulation échoue, puis revient au choix", async () => {
