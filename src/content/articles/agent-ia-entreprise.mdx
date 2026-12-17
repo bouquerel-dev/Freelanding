@@ -1,0 +1,94 @@
+Un agent IA pour entreprise est un programme qui reçoit un objectif, lit vos données, choisit l’étape suivante, agit dans vos outils (messagerie, fichier clients, tableur, logiciel de facturation) et vérifie le résultat, dans des règles que vous avez fixées. Il prend en charge un travail en plusieurs étapes, là où un assistant conversationnel répond à une question. Son coût se divise en deux parts très inégales. L’usage du modèle d’IA coûte peu : pour quatre tâches courantes d’une PME de dix personnes, le calcul plus bas donne environ 10 dollars par mois avec un modèle intermédiaire, et moins d’un dollar avec le plus petit. La construction, elle, se chiffre au devis, parce qu’elle dépend du nombre d’outils à brancher et des règles à écrire.
+
+Je conçois et je branche des agents de ce type pour des PME, sur les outils qu’elles utilisent déjà, avec une validation humaine sur tout ce qui sort de l’entreprise. Pendant [un appel en visio](/rdv?sujet=ia), décrivez-moi la tâche qui vous prend le plus de temps chaque semaine : je vous dis si un agent peut la prendre, et ce qu’il vous coûterait à l’usage.
+
+## Agent IA, assistant, automatisation : quelle différence ?
+
+Les trois mots se croisent dans les offres. Ils ne recouvrent pas le même travail.
+
+| | Assistant conversationnel | Automatisation classique | Agent IA |
+| --- | --- | --- | --- |
+| Ce qu’il fait | Répond à la question qu’on lui pose | Suit un chemin fixé d’avance (si A, alors B) | Choisit lui-même l’étape suivante pour atteindre un objectif |
+| Ce qu’il lit | Ce que vous collez dans la conversation | Des champs précis d’un outil | Vos mails, documents, fiches, selon les accès donnés |
+| Ce qu’il fait dans vos outils | Rien, vous recopiez | Une action prévue | Plusieurs actions, dans l’ordre qu’il juge utile |
+| Quand il casse | Rarement, il ne fait rien seul | Dès qu’un cas sort du chemin prévu | Quand une règle manque : d’où les garde-fous |
+| Comment il se paie | Un abonnement par utilisateur | Un outil d’automatisation, souvent au volume | Une construction, puis l’usage du modèle au volume |
+
+En pratique, un bon montage mélange les deux derniers : une automatisation fixe pour ce qui ne varie jamais (enregistrer une pièce jointe, créer une fiche), un agent pour ce qui demande de lire et de juger (classer une demande, préparer une réponse, repérer un écart).
+
+<Figure src="/images/blog/corps/agent-ia-entreprise-1.jpg" alt="Une boucle de quatre stations grises reliées en cercle ; une flèche sort de la boucle vers la droite et traverse un portillon vert avant d’atteindre trois boîtes de sortie" caption="L’agent lit, décide, agit et vérifie en boucle ; rien ne sort vers un client sans passer par votre validation." />
+
+## Que peut faire un agent IA dans une PME ?
+
+Les tâches qui s’y prêtent ont trois points communs : elles reviennent souvent, elles demandent de lire un texte libre, et une erreur se rattrape avant de coûter cher. Les plus fréquentes dans une PME :
+
+- **trier les demandes entrantes** : lire chaque mail ou formulaire, le classer, le rattacher au bon client, signaler l’urgent ([répondre aux mails clients avec l’IA](/blog/ia-repondre-aux-mails)) ;
+- **préparer les réponses** dans votre registre, en brouillon, à partir de l’historique du client ;
+- **chiffrer un devis** à partir d’une demande décrite en phrases, avec votre grille de prix appliquée par le logiciel et jamais inventée par le modèle ([le devis automatisé](/blog/devis-automatise)) ;
+- **rédiger le compte rendu** d’un rendez-vous et ranger les suites à donner dans la fiche du client ([le compte rendu automatique](/blog/compte-rendu-automatique)) ;
+- **lire les factures fournisseurs**, les rapprocher de la commande et signaler l’écart de prix ([l’automatisation des factures fournisseurs](/blog/automatisation-factures-fournisseurs)) ;
+- **relancer les factures impayées** au bon moment, dans le bon registre, avec la pièce jointe ([le logiciel de relance client](/blog/logiciel-relance-client)).
+
+Une tâche qui demande une décision engageante (accorder une remise, refuser un client, signer) reste chez vous. L’agent la prépare avec les éléments utiles, il ne la tranche pas.
+
+## Combien coûte l’usage d’un agent IA, tâche par tâche ?
+
+Le modèle d’IA se paie au volume de texte qu’il lit (en entrée) et qu’il écrit (en sortie), compté en jetons, des morceaux de mots. Un jeton vaut environ quatre caractères de texte français. Le tableau ci-dessous calcule le coût mensuel de quatre tâches pour une PME de dix personnes, sur la grille publique d’Anthropic relevée le 30 novembre 2026 : petit modèle à 0,10 $ par million de jetons lus et 0,50 $ par million écrits, modèle intermédiaire à 2 $ et 10 $, grand modèle à 4 $ et 20 $. Les volumes et la taille des textes sont des hypothèses de calcul ; le nombre réel de jetons peut varier de 30 % selon le modèle.
+
+| Tâche (PME de 10 personnes) | Volume par mois | Jetons lus par tâche | Jetons écrits par tâche | Petit modèle | Modèle intermédiaire | Grand modèle |
+| --- | --- | --- | --- | --- | --- | --- |
+| Classer un mail entrant | 1 000 | 1 500 | 50 | 0,18 $ | 3,50 $ | 7,00 $ |
+| Préparer un brouillon de réponse | 300 | 4 000 | 400 | 0,18 $ | 3,60 $ | 7,20 $ |
+| Lire une facture fournisseur | 200 | 3 000 | 300 | 0,09 $ | 1,80 $ | 3,60 $ |
+| Compte rendu d’un rendez-vous d’une heure | 40 | 13 000 | 800 | 0,07 $ | 1,36 $ | 2,72 $ |
+| **Total par mois** | | | | **0,51 $** | **10,26 $** | **20,52 $** |
+
+*Coût d’usage mensuel d’un modèle d’IA pour quatre tâches, en dollars hors taxes. Calcul : Eliott Bouquerel, 30 novembre 2026, sur la grille publique d’Anthropic du même jour.*
+
+Ce calcul apprend deux choses. Le choix du modèle pèse plus que le volume : passer du petit au grand modèle multiplie la facture par quarante, à travail égal. Et la plupart de ces tâches tournent bien sur un petit modèle ; le modèle intermédiaire se garde pour celles qui écrivent au client.
+
+<Stat value="10,26 $" label="par mois pour classer 1 000 mails, préparer 300 réponses, lire 200 factures et rédiger 40 comptes rendus avec un modèle intermédiaire (calcul du 30/11/2026)" />
+
+## Pourquoi un agent coûte plus qu’un simple appel
+
+Un agent travaille en boucle. À chaque étape, il relit l’objectif, ses consignes et tout ce qu’il a déjà fait, puis il ajoute le résultat de l’étape. Un devis préparé en six étapes (lire la demande, chercher le client, lire l’historique, appliquer la grille, rédiger, vérifier) fait relire au modèle un contexte qui grossit de 5 000 à 15 000 jetons : environ 60 000 jetons lus au total, contre 5 000 pour un appel unique.
+
+Pour 50 devis par mois, avec 500 jetons écrits à chaque étape, l’usage reste modeste : 3 millions de jetons lus et 150 000 écrits, soit 7,50 $ avec le modèle intermédiaire et 0,38 $ avec le petit. La leçon se tire sur la conception : un agent qui fait dix allers-retours inutiles coûte dix fois plus, et met dix fois plus de temps. Les fournisseurs facturent aussi moins cher un texte relu tel quel d’un appel à l’autre (le cache), ce qui allège les consignes répétées à chaque étape.
+
+<Figure src="/images/blog/corps/agent-ia-entreprise-2.jpg" alt="Six barres grises qui montent d’un bloc à chaque étape sur un même socle ; après un pointillé, une barre verte haute qui les additionne et une barre grise courte pour un appel unique" caption="Chaque étape relit tout ce qui précède : c’est le nombre d’étapes, plus que le volume, qui fait le coût d’un agent." />
+
+## Ce qui pèse dans le budget : construire, surveiller, corriger
+
+L’usage du modèle reste une petite ligne. Le budget d’un agent se joue sur trois postes :
+
+1. **La construction** : ouvrir les accès aux outils (messagerie, logiciel de facturation, fichier clients), écrire les règles, préparer une série d’exemples réels sur lesquels l’agent est testé avant de servir. C’est le gros du devis, et il dépend surtout du nombre d’outils à brancher.
+2. **La surveillance** : un journal de chaque décision, un plafond de dépense écrit dans le code, une alerte quand l’agent échoue. Sans ces trois éléments, une panne passe inaperçue pendant des jours.
+3. **La relecture** : le temps que vous passez à valider ce qu’il prépare. Il baisse avec le temps, à mesure que les brouillons ne demandent plus de correction, sans tomber à zéro sur ce qui part chez un client.
+
+À titre de comparaison, un abonnement équipe à un assistant conversationnel grand public coûte 20 à 25 $ par utilisateur et par mois (grille publique d’Anthropic relevée le 30 novembre 2026), soit 200 à 250 $ pour dix personnes. Cet abonnement aide chacun à écrire plus vite ; il ne lit pas votre boîte de réception et n’agit pas dans votre logiciel. Les deux se complètent.
+
+## Les garde-fous d’un agent qui agit chez vous
+
+Pour ma propre activité, un agent classe chaque mail qui arrive, le rattache à la bonne fiche et prépare la réponse en brouillon. Il tourne avec les règles que je mets dans chaque agent que je construis :
+
+- **un plafond de dépense par jour**, écrit dans le code, au-delà duquel il s’arrête ;
+- **les données personnelles masquées** avant l’envoi au modèle, quand la tâche le permet (les règles sont dans l’article [IA et RGPD](/blog/ia-et-rgpd)) ;
+- **des accès au plus juste** : lecture seule là où il n’a rien à écrire ;
+- **un journal** de ce qu’il a lu, décidé et fait, consultable à tout moment ;
+- **votre validation** sur tout ce qui part vers un client, un fournisseur ou une page publique.
+
+## Par où commencer ?
+
+<Steps items={["Listez les tâches qui reviennent chaque semaine et demandent de lire un texte libre : mails, demandes de devis, factures, comptes rendus.", "Choisissez-en une seule, fréquente, dont l’erreur se rattrape avant de coûter cher.", "Rassemblez vingt cas réels traités à la main : ce sont les exemples sur lesquels l’agent sera testé.", "Faites tourner l’agent en brouillon seul pendant deux semaines et comparez ses brouillons à ce que vous auriez fait.", "Ouvrez l’envoi automatique aux seuls cas simples, et gardez la main sur le reste."]} />
+
+## Questions fréquentes
+
+**Faut-il un agent IA ou une simple automatisation ?** Si chaque cas suit le même chemin, une automatisation classique suffit et coûte moins cher à maintenir. L’agent se justifie quand il faut lire un texte libre et choisir quoi faire ensuite.
+
+**Mes données partent-elles chez le fournisseur du modèle ?** Ce que l’agent envoie au modèle part chez lui, d’où le masquage et le choix d’un compte professionnel sans réutilisation des données pour l’entraînement. Le reste de vos données reste dans vos outils.
+
+**Que se passe-t-il quand le modèle change de version ?** L’agent repasse sa série d’exemples sur la nouvelle version avant de basculer. Si les résultats baissent, il reste sur l’ancienne le temps d’ajuster ses consignes.
+
+**Peut-on construire un agent soi-même avec un outil sans code ?** Pour une tâche interne simple, oui. Dès que l’agent écrit à vos clients ou touche à la facturation, le journal, le plafond de dépense et la série de tests deviennent indispensables, et ils se construisent mieux dans du code que vous possédez.
+
+**Combien coûte la construction d’un agent ?** Elle se chiffre au devis, selon le nombre d’outils à brancher et de règles à écrire, puis se paie une fois ; l’usage du modèle s’ajoute au volume, sous un plafond fixé dans le code. Le détail de l’offre est sur la page [agent IA et automatisation pour entreprise](/services/automatisation).
