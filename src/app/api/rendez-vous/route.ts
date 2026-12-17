@@ -313,5 +313,7 @@ export async function POST(requete: Request): Promise<Response> {
     type: reservation.type,
     uid: creation.donnees.uid,
   });
-  return json({ ok: true }, 200);
+  // L'écran de confirmation en a besoin : heure, visio, ajout à l'agenda, page de gestion.
+  const { rendezVous } = creation.donnees;
+  return json(rendezVous ? { ok: true, rendezVous } : { ok: true }, 200);
 }

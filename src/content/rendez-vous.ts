@@ -195,6 +195,19 @@ export interface ContenuRendezVous {
   };
   readonly succes: {
     readonly titre: string;
+    /** « 30 min en visio », après la date. */
+    readonly duree: (minutes: number) => string;
+    readonly suiteTitre: string;
+    /** Le mail de confirmation : vers l'adresse donnée, ou « votre boîte » pour un client connu. */
+    readonly mail: (email: string | undefined) => string;
+    readonly rappels: string;
+    readonly preparer: string;
+    readonly agendaTitre: string;
+    readonly google: string;
+    readonly outlook: string;
+    readonly ics: string;
+    readonly gerer: string;
+    /** Repli quand la réponse ne donne pas le rendez-vous : l'ancien texte d'un bloc. */
     readonly texte: string;
     readonly autre: string;
   };
@@ -491,6 +504,18 @@ export const rendezVousContent: ContenuRendezVous = {
 
   succes: {
     titre: "C’est réservé.",
+    duree: (minutes) => `${minutes} min en visio`,
+    suiteTitre: "Et maintenant",
+    mail: (email) =>
+      `Un e-mail de confirmation part vers ${email ?? "votre boîte"}, avec le lien de la visio. Il vient de rendez-vous@eliottbouquerel.fr.`,
+    rappels: "Je vous écris deux jours avant, puis deux heures avant, avec le même lien.",
+    preparer:
+      "Pour que je prépare l’appel, répondez à cet e-mail avec un lien, un document ou deux lignes sur votre situation.",
+    agendaTitre: "Ajouter à mon agenda",
+    google: "Google Agenda",
+    outlook: "Outlook",
+    ics: "Apple, autre (.ics)",
+    gerer: "Déplacer ou annuler",
     texte:
       "Un e-mail de confirmation vient de partir vers votre boîte, avec le lien de visio et de quoi déplacer ou annuler en un clic. Vous pouvez y répondre pour m’envoyer ce qui m’aidera à préparer l’appel : un lien, un document, deux lignes sur votre situation.",
     autre: "Prendre un autre rendez-vous",

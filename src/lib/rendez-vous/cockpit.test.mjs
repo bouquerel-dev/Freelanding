@@ -126,7 +126,13 @@ describe("creerReservation", () => {
       201,
     ]);
     const resultat = await creerReservation(RESERVATION, ENV);
-    expect(resultat).toEqual({ ok: true, donnees: { uid: "rdv_1" } });
+    expect(resultat).toEqual({
+      ok: true,
+      donnees: {
+        uid: "rdv_1",
+        rendezVous: { debut: "2026-11-10T09:00:00.000Z", fin: "2026-11-10T09:45:00.000Z", lienMeet: null, jetonGestion: JETON },
+      },
+    });
     expect(appels[0].url).toBe("https://cockpit.test/api/rdv");
     expect(appels[0].options.method).toBe("POST");
     const corps = JSON.parse(appels[0].options.body);
