@@ -1,9 +1,11 @@
 /**
- * Ajouter le rendez-vous qu'on vient de prendre à son agenda : liens Google
- * Agenda et Outlook, fichier `.ics` pour Apple Calendar et les autres. Pur,
- * sans réseau. Le mail de confirmation du cockpit porte les mêmes liens
- * (`src/lib/rdv/ajout-agenda.ts` du cockpit).
+ * Ajouter un rendez-vous à son agenda : liens Google Agenda et Outlook,
+ * fichier `.ics` pour Apple Calendar et les autres. Pur, sans réseau. Servi
+ * par l'écran de confirmation et par la page de gestion, où mène le seul lien
+ * du mail : des liens d'agenda tiers dans le mail le faisaient classer en Spam.
  */
+
+export const TITRE_AGENDA = "Rendez-vous avec Eliott Bouquerel";
 
 export interface RdvAgenda {
   readonly titre: string;

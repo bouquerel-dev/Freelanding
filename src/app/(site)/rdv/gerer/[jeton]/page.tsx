@@ -13,15 +13,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SvgSprite } from "@/components/SvgSprite";
 import { FloatingNav, Footer, Header } from "@/components/layout";
+import { AjoutAgenda } from "@/components/rendez-vous/AjoutAgenda";
 import { GestionRendezVous } from "@/components/rendez-vous/GestionRendezVous";
 import { CLASSE_LIBELLE, CLASSE_TEXTE } from "@/components/rendez-vous/ReservationRendezVous";
 import { rendezVousContent } from "@/content/rendez-vous";
 import type { EtatGestion } from "@/content/rendez-vous";
 import { content } from "@/lib/content";
+import { TITRE_AGENDA } from "@/lib/rendez-vous/ajout-agenda";
 import { lireGestion } from "@/lib/rendez-vous/cockpit";
 import type { RendezVousGere } from "@/lib/rendez-vous/cockpit";
 import { formaterHeure, formaterJour, jourParis } from "@/lib/rendez-vous/creneaux";
 import { etatRendezVous } from "@/lib/rendez-vous/gestion";
+import { absoluteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -81,7 +84,21 @@ export default async function GererRendezVous({
   } else if (etat === "passe") {
     corps = <BlocEtat etat={gestion.etats.passe} reserver />;
   } else {
-    corps = <GestionRendezVous jeton={jeton} />;
+    corps = (
+      <>
+        <AjoutAgenda
+          agenda={{
+            titre: TITRE_AGENDA,
+            debut: lecture.donnees.debut,
+            fin: lecture.donnees.fin,
+            // Le lien de la page peut être transféré : la visio reste dans le mail et l'invitation.
+            lienMeet: null,
+            lienGestion: absoluteUrl(`/rdv/gerer/${jeton}`),
+          }}
+        />
+        <GestionRendezVous jeton={jeton} />
+      </>
+    );
   }
 
   return (
