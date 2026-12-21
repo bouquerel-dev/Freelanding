@@ -1,0 +1,68 @@
+import { afterEach, describe, expect, it } from "bun:test";
+import { JSDOM } from "jsdom";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { Grain } from "./Grain";
+
+/*
+ * Le grain partage un seul IntersectionObserver entre tous ses calques. Ce
+ * test garde qu'il appartient à la fenêtre où le calque se monte : `bun test`
+ * charge les modules une fois pour tous les fichiers, et l'observateur créé
+ * sous la fenêtre d'un fichier précédent (WorkCard, avec son faux observateur
+ * qui répond tout de suite) était repris par le suivant (SchemaSection), dont
+ * les nœuds n'ont pas `getAnimations` : six échecs en CI le 2026-12-17.
+ */
+const CLES = ["window", "document", "IntersectionObserver", "matchMedia"];
+const precedent = Object.fromEntries(CLES.map((cle) => [cle, globalThis[cle]]));
+let racine;
+
+/** Une fenêtre chargée et son observateur, qui note les nœuds observés. */
+async function fenetre() {
+  const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
+  if (dom.window.document.readyState !== "complete") {
+    await new Promise((fin) => dom.window.addEventListener("load", fin, { once: true }));
+  }
+  const observes = [];
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  globalThis.matchMedia = () => ({ matches: false });
+  globalThis.IntersectionObserver = class {
+    observe(cible) {
+      observes.push(cible);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  return { dom, observes };
+}
+
+async function monterGrain(dom) {
+  const hote = dom.window.document.createElement("div");
+  dom.window.document.body.appendChild(hote);
+  racine = createRoot(hote);
+  await act(async () => racine.render(createElement(Grain)));
+  return hote;
+}
+
+afterEach(async () => {
+  await act(async () => racine?.unmount());
+  racine = undefined;
+  Object.assign(globalThis, precedent);
+});
+
+describe("Grain, observateur partagé", () => {
+  it("observe le calque avec l'observateur de sa propre fenêtre, pas celui d'une fenêtre précédente", async () => {
+    const premiere = await fenetre();
+    await monterGrain(premiere.dom);
+    expect(premiere.observes).toHaveLength(1);
+    await act(async () => racine.unmount());
+    racine = undefined;
+
+    const seconde = await fenetre();
+    const hote = await monterGrain(seconde.dom);
+    expect(seconde.observes).toHaveLength(1);
+    expect(seconde.observes[0]).toBe(hote.firstElementChild);
+    expect(premiere.observes).toHaveLength(1);
+  });
+});
