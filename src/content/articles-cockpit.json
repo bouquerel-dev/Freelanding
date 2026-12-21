@@ -1,5 +1,22 @@
 [
   {
+    "slug": "agent-telephonique-ia",
+    "title": "Répondre à tous vos appels avec un agent téléphonique IA",
+    "date": "2026-12-21",
+    "category": "Outils métier",
+    "description": "Votre téléphone sonne pendant le service, le chantier ou la consultation ? Ce qu’un agent téléphonique IA prend en charge, ce qu’il coûte, comment le brancher.",
+    "readingTime": "15 min de lecture",
+    "tags": [
+      "agent téléphonique ia",
+      "agent vocal ia",
+      "standard téléphonique ia",
+      "agent conversationnel téléphonique ia",
+      "réceptionniste ia"
+    ],
+    "alt": "Trois sonneries grises restent sans réponse sur une ligne ; la quatrième, verte, se prolonge en barres de conversation où alternent l’appelant en gris et l’agent en vert",
+    "validationId": "d7ffb7f9-cf45-4159-bee6-7a49c2a25d81"
+  },
+  {
     "slug": "prix-logiciel-de-gestion",
     "title": "Prix d’un logiciel de gestion : relevé de décembre 2026",
     "date": "2026-12-20",

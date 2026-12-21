@@ -1,0 +1,155 @@
+Un agent téléphonique IA décroche votre ligne quand personne ne peut le faire : pendant le service, sur un toit, en pleine consultation, le soir après la fermeture. Il dit d’emblée qu’il est une IA, comprend ce que l’appelant raconte avec ses propres mots et fait le travail qui suit : une table inscrite au cahier, un rendez-vous posé dans votre agenda, une demande de devis notée avec l’adresse, ou un transfert vers votre portable quand l’appel ne peut pas attendre. Il se branche sur votre numéro actuel par un renvoi d’appel. Les abonnements d’entrée de gamme que j’ai relevés le 3 décembre 2026 coûtent entre 49 et 89 € par mois. Avant de choisir, regardez surtout où arrive la demande une fois l’appel terminé : dans votre agenda, ou dans une boîte vocale à réécouter.
+
+Je conçois et je branche seul ces automatisations pour des TPE et des PME, de l’accueil téléphonique jusqu’à l’outil qui reçoit la demande. Si votre téléphone sonne pendant que vous avez les mains prises, [parlons-en en visio](/rdv?sujet=ia) : vous me décrivez une journée d’appels, je vous dis lesquels un agent peut prendre et lesquels doivent rester les vôtres.
+
+## Qu’est-ce qu’un agent téléphonique IA, et que fait-il pendant l’appel ?
+
+Selon le vendeur, on parle d’agent vocal IA, de standard téléphonique IA ou de réceptionniste IA. Le serveur vocal classique fait choisir l’appelant dans un menu (« tapez 1 pour les horaires »). L’agent écoute une phrase libre, du genre « une table pour quatre samedi vers 20 h, avec une chaise haute », et en tire le jour, l’heure, le nombre de couverts et la chaise haute.
+
+À chaque tour de parole, quatre briques travaillent l’une après l’autre :
+
+<Steps items={[
+  "La transcription change la voix de l’appelant en texte, au fil de la phrase.",
+  "Le modèle de langage lit ce texte avec vos consignes (horaires, prestations, règles de transfert) et choisit la réponse.",
+  "Quand la demande l’exige, il appelle un outil : lire l’agenda, inscrire la réservation, envoyer un SMS, transférer l’appel.",
+  "La synthèse vocale prononce la réponse, et l’appelant peut la couper en parlant, comme il couperait une personne."
+]} />
+
+Le délai entre la fin de la phrase de l’appelant et le début de la réponse décide de la suite. Dans l’étude que j’ai menée en juillet 2026 pour ma propre activité, j’ai retenu une cible de 800 millisecondes de bout en bout : au-delà d’environ 1,2 seconde, la conversation sonne robotique, même avec une belle voix. Testez-le avant de signer, en appelant la démonstration depuis un portable, dans une pièce bruyante.
+
+<Figure src="/images/blog/corps/agent-telephonique-ia-1.jpg" alt="Une onde sonore entre à gauche et traverse quatre cercles ; du troisième part une branche vers trois blocs, et une boucle verte revient du dernier cercle vers l’onde" caption="La voix devient texte, le modèle décide, un outil agit, la voix répond : le tour complet doit tenir sous une seconde pour que l’appelant reste en ligne." />
+
+## Restaurant, accueil, secrétariat : que peut-il prendre en charge ?
+
+Tous les appels ne se confient pas à une machine. Je trie sur ce que coûterait une erreur, métier par métier, et la troisième colonne compte autant que la deuxième.
+
+**Ce qu’un agent téléphonique IA peut faire seul, et ce qu’il doit vous passer, par activité (repères établis le 3 décembre 2026)**
+
+| Activité | Ce qu’il fait seul | Ce qu’il vous passe ou note pour vous |
+| --- | --- | --- |
+| Restaurant | Réservation dans le cahier en ligne, horaires, accès, commande à emporter avec heure de retrait | Allergie grave, groupe de plus de dix, réclamation |
+| Cabinet médical ou paramédical | Prise, report et annulation de rendez-vous dans l’agenda du praticien | Toute urgence (orientée vers le 15), question sur un traitement ou un résultat |
+| Avocat, expert-comptable | Filtrage, message détaillé, premier rendez-vous, liste des pièces envoyée par SMS | Client en litige, échéance du jour, question de fond |
+| Artisan du bâtiment | Demande de devis notée (adresse, travaux, délai), photos demandées par SMS, créneau de visite proposé | Fuite, panne de chauffage en hiver, question de sécurité : transfert immédiat |
+| Agence immobilière | Questions sur un bien en annonce, créneau de visite, premières questions à l’acquéreur | Offre d’achat, négociation, vendeur mécontent |
+| Garage | Rendez-vous d’entretien, avancement d’une réparation lu dans le logiciel | Diagnostic d’une panne décrite au téléphone |
+| Accueil d’une PME | Horaires, adresse, orientation vers la bonne personne, message résumé par mail | Client ou fournisseur important, banque, appelant qui rappelle pour la deuxième fois |
+
+### Au restaurant, pendant le coup de feu
+
+Le téléphone d’un restaurant sonne quand la salle est pleine, au moment où les clients pensent à réserver pour ce soir ou pour demain.
+
+Branché sur votre cahier de réservation en ligne, l’agent lit les tables libres, inscrit la réservation et envoie le SMS de confirmation. Sans cahier en ligne, il envoie le nom, le nombre de couverts et l’heure au responsable de salle, qui confirme d’un message. Pour la vente à emporter, il lit la carte du jour, répète la commande pour la faire valider et donne l’heure de retrait ; le paiement passe par un lien envoyé par SMS, car un numéro de carte ne se dicte jamais à une machine. Une allergie grave, l’agent la note en tête de la réservation et fait rappeler le client par la cuisine.
+
+### À l’accueil d’une TPE, d’une agence ou d’un artisan
+
+Un plombier ne répond pas avec les mains dans un siphon. L’agent prend l’appel, demande l’adresse, la nature des travaux et le délai souhaité, puis envoie au client un SMS avec un lien pour déposer deux photos. Le soir, le plombier trouve une demande complète au lieu d’un message vocal à réécouter trois fois. Si l’appelant parle d’une fuite active, l’agent transfère l’appel sur le portable sans attendre. Dans une agence ou une PME, il tient le standard : questions simples, démarchage écarté poliment, appel orienté vers la bonne personne avec un résumé par mail.
+
+### Au secrétariat d’un cabinet
+
+Un cabinet de kinésithérapie, d’avocat ou d’expertise comptable reçoit surtout des appels pour prendre, reporter ou annuler un rendez-vous. L’agent les traite dans l’agenda du cabinet, et chaque annulation libère un créneau qu’il propose au patient suivant.
+
+Un cabinet de santé ajoute deux règles. Toute phrase qui évoque une urgence renvoie vers le 15. Les données de santé échangées pendant l’appel doivent être hébergées chez un prestataire certifié hébergeur de données de santé (HDS), à vérifier avant de signer.
+
+## Combien d’appels manquez-vous, et combien valent-ils ?
+
+Aucune étude publique fiable ne mesure aujourd’hui la part d’appels manqués dans les TPE françaises : les pourcentages qui circulent viennent d’éditeurs d’agents vocaux, sans méthode publiée. Votre propre journal d’appels vaut mieux. L’espace client de votre opérateur liste les appels reçus et ceux restés sans réponse, et un mois suffit.
+
+Le calcul tient ensuite en une ligne : appels manqués par mois, multipliés par la part qui portait une demande, par la part qui ne rappelle pas, puis par la valeur d’une demande. Prenons un restaurant, avec des hypothèses construites pour le calcul que vous remplacerez par les vôtres.
+
+| Hypothèse | Valeur retenue |
+| --- | --- |
+| Appels sans réponse par service du soir | 5 |
+| Services du soir par mois | 22 |
+| Part qui voulait réserver | 1 sur 2 |
+| Part qui ne rappelle pas et va ailleurs | 1 sur 2 |
+| Couverts par réservation | 3 |
+| Addition moyenne par couvert | 28 € |
+
+Cinq appels par soir sur 22 soirs font 110 appels manqués par mois. La moitié voulait réserver, soit 55 demandes, et la moitié de celles-ci ne rappelle pas : 27 à 28 tables perdues. À trois couverts et 28 € par couvert, le restaurant laisse filer environ 2 300 € de chiffre d’affaires par mois. En face, à deux minutes par appel (une hypothèse de plus), ces 110 appels font 220 minutes de conversation, et l’offre d’entrée de gamme à 89 € HT par mois que j’ai relevée couvre jusqu’à 250 appels.
+
+Pour un artisan, seule la valeur d’une demande change : montant moyen d’un chantier multiplié par votre taux de signature.
+
+## Que fait l’agent après avoir raccroché ?
+
+La valeur d’un agent se mesure à ce qui arrive là où vous travaillez :
+
+- le rendez-vous ou la réservation inscrit dans l’agenda, avec un SMS de confirmation et un rappel la veille ;
+- une fiche dans votre carnet clients ou votre CRM, avec le nom, le numéro et le résumé de l’appel ;
+- un compte rendu par SMS, du genre « fuite sous évier, 12 rue des Lilas, rappeler avant 18 h, photos reçues » ;
+- une demande de devis préparée avec les champs que vous auriez remplis vous-même ;
+- une tâche de rappel datée quand l’appelant veut parler à quelqu’un.
+
+Mon cockpit, l’outil que j’ai construit pour gérer mon activité, le fait déjà pour les demandes écrites. Les mails qui arrivent y sont classés et rattachés au bon contact, et une IA prépare la réponse que je relis avant qu’elle parte. Les rendez-vous pris sur mon site tombent dans l’agenda, avec un rappel automatique deux jours puis deux heures avant. Branché sur ce même outil, un agent téléphonique ferait de chaque appel une ligne de plus dans la file, au lieu d’un papier collé près du téléphone. Ces deux briques sont détaillées dans [le compte rendu automatique qui remplit le CRM](/blog/compte-rendu-automatique) et dans [l’IA qui prépare vos réponses aux mails](/blog/ia-repondre-aux-mails).
+
+<Figure src="/images/blog/corps/agent-telephonique-ia-2.jpg" alt="À gauche, un combiné relié par un pointillé gris brisé à une fiche isolée ; à droite, le même combiné relié par trois traits verts à un agenda, une fiche et une bulle" caption="Sans agent, l’appel manqué devient un rappel incertain le soir ; avec un agent branché sur vos outils, il devient un rendez-vous, une fiche et une confirmation, sans ressaisie." />
+
+## Combien coûte un agent téléphonique IA ?
+
+Il s’achète de trois façons : un abonnement chez un éditeur, une plateforme pour développeurs payée à la minute, ou un agent construit pour vous sur l’une de ces plateformes. J’ai relevé le 3 décembre 2026 les grilles publiques de cinq offres, trois abonnements français et deux plateformes.
+
+**Prix d’un agent téléphonique IA par type d’offre, relevés le 3 décembre 2026 (grilles publiques de cinq offres ; euros hors TVA quand la grille le précise, dollars pour les plateformes)**
+
+| Type d’offre | Ce qui est payé | Prix relevé |
+| --- | --- | --- |
+| Abonnement d’entrée de gamme | Le mois, minutes ou appels inclus (jusqu’à 250 appels pour l’offre la plus chère du segment) | 49 à 89 € par mois |
+| Minute au-delà de l’abonnement | Chaque minute dépassée | 0,21 à 0,30 € HT |
+| Abonnement pour gros volume | Le mois, 2 500 à 5 000 appels inclus | 299 à 499 € HT par mois |
+| Réglage par l’éditeur | Une fois, en option | 490 € HT pour la prestation la moins chère relevée |
+| Plateforme pour développeurs | La minute, plateforme et voix | 0,07 à 0,08 $ |
+| Modèle de langage | La minute, selon le modèle | 0,002 à 0,04 $ pour les modèles courants |
+| Téléphonie | La minute, puis le numéro au mois | 0,015 $ la minute, 2 $ par mois le numéro |
+
+<Stat value="0,11 $" label="prix d’une minute de conversation tout compris dans l’exemple publié par une plateforme d’agents vocaux pour développeurs (grille publique relevée le 3 décembre 2026)" />
+
+L’abonnement suffit quand l’agent répond à des questions simples et pose des rendez-vous dans un agenda courant. Il montre ses limites dès que l’appel doit lire ou écrire dans votre outil à vous : logiciel de caisse, logiciel métier, CRM, règles de transfert qui changent selon le client ou l’heure. Là, l’agent se construit sur une plateforme et se branche sur vos données. Quand je le fais pour une entreprise, la mise en place se paie une fois, à un prix fixé au devis, et les minutes de conversation s’ajoutent selon votre volume : le travail d’une agence, pour environ deux fois moins cher.
+
+## Quelles limites connaître avant de le brancher ?
+
+- Une cuisine en plein service, un appel depuis une voiture ou un chantier, un accent marqué : la transcription se trompe plus souvent. Un bon agent reformule ce qu’il a compris (« samedi 20 h, quatre personnes, c’est bien ça ? ») avant d’écrire quoi que ce soit.
+- Les noms, les adresses mail et les numéros passent mal à l’oral. L’agent envoie un SMS de confirmation que le client corrige d’un mot, au lieu de faire épeler trois fois.
+- Un modèle de langage peut affirmer un prix ou une disponibilité qu’il n’a pas. La consigne l’interdit : l’agent ne cite que ce qu’il lit dans vos outils ou vos réponses écrites, et dit « je transmets la question » pour le reste.
+- Urgence médicale, deuil, client en colère, litige : l’agent les reconnaît et transfère.
+
+Le transfert à un humain se règle comme une liste de cas : mots qui déclenchent (« urgence », « fuite », « avocat »), clients repérés par leur numéro, appelant qui demande une personne deux fois. Quand personne n’est joignable, l’agent le dit et pose un rappel daté.
+
+## Que dit la loi sur un agent qui répond au téléphone ?
+
+Depuis le 2 août 2026, l’article 50 de l’AI Act, le règlement européen sur l’intelligence artificielle, impose qu’une personne qui échange avec une IA en soit informée, au plus tard à la première interaction ([AI Act Service Desk, article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)). Au téléphone, cela veut dire une phrase dès le décroché : « Bonjour, vous êtes bien au restaurant, je suis l’assistant vocal de la maison, une intelligence artificielle. » Une voix qui se fait passer pour une personne n’est plus permise. Le non-respect expose à une amende de 15 millions d’euros ou 3 % du chiffre d’affaires mondial au plus, le plus bas des deux pour une PME. Le reste de vos obligations est rassemblé dans [ce que l’AI Act demande à votre entreprise](/blog/ai-act-entreprise).
+
+Le RGPD s’applique à tout ce que l’agent entend et garde. La CNIL demande d’informer l’appelant dès le début de l’appel qu’il est enregistré et qu’il peut s’y opposer ; elle donne comme repère six mois au plus pour garder un enregistrement, un an pour les documents d’analyse qui en sont tirés ([CNIL, l’écoute et l’enregistrement des appels](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail)). Gardez la transcription et le résumé, effacez l’audio dès qu’il ne sert plus. L’éditeur de l’agent est votre sous-traitant : un contrat de traitement des données le dit, avec le lieu d’hébergement. Ce qui peut partir vers un modèle d’IA est détaillé dans [IA et RGPD : quelles données confier à un outil](/blog/ia-et-rgpd).
+
+## Comment le brancher sur votre numéro actuel ?
+
+Vous gardez le numéro qui figure sur votre camion, votre carte et votre fiche Google. L’agent reçoit son propre numéro, et votre ligne lui renvoie les appels selon la règle que vous choisissez.
+
+<Steps items={[
+  "Relevez un mois d’appels dans l’espace client de votre opérateur : combien d’appels, à quelles heures, combien sans réponse.",
+  "Écrivez ce que l’agent peut dire et faire : horaires, prestations, prix publics, règles de réservation, cas à transférer et à qui.",
+  "Prenez pour l’agent un numéro chez un opérateur français, puis réglez le renvoi conditionnel de votre ligne : sur non-réponse après quatre sonneries, sur occupation, ou en dehors de vos horaires.",
+  "Branchez l’agenda, le cahier de réservation ou le CRM, pour que l’agent lise et écrive au lieu de prendre des notes.",
+  "Appelez-le vous-même vingt fois en jouant vos clients les plus difficiles, puis écoutez chaque semaine un échantillon d’appels réels et corrigez la consigne."
+]} />
+
+Commencez par le renvoi sur non-réponse : vous décrochez comme avant quand vous le pouvez, et l’agent ne prend que les appels qui sonnaient dans le vide. Vérifiez que votre offre téléphonique inclut les renvois vers un numéro fixe français, sinon chaque appel renvoyé vous est facturé comme un appel sortant.
+
+<Figure src="/images/blog/corps/agent-telephonique-ia-3.jpg" alt="Un combiné relié à un point : un chemin gris mène au portable, un chemin vert passe quatre sonneries et rejoint l’agent, qui renvoie au portable et vers trois blocs" caption="Votre numéro ne change pas : vous décrochez quand vous le pouvez, l’agent prend le relais après quatre sonneries et vous repasse l’appel quand il le faut." />
+
+## Ce que m’a appris l’étude d’un agent vocal pour mon activité
+
+En juillet 2026, j’ai étudié un agent vocal pour une autre tâche : appeler des entreprises à ma place pour proposer un rendez-vous. La partie difficile était la téléphonie française. Un système qui appelle seul doit afficher un numéro pris dans les tranches que l’Arcep réserve aux automates (les numéros polyvalents vérifiés en 01 62, 02 70, 03 77, 09 48 et quelques autres), jamais un 06 ou un 07. Et depuis le 1er janvier 2026, l’Arcep fait masquer les appels venus de l’étranger qui affichent un numéro mobile français non authentifié : une plateforme hébergée hors de France qui rappelle vos clients avec votre portable risque d’apparaître en « numéro masqué ».
+
+J’en ai gardé trois règles de conception : un agent poursuit un seul objectif, il parle en phrases de moins de quinze mots avec une seule question par tour, et il annonce qu’il est une IA dès la première phrase. Je n’ai pas lancé cet agent d’appels sortants, qui aurait reproduit à grande échelle un script que je n’avais pas encore éprouvé à la main, et la question reste ouverte de mon côté. L’accueil des appels entrants est le cas inverse : l’appelant veut déjà quelque chose, et le script existe, ce sont les questions que votre secrétaire ou votre serveur pose depuis des années.
+
+Si votre téléphone vous coûte des clients ou des heures, regardez ce que [l’automatisation et l’IA](/services/automatisation) peuvent reprendre chez vous, puis [réservez un appel en visio](/rdv?sujet=ia) avec votre journal d’appels du mois.
+
+## Questions fréquentes
+
+**L’appelant sait-il qu’il parle à une IA ?**
+Oui, c’est une obligation depuis le 2 août 2026, et l’agent le dit dans sa première phrase. Une annonce courte et assumée passe mieux qu’une voix qu’on démasque à la troisième réplique.
+
+**Que se passe-t-il quand l’agent ne comprend pas ?**
+Il reformule une fois, puis prend un message ou transfère l’appel selon vos règles. Il confirme par SMS ce qu’il a noté, pour qu’une demande mal comprise ne devienne jamais une réservation fausse.
+
+**Peut-il parler plusieurs langues ?**
+Oui. Les plateformes actuelles reconnaissent la langue de l’appelant et lui répondent dans cette langue. Vous choisissez dans la consigne les langues qu’il accepte et celles qui passent à une personne.
