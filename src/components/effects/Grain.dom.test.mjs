@@ -23,10 +23,14 @@ async function fenetre() {
     await new Promise((fin) => dom.window.addEventListener("load", fin, { once: true }));
   }
   const observes = [];
+  const crees = [];
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
   globalThis.matchMedia = () => ({ matches: false });
   globalThis.IntersectionObserver = class {
+    constructor() {
+      crees.push(this);
+    }
     observe(cible) {
       observes.push(cible);
     }
@@ -34,15 +38,16 @@ async function fenetre() {
     disconnect() {}
   };
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  return { dom, observes };
+  return { dom, observes, crees };
 }
 
-async function monterGrain(dom) {
+async function monterGrain(dom, nombre = 1) {
   const hote = dom.window.document.createElement("div");
   dom.window.document.body.appendChild(hote);
   racine = createRoot(hote);
-  await act(async () => racine.render(createElement(Grain)));
-  return hote;
+  const calques = Array.from({ length: nombre }, (_, i) => createElement(Grain, { key: i }));
+  await act(async () => racine.render(createElement("div", null, ...calques)));
+  return hote.firstElementChild;
 }
 
 afterEach(async () => {
@@ -64,6 +69,14 @@ describe("Grain, observateur partagé", () => {
     expect(seconde.observes).toHaveLength(1);
     expect(seconde.observes[0]).toBe(hote.firstElementChild);
     expect(premiere.observes).toHaveLength(1);
+  });
+
+  it("dans une même fenêtre, tous les calques partagent un seul observateur", async () => {
+    const { dom, observes, crees } = await fenetre();
+    const hote = await monterGrain(dom, 3);
+    expect(observes).toHaveLength(3);
+    expect(observes.every((cible, i) => cible === hote.children[i])).toBe(true);
+    expect(crees).toHaveLength(1);
   });
 
   it("sans IntersectionObserver, le calque se rend sans rien observer", async () => {
