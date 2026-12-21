@@ -260,8 +260,8 @@ describe("déploiement Coolify en échec : la cause tout de suite, une relance s
       { output: "secret error", hidden: true },
       { output: "Building", hidden: false },
     ]);
-    const lire = async (url) => {
-      appels.push(url);
+    const lire = async (url, init) => {
+      appels.push({ url, methode: init?.method ?? "GET", auth: init?.headers?.authorization });
       return new Response(
         JSON.stringify({ deployments: [{ deployment_uuid: "d1", status: "failed", commit: "abc", logs }] }),
       );
@@ -273,8 +273,15 @@ describe("déploiement Coolify en échec : la cause tout de suite, une relance s
       cause: "#12 5.320 error: Integrity check failed for tarball: typescript",
     });
     expect(await c.deploiement("autre")).toBeNull();
+    expect(appels[0]).toEqual({ url: "https://c/api/v1/deployments/applications/app?skip=0&take=10", methode: "GET", auth: "Bearer t" });
     await c.relancerSansCache();
-    expect(appels.at(-1)).toBe("https://c/api/v1/deploy?uuid=app&force=true");
+    // Coolify n'accepte plus que POST sur /deploy : un GET répond 405 et la relance n'a jamais lieu.
+    expect(appels.at(-1)).toEqual({ url: "https://c/api/v1/deploy?uuid=app&force=true", methode: "POST", auth: "Bearer t" });
+  });
+
+  it("la relance refusée par Coolify remonte en erreur", async () => {
+    const c = clientCoolify("https://c", "t", "app", async () => new Response("{}", { status: 405 }));
+    await expect(c.relancerSansCache()).rejects.toThrow("Coolify : 405 sur la relance");
   });
 });
 
