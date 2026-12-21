@@ -65,4 +65,12 @@ describe("Grain, observateur partagé", () => {
     expect(seconde.observes[0]).toBe(hote.firstElementChild);
     expect(premiere.observes).toHaveLength(1);
   });
+
+  it("sans IntersectionObserver, le calque se rend sans rien observer", async () => {
+    const { dom } = await fenetre();
+    globalThis.IntersectionObserver = undefined;
+    const hote = await monterGrain(dom);
+    expect(hote.firstElementChild?.tagName).toBe("SPAN");
+    expect(hote.firstElementChild.style.willChange).toBe("");
+  });
 });
