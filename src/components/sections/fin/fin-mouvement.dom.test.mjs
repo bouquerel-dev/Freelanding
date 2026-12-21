@@ -177,6 +177,12 @@ describe("SemaineLiberee, mouvement", () => {
     const [st] = ScrollTrigger.getAll();
     expect(st).toBeDefined();
     expect(st.trigger).toBe(hote.querySelector("[data-jours]"));
+    // Un déclencheur lié à une timeline ne calcule ses bornes qu'au premier
+    // tour d'horloge passé 0,01 s après sa création, et ce calcul ramène la
+    // timeline à la position de défilement (0, la semaine est sous l'écran).
+    // Si ce tour tombe après le `progress(1)`, la fin est effacée : le
+    // navigateur l'a fait au chargement, le test le fait ici avant d'avancer.
+    ScrollTrigger.refresh();
     await act(async () => {
       st.animation.progress(1);
       // Les tweens « to » rendent leur premier état en différé (lazy), vidé à

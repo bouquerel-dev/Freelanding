@@ -58,8 +58,10 @@ function reduitLeMouvement() {
 }
 
 function obtenirObservateur() {
-  if (observateur) return observateur;
   if (typeof IntersectionObserver === "undefined") return null;
+  // L'observateur appartient à la fenêtre qui l'a créé : sous une autre (les
+  // fichiers de test se succèdent dans un même processus), on en refait un.
+  if (observateur instanceof IntersectionObserver) return observateur;
   observateur = new IntersectionObserver(
     (entrees) => {
       for (const entree of entrees) {
