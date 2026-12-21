@@ -521,7 +521,8 @@ export function clientCoolify(base: string, jeton: string, application = COOLIFY
       return { uuid: String(deployment_uuid), etat, cause };
     },
     async relancerSansCache() {
-      const r = await lire(`${base}/api/v1/deploy?uuid=${application}&force=true`, { headers });
+      // POST : Coolify refuse désormais le GET sur /deploy (« This endpoint has changed to a POST request »).
+      const r = await lire(`${base}/api/v1/deploy?uuid=${application}&force=true`, { method: "POST", headers });
       if (!r.ok) throw new Error(`Coolify : ${r.status} sur la relance`);
     },
   };
