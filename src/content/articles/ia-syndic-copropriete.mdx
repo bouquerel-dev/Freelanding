@@ -1,0 +1,110 @@
+Dans un cabinet de syndic, l’IA reprend aujourd’hui quatre tâches : trier les mails des copropriétaires et préparer la réponse, rédiger le brouillon du procès-verbal d’assemblée à partir des votes, préparer les relances d’appels de fonds impayés et ouvrir le dossier d’un sinistre dès le premier message. Le gestionnaire garde la signature, la mise en demeure, le décompte des voix et chaque décision qui engage le syndicat. L’outil travaille sur vos propres données (lots, comptes, extranet), et rien ne part sans votre validation tant que vous n’avez pas mesuré ses erreurs.
+
+Je conçois et je branche ce type d’outil sur la messagerie et le logiciel de gestion qu’un cabinet utilise déjà. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi une journée de mails d’un gestionnaire : nous comptons ensemble ce qui aurait pu partir seul.
+
+## Combien de copropriétés une agence de syndic suit-elle ?
+
+J’ai compté dans le Registre national d’immatriculation des copropriétés de l’Anah, fichier publié le 7 décembre 2026 sur [data.gouv.fr](https://www.data.gouv.fr/datasets/registre-national-dimmatriculation-des-coproprietes). Sur 658 603 copropriétés immatriculées, 331 648 déclarent un syndic professionnel et 46 365 un syndic bénévole. J’ai regroupé les premières par SIRET du syndic, c’est-à-dire par établissement.
+
+| Syndics professionnels, registre au 7 décembre 2026 | France | Normandie | Calvados |
+| --- | --- | --- | --- |
+| Copropriétés gérées par un syndic professionnel | 331 647 | 13 500 | 4 004 |
+| Établissements déclarés (SIRET) | 4 685 | 206 | 99 |
+| Copropriétés par établissement, moyenne | 70,8 | 65,5 | 40,4 |
+| Copropriétés par établissement, médiane | 37 | 18 | 6 |
+| Établissements qui gèrent 100 copropriétés ou plus | 937 | 38 | 13 |
+| Part des copropriétés gérées par ces établissements | 63,6 % | 72,4 % | 63,8 % |
+| La moitié des copropriétés est gérée par un établissement qui en suit au moins | 143 | 192 | 122 |
+
+Source : Anah, registre des copropriétés, fichier du 7 décembre 2026, syndics professionnels avec SIRET renseigné ; calcul Eliott Bouquerel. Un SIRET peut couvrir plusieurs agences d’un réseau.
+
+La médiane de 37 mélange des agences immobilières qui gèrent quelques immeubles à côté de la transaction et des cabinets spécialisés. Un cinquième des établissements porte près des deux tiers des copropriétés.
+
+<Figure src="/images/blog/corps/ia-syndic-copropriete-1.jpg" alt="Deux barres horizontales découpées en six segments par taille d’agence ; en haut les agences, en bas les copropriétés, les deux derniers segments bordés de vert, étroits en haut et larges en bas" caption="20 % des établissements de syndic professionnel gèrent 63,6 % des copropriétés en France (registre de l’Anah au 7 décembre 2026)." />
+
+## Le calendrier légal d’une assemblée générale, jour par jour
+
+Chaque syndicat tient au moins une assemblée par an (article 7 du décret du 17 mars 1967), et celle qui vote le budget prévisionnel se réunit dans les six mois qui suivent la clôture de l’exercice (article 14-1 de la loi du 10 juillet 1965). Voici le calendrier d’une AG fixée au jeudi 10 juin 2027, pour un exercice clos le 31 décembre 2026.
+
+| Étape | Date au plus tard | Texte |
+| --- | --- | --- |
+| Première présentation de la convocation en recommandé | mercredi 19 mai 2027 | 21 jours au moins, comptés du lendemain de la présentation (décret de 1967, article 9) |
+| Assemblée générale | jeudi 10 juin 2027 | Au moins une par an (décret de 1967, article 7) |
+| Procès-verbal signé par le président, le secrétaire et les scrutateurs | vendredi 18 juin 2027 | Fin de séance ou dans les huit jours (décret de 1967, article 17) |
+| Date limite de l’AG qui vote le budget | mercredi 30 juin 2027 | Six mois après la clôture (loi de 1965, article 14-1) |
+| Notification aux copropriétaires opposants et défaillants | samedi 10 juillet 2027 | Un mois après l’AG (loi de 1965, article 42) |
+| Fin du délai de contestation | début septembre 2027 | Deux mois à compter du lendemain de la première présentation de la notification |
+
+Entre la convocation et la fin des recours, un dossier d’AG reste ouvert près de seize semaines. Prenez un établissement au seuil de 143 copropriétés, tous exercices clos au 31 décembre (une hypothèse de calcul, à remplacer par vos dates). Ses 143 assemblées budgétaires tombent dans les 26 premières semaines de l’année, soit 5,5 par semaine. En juin, il a près de 90 dossiers d’AG ouverts en même temps, chacun avec ses notifications et les mails des copropriétaires qui écrivent après la réunion.
+
+<Figure src="/images/blog/corps/ia-syndic-copropriete-2.jpg" alt="Frise à cinq jalons : un intervalle avant l’assemblée, un jalon proche pour le procès-verbal, un segment vert jusqu’à la notification, un long segment gris jusqu’à la fin des recours" caption="La fenêtre d’un mois pour notifier le procès-verbal est la plus serrée du calendrier : c’est là qu’un brouillon prêt le soir de l’AG fait gagner des jours." />
+
+## Les quatre tâches que l’IA reprend aujourd’hui
+
+### Trier les demandes des copropriétaires et préparer la réponse
+
+Un mail de copropriétaire tient souvent en trois lignes sans objet utile : « fuite au plafond de la salle de bain », « je n’ai pas reçu mon appel de fonds ». Un modèle de langage lit le message, retrouve l’immeuble et le lot de l’expéditeur dans votre fichier, et le range : sinistre, charges, demande de document, travaux, voisinage, sujet pour la prochaine AG.
+
+Pour les demandes de document, la réponse est souvent déjà sur l’extranet. Depuis le 1er juillet 2020, le [décret du 23 mai 2019](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038501555/) fixe ce que chaque copropriétaire y trouve : le règlement, le carnet d’entretien, les PV des trois dernières AG, son compte individuel et ses avis d’appel de fonds des trois dernières années. L’outil prépare la réponse avec le bon lien. Pour une question à inscrire à l’ordre du jour, il rappelle que la demande se notifie par recommandé, comme le précise l’ANIL.
+
+### Rédiger le brouillon du procès-verbal
+
+Le décompte des voix et des tantièmes reste fait par le code, à partir de la feuille de présence et des votes par correspondance. Le modèle de langage met en forme chaque résolution, la majorité appliquée, le résultat, les opposants et les abstentionnistes. Le secrétaire relit un PV prêt le soir même, et la notification part plus tôt.
+
+### Préparer les relances d’appels de fonds
+
+La provision est exigible le premier jour de chaque trimestre (loi de 1965, article 14-1). Si elle n’est pas versée et qu’une mise en demeure reste sans effet trente jours, les provisions suivantes deviennent exigibles (article 19-2). L’outil repère chaque impayé dans le compte du copropriétaire, prépare une première relance amiable avec le solde exact et la date d’échéance, puis la deuxième. La mise en demeure reste au gestionnaire.
+
+### Ouvrir le dossier d’un sinistre dès le premier message
+
+Un dégât des eaux signalé un vendredi soir se déclare à l’assureur dans le délai du contrat, qui ne peut pas être inférieur à cinq jours ouvrés (Code des assurances, article L113-2). L’outil reconnaît le sinistre dans le mail, ouvre le dossier avec l’immeuble, le lot et les photos jointes, calcule la date limite de déclaration et place le dossier en tête de la file du lundi.
+
+<Figure src="/images/blog/corps/ia-syndic-copropriete-3.jpg" alt="Des formes arrivent de la gauche dans un tri central et repartent vers quatre couloirs à droite ; le couloir du haut est vert et raccourci, le couloir du bas mène à une pile mise de côté" caption="Chaque message trouve son couloir : le sinistre passe devant, les demandes simples reçoivent un brouillon, et ce que l’outil comprend mal reste au gestionnaire." />
+
+## Ce que j’ai appris en triant mes propres mails par IA
+
+Je n’ai pas de client syndic. Pour ma propre activité, j’ai construit un tri de chaque mail entrant par un modèle de langage, dans le cockpit où je suis mes clients et mes prospects ; il tourne depuis octobre 2026. Trois réglages viennent de ce que j’ai vu passer.
+
+Le modèle rend une note de confiance avec chaque classement. En dessous de 0,8, le mail ne reçoit aucune étiquette : il va dans une pile « à relire », et je tranche. Un message qui demande qu’on arrête de lui écrire n’est jamais classé ainsi sur le seul avis du modèle : le code doit le confirmer, sinon le mail part aussi en relecture.
+
+Avant l’envoi au modèle, le code coupe l’historique cité et la signature, puis remplace les adresses mail, les numéros de téléphone, les adresses postales et les noms par des marqueurs. Le modèle reçoit au plus 1 200 caractères, assez pour juger ce que la personne demande, pas assez pour savoir qui elle est.
+
+Quand le modèle ne répond pas, ou qu’un plafond de dépense écrit dans le code est atteint, le tri retombe sur des règles simples et rien ne se perd. Chez un syndic, ce sont les mêmes trois réglages, avec le lot à la place de la fiche client.
+
+## Ce que l’IA ne doit pas faire seule
+
+- Envoyer une mise en demeure, une convocation ou une notification de PV : ces actes font courir des délais et se contestent.
+- Compter les voix ou appliquer une majorité : c’est un calcul exact, confié au code et relu.
+- Décider de travaux urgents ou missionner une entreprise.
+- Répondre à une contestation d’AG, à un avocat, ou donner un avis juridique.
+
+Les premières semaines, chaque brouillon passe par le gestionnaire. Quand vous connaissez le taux d’erreur sur vos propres immeubles, vous choisissez ce qui part seul, par exemple l’accusé de réception d’une demande de document.
+
+## Données des copropriétaires : ce que le RGPD vous impose
+
+Le nom, l’adresse, le lot, le solde et les incidents de paiement d’un copropriétaire sont des données personnelles, et le syndic en est responsable. Le prestataire du modèle d’IA devient un sous-traitant : un contrat conforme à l’article 28 du RGPD le lie au cabinet, et il ne réutilise pas les données pour entraîner ses modèles. La minimisation (article 5) vous demande de n’envoyer que ce qui sert à la tâche, d’où le masquage. Les vérifications avant de choisir un fournisseur sont dans [l’article sur l’IA et le RGPD](/blog/ia-et-rgpd).
+
+## Un outil branché sur vos données plutôt qu’un abonnement générique
+
+Un assistant conversationnel générique ne connaît ni vos immeubles ni le solde du lot 12 au 1er octobre. Il rédige une réponse plausible, que le gestionnaire complète à la main. Un outil branché sur votre logiciel de gestion et sur votre extranet répond avec le solde exact et le lien du document, et il garde un journal de chaque mail classé.
+
+Il vous appartient : vous changez une règle de tri sans attendre un éditeur, et l’abonnement au modèle d’IA est ouvert au nom du cabinet. L’outil se paie une fois, à un prix fixé au devis. Je fais le travail d’une agence, du cadrage à la mise en service, et vous parlez à la personne qui code. Le détail est sur la page [Automatisation et IA pour PME](/services/automatisation), et l’article sur [l’IA qui répond aux mails](/blog/ia-repondre-aux-mails) montre le mécanisme hors du métier de syndic.
+
+## Par où commencer dans votre cabinet
+
+<Steps items={[
+  "**Choisissez une boîte** : celle d’un gestionnaire en période d’AG, ou l’adresse générale du cabinet.",
+  "**Gardez deux cents mails récents** de copropriétaires : ils servent à mesurer ce que l’outil classe juste avant de lui confier quoi que ce soit.",
+  "**Listez vos catégories** et, pour chacune, la réponse que vous faites aujourd’hui et le document de l’extranet qui y répond.",
+  "**Réservez une heure en visio** avec ces mails : je vous dis lesquels auraient reçu un brouillon juste, et combien de temps de gestionnaire cela représente."
+]} />
+
+Pour cette heure, [choisissez un créneau en visio](/rdv?sujet=ia) et gardez vos deux cents mails à portée de main.
+
+## Questions fréquentes
+
+**Faut-il changer de logiciel de gestion de copropriété ?**
+Non. L’outil lit votre messagerie et les données de votre logiciel, par son export ou son interface quand elle existe. S’il manque un outil entier, comme un suivi des sinistres partagé avec le conseil syndical, je le chiffre à part avec le [logiciel métier](/services/logiciel-metier).
+
+**L’IA peut-elle tenir l’assemblée générale à distance ?**
+Non. La visioconférence et le vote par correspondance existent depuis la loi ELAN, mais la séance, le décompte et la signature du PV restent à des personnes. L’IA prépare les documents avant et après.
