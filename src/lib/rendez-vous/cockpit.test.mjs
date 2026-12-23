@@ -242,7 +242,7 @@ describe("gestion par jeton", () => {
         debut: RDV.debut,
         fin: RDV.fin,
         statut: "CONFIRME",
-      lienMeet: "https://meet.google.com/abc",
+        lienMeet: "https://meet.google.com/abc",
       },
     });
     expect(appels[0].url).toBe(`https://cockpit.test/api/rdv/gestion/${JETON}`);
