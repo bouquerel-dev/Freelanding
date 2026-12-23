@@ -229,7 +229,7 @@ describe("gestion par jeton", () => {
     expect(estJetonGestion(`${"a".repeat(42)}/`)).toBe(false);
   });
 
-  it("lit le rendez-vous sans garder nom ni lien", async () => {
+  it("lit le rendez-vous et sa visio, sans garder le nom", async () => {
     const appels = simuler([RDV]);
     const resultat = await lireGestion(JETON, ENV);
     expect(resultat).toEqual({
@@ -242,6 +242,7 @@ describe("gestion par jeton", () => {
         debut: RDV.debut,
         fin: RDV.fin,
         statut: "CONFIRME",
+        lienMeet: "https://meet.google.com/abc",
       },
     });
     expect(appels[0].url).toBe(`https://cockpit.test/api/rdv/gestion/${JETON}`);

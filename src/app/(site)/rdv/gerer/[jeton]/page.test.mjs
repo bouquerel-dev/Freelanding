@@ -103,7 +103,7 @@ describe("/rdv/gerer/[jeton]", () => {
     expect(actions.props.jeton).toBe(JETON);
   });
 
-  it("à venir : l’ajout à l’agenda, avec le lien de gestion et sans la visio", async () => {
+  it("à venir : l’ajout à l’agenda, avec le lien de gestion et la visio", async () => {
     simuler([{ ...RDV, lienMeet: "https://meet.google.com/abc-defg-hij" }]);
     const { html } = await ouvrir();
     expect(html).toContain(rendezVousContent.succes.agendaTitre);
@@ -111,8 +111,8 @@ describe("/rdv/gerer/[jeton]", () => {
     const parametres = new URL(google.replaceAll("&amp;", "&")).searchParams;
     expect(parametres.get("dates")).toBe("20300312T090000Z/20300312T094500Z");
     expect(parametres.get("details")?.includes(`/rdv/gerer/${JETON}`)).toBe(true);
-    expect(parametres.get("location")).toBeNull();
-    expect(html.includes("meet.google.com")).toBe(false);
+    expect(parametres.get("location")).toBe("https://meet.google.com/abc-defg-hij");
+    expect(parametres.get("details")).toContain("Visio : https://meet.google.com/abc-defg-hij");
     expect(html.includes('href="https://outlook.live.com/')).toBe(true);
     expect(html.includes('download="rendez-vous-eliott-bouquerel.ics"')).toBe(true);
   });

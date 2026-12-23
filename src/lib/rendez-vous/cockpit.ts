@@ -315,6 +315,7 @@ export interface RendezVousGere {
   readonly debut: string;
   readonly fin: string;
   readonly statut: StatutRendezVous;
+  readonly lienMeet: string | null;
 }
 
 function estStatut(valeur: unknown): valeur is StatutRendezVous {
@@ -352,6 +353,7 @@ export function lireRendezVousGere(charge: unknown): RendezVousGere | undefined 
     debut: new Date(o.debut).toISOString(),
     fin: new Date(o.fin).toISOString(),
     statut: o.statut,
+    lienMeet: typeof o.lienMeet === "string" && o.lienMeet.startsWith("https://") ? o.lienMeet : null,
   };
 }
 
