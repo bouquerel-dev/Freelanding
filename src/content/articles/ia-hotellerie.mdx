@@ -1,0 +1,109 @@
+En hôtellerie indépendante, l’IA prend d’abord les messages écrits qui entourent chaque séjour : la question posée avant de réserver, la confirmation, les consignes pour une arrivée tardive, la réponse à l’avis laissé après le départ. Elle lit le message dans la langue du client, vous en donne le résumé en français, prépare la réponse à partir de votre planning et de vos conditions, et vous la validez. Dans un hôtel normand de 20 chambres, ces messages accompagnent environ 2 450 séjours par an, d’après les chiffres de fréquentation de 2025.
+
+Je construis ce type d’outil et je le branche sur ce que l’hôtel utilise déjà : boîte mail, logiciel de réservation, page de réservation du site. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi une semaine de messages de votre réception : je vous dis lesquels peuvent se préparer seuls.
+
+## Combien de séjours passent par la réception d’un hôtel de 20 chambres ?
+
+En Normandie, les hôtels indépendants ont rempli 53,8 % de leurs chambres en 2025, et un client y est resté 1,6 nuit en moyenne, d’après le [bilan 2025 de la fréquentation hôtelière de l’Insee et du CRT Normandie](https://pro.normandie-tourisme.fr/app/uploads/sites/2/2026/04/la-frequentation-dans-lhotellerie-en-2025.pdf). Ces deux chiffres suffisent pour compter les arrivées d’un hôtel de 20 chambres. Le calcul suppose qu’une chambre reste occupée aussi longtemps que son client : remplacez les deux taux par les vôtres.
+
+| Hôtel indépendant de 20 chambres en Normandie | Calcul | Par an |
+| --- | --- | --- |
+| Nuits vendues | 20 chambres × 365 jours × 53,8 % | 3 927 |
+| Séjours | 3 927 nuits ÷ 1,6 nuit par séjour | environ 2 450 |
+| Arrivées par jour, en moyenne | 2 450 séjours ÷ 365 jours | 6,7 |
+| Séjours de clients étrangers | 27,9 % des séjours, part étrangère des nuitées | environ 685 |
+
+Près de sept arrivées par jour en moyenne, davantage l’été. Chaque séjour amène plusieurs échanges écrits : une question avant de réserver, une précision après la confirmation, une heure d’arrivée à caler, un avis auquel répondre. L’exemple suivant compte trois échanges par séjour à quatre minutes chacun, le temps de lire, de vérifier le planning et d’écrire. C’est une hypothèse : comptez une semaine de vos propres messages pour la remplacer.
+
+| Par semaine, hôtel de 20 chambres | À la main | Avec les réponses préparées |
+| --- | --- | --- |
+| Séjours | 47 | 47 |
+| Échanges écrits, à trois par séjour | 141 | 141 |
+| Temps par échange | 4 minutes | 1 minute de relecture |
+| Temps total | 9 h 24 | 2 h 21 |
+
+Les sept heures d’écart reviennent aux clients qui sont devant le comptoir, au lieu de se prendre le soir, quand la boîte mail s’est remplie pendant l’accueil.
+
+## Quels messages l’IA prépare-t-elle, du premier mail à l’avis ?
+
+Le séjour suit toujours le même fil, et chaque étape a ses messages. L’outil ne remplace aucun de vos logiciels : il lit votre planning de réservation, un document où vous avez écrit vos conditions (horaires de la réception, parking, animaux, lit d’appoint, petit-déjeuner), et la boîte où arrivent les messages.
+
+Avant la réservation, on vous demande si le parking est fermé, si le chien est accepté, s’il reste une chambre pour trois le 14. L’outil vérifie la disponibilité dans votre planning, reprend vos conditions et prépare une réponse qui finit sur le lien de réservation de votre site.
+
+Une fois la chambre réservée, il ajoute à la confirmation ce que le client a demandé (lit bébé, chambre au calme) et lui demande son heure d’arrivée quand elle manque.
+
+La veille de l’arrivée, il envoie les consignes propres à ce séjour : l’adresse du parking, la marche à suivre si le client arrive après la fermeture de la réception. Le code d’accès, lui, sort tel quel de votre système de réservation.
+
+Pendant le séjour, une demande de départ tardif ou de taxi vous arrive résumée en une ligne, avec la réponse prête si le planning la permet. Après le départ, il propose une réponse à chaque avis, dans votre registre, et met en tête les avis négatifs, ceux que vous traitez le jour même.
+
+<Figure src="/images/blog/corps/ia-hotellerie-1.jpg" alt="Une ligne horizontale ponctuée de cinq cercles ; au-dessus de chacun, une enveloppe grise, sauf au quatrième, vert, relié par un trait vert à une porte stylisée sous la ligne" caption="Cinq moments du séjour, cinq messages : celui de la veille de l’arrivée se prépare entièrement à partir de la réservation." />
+
+Les messages de la veille se confient en premier : toutes leurs informations existent déjà dans la réservation, et une erreur s’y voit tout de suite.
+
+## Plus d’une nuitée sur quatre vendue à un client étranger
+
+En 2025, 27,9 % des nuitées des hôtels normands ont été vendues à des clients venus de l’étranger. Les Britanniques restent en tête avec 17,8 % des nuitées étrangères, devant les Américains (16,3 %), les Belges (11,7 %), les Allemands (10,0 %) et les Italiens (7,7 %), selon le même bilan de l’Insee et du CRT Normandie.
+
+Une réception qui répond en anglais s’en sort pour une bonne part de ces messages ; le néerlandais, l’allemand ou l’italien attendent souvent qu’un collègue s’en occupe. L’outil inverse le travail : il vous montre le message traduit en français, prépare la réponse en français, et l’envoie dans la langue du client une fois que vous l’avez validée. Vous relisez toujours dans votre langue, le client lit toujours dans la sienne, et la langue retenue reste sur sa fiche pour son prochain séjour.
+
+<Figure src="/images/blog/corps/ia-hotellerie-2.jpg" alt="À gauche, quatre enveloppes de formes différentes convergent vers une fiche au centre ; une coche verte la valide, puis quatre traits repartent vers quatre enveloppes à droite" caption="Quatre langues à l’arrivée, une seule à relire : vous validez en français, chaque client reçoit sa réponse dans sa langue." />
+
+## Le parc hôtelier normand, département par département
+
+Atout France publie la liste des hôtels de tourisme classés, avec leur nombre de chambres. Je l’ai lue le 9 décembre 2026 pour les cinq départements normands, à partir des codes postaux.
+
+**Hôtels de tourisme classés en Normandie, par département** (nombre d’hôtels et de chambres, liste lue le 9 décembre 2026 ; source : [Atout France, hébergements touristiques classés](https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france), calcul Eliott Bouquerel ; tableau libre de reprise en citant cette page, licence CC BY 4.0)
+
+| Département | Hôtels classés | Chambres | Chambres par hôtel, médiane | Hôtels de 30 chambres ou moins | Part |
+| --- | --- | --- | --- | --- | --- |
+| Calvados | 221 | 9 520 | 31 | 110 | 49,8 % |
+| Eure | 53 | 1 767 | 28 | 32 | 60,4 % |
+| Manche | 100 | 3 364 | 28 | 55 | 55,0 % |
+| Orne | 39 | 1 043 | 20 | 26 | 66,7 % |
+| Seine-Maritime | 156 | 7 326 | 41 | 58 | 37,2 % |
+| Normandie | 569 | 23 020 | 31 | 281 | 49,4 % |
+
+Un hôtel classé normand sur deux compte 30 chambres ou moins, et un sur trois en compte 20 ou moins (184 sur 569). Dans l’Orne, deux sur trois ont 30 chambres ou moins. À cette taille, la même personne tient souvent l’accueil, le téléphone et la boîte mail, sans service de réservation derrière elle. Sur les 569 hôtels, 521 déclarent un site internet à Atout France : l’adresse où un client peut réserver en direct existe presque partout, il reste à répondre vite aux questions qui y arrivent.
+
+<Figure src="/images/blog/corps/ia-hotellerie-3.jpg" alt="Six barres verticales de hauteurs inégales posées sur une ligne de base ; les trois premières, à gauche, ont un contour vert et un trait vert les souligne" caption="Les hôtels normands classés par taille, de 1 à 10 chambres jusqu’à plus de 100 : les trois tranches jusqu’à 30 chambres font la moitié du parc." />
+
+## Ce que l’outil ne décide jamais seul
+
+L’outil lit vos prix et vos disponibilités dans votre logiciel de réservation ; il ne les calcule pas et ne les change pas. Un geste commercial, un remboursement, un client à reloger parce que l’hôtel est complet : ces messages vous arrivent avec un résumé et une proposition de réponse, et c’est vous qui tranchez.
+
+Pour les avis, l’outil propose une réponse et vous la publiez. Il n’écrit aucun avis, n’en supprime aucun et ne promet rien en échange d’une note.
+
+Si un assistant répond seul sur votre site ou sur votre messagerie, le client doit savoir qu’il écrit à une IA : c’est l’une des obligations de transparence du règlement européen sur l’IA, détaillées dans l’article sur [l’AI Act pour les entreprises](/blog/ai-act-entreprise). Les noms, les dates de séjour et les numéros de téléphone de vos clients restent des données personnelles : le modèle n’en reçoit que ce dont il a besoin pour répondre, comme l’explique l’article sur [l’IA et le RGPD](/blog/ia-et-rgpd).
+
+## Un assistant en abonnement ou un outil branché sur vos outils ?
+
+Les logiciels de réservation hôteliers ajoutent des réponses automatiques, et des assistants pour hôtels se vendent au mois.
+
+| Critère | Assistant en abonnement | Outil branché sur vos outils |
+| --- | --- | --- |
+| Ce qu’il lit | Ce que l’éditeur a prévu de lire | Votre planning, vos conditions, votre boîte mail |
+| Ses réponses | Des modèles de l’éditeur, à ajuster | Votre registre, vos formules, vos exceptions |
+| Plusieurs canaux (mail, site, messagerie) | Souvent un seul | Tous ceux où vos clients écrivent |
+| Validation avant envoi | Selon l’éditeur | Réglée par type de message |
+| Données | Chez l’éditeur | Chez vous, export libre |
+
+Quand votre logiciel de réservation propose des messages automatiques qui vous suffisent, commencez par eux. Quand les messages arrivent par trois canaux, que vos conditions ont des exceptions et que vous voulez relire en français ce qui part en italien, l’outil gagne à être construit à partir de chez vous. Le même principe vaut pour les mails de n’importe quelle entreprise, détaillé dans l’article sur [l’IA qui répond aux mails](/blog/ia-repondre-aux-mails).
+
+Un outil comme celui-ci, je le construis et je le branche seul, avec la rigueur d’une agence et sans ses intermédiaires. Il se paie une fois, au prix écrit sur le devis, et l’abonnement au modèle d’IA est à votre nom. Ce que couvre l’offre est sur la page [Automatisation et IA pour PME](/services/automatisation).
+
+## Par où commencer dans votre hôtel ?
+
+<Steps items={[
+  "**Gardez une semaine de messages** de la réception, toutes boîtes confondues, et classez-les : avant réservation, confirmation, arrivée, séjour, avis.",
+  "**Écrivez vos conditions sur une page** : horaires, parking, animaux, arrivée après la fermeture, petit-déjeuner. C’est elle que l’outil lira.",
+  "**Commencez par les consignes de la veille de l’arrivée**, préparées en brouillon pendant deux semaines : vous comparez avec ce que vous auriez envoyé.",
+  "**Prenons une heure en visio** sur votre semaine de messages : je vous montre lesquels un brouillon aurait trouvés seul."
+]} />
+
+## Questions fréquentes
+
+**Faut-il changer de logiciel de réservation ?**
+Non. L’outil lit le planning quand votre logiciel permet d’en sortir les données, par un export ou une connexion prévue par l’éditeur. Quand il ne le permet pas, la vérification des disponibilités reste à la main, et le reste fonctionne quand même.
+
+**Et les messages reçus par les plateformes de réservation ?**
+Quand votre logiciel de réservation les récupère, l’outil les lit au même endroit que vos mails. Sinon, cette partie reste dans l’extranet de la plateforme.
