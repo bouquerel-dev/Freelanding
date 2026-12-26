@@ -18,6 +18,10 @@
  */
 import { euros, prestation } from "./offre";
 import { CHEMIN_AUTOMATISATION, nombre, type PageTheme } from "./page-theme";
+import { departFamille, famillePrix, fourchetteHT } from "./prix";
+
+/* Les fourchettes de l'accueil (`prix.ts`), depuis le 2026-12-26. */
+const [REDIGE, TRIE, TRAITE] = famillePrix("ia").exemples.map(fourchetteHT);
 
 const LOGICIEL = prestation("logiciel");
 
@@ -216,14 +220,15 @@ export const pageAutomatisation: PageTheme = {
       },
     },
   ],
-  titreOffre: "Une automatisation IA, sur devis",
+  prix: departFamille("ia"),
+  titreOffre: "Une automatisation IA, prix au devis",
   faq: {
     eyebrow: "FAQ",
     titleLines: ["L’IA dans", "votre PME."],
     items: [
       {
         question: "Combien coûte une automatisation avec l’IA ?",
-        answer: `Le prix suit le nombre d’usages, les règles de votre métier à appliquer et le nombre d’outils à relier. Je le fixe au devis, avant de commencer. L’abonnement au modèle d’IA est à votre nom, payé directement à son éditeur.`,
+        answer: `${REDIGE} quand l’IA rédige, ${TRIE} quand elle lit et trie, ${TRAITE} quand elle traite une demande entière. Les règles de votre métier et les outils à relier décident du reste. Je fixe le montant au devis, avant de commencer. L’abonnement au modèle d’IA est à votre nom, payé directement à son éditeur.`,
       },
       {
         question: "Faut-il changer nos logiciels ?",

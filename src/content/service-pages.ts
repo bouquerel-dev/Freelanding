@@ -102,8 +102,8 @@ export const contenuParPrestation: Partial<Record<PrestationId, ContenuPrestatio
 
 /**
  * LE PRIX AFFICHÉ D'UNE PRESTATION : « À partir de 3 000 € HT » quand elle
- * porte un plancher (le site), `sansPrix` sinon (le logiciel) : « Sur devis »
- * dans l'offre, « Prix sur devis » dans le chapô du héros.
+ * porte un plancher (le site, et le logiciel depuis le 2026-12-26), `sansPrix`
+ * sinon.
  */
 export function prixAffiche(
   p: Prestation,

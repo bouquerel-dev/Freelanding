@@ -9,22 +9,16 @@
  * site seulement : l'intégration IA et le CTO à temps partagé restent des
  * pages redirigées (`next.config.ts`).
  *
- * UN SEUL PRIX DE PROJET SUR LE SITE : « à partir de 3 000 € HT » pour la
- * création d'un site, décidé par Eliott le 2026-12-09, et les formules au mois
- * qui le suivent (vault, `offre-grille-prix.md`, section « ENTRÉES ET
- * RÉCURRENT », et `offre-site-acquisition-locale.md`). Ils ne s'affichent que
- * sur `/services/creation-site-internet`. Le logiciel métier reste « sur
- * devis » : ses mots du 2026-11-01, « ça dépend de chaque projet […] les prix
- * c'est uniquement sur devis », valent toujours pour lui, et
- * `offre.test.mjs` refuse un prix sur le logiciel, sur l'accueil et partout
- * ailleurs que sur la page du site.
+ * LES PRIX DE PROJET SE PUBLIENT DEPUIS LE 2026-12-26 (Eliott : « Oui, tout ») :
+ * une fourchette par exemple, dans `prix.ts`, pour une page, un site, un outil,
+ * une IA et un logiciel. Ce fichier garde le prix de départ d'un site
+ * (« à partir de 3 000 € HT », 2026-12-09) et les formules au mois qui le
+ * suivent (vault, `offre-grille-prix.md` et `offre-site-acquisition-locale.md`).
  *
  * CE QUI A DISPARU AVEC LES PALIERS, LE 2026-10-05, ET NE REVIENT PAS :
  *  - les noms de forfait et leurs prix fermes. Le prix ferme existe toujours :
  *    c'est celui du DEVIS signé, il ne bouge plus ;
- *  - le délai affiché. La date se fixe au devis ;
- *  - la fourchette. Une borne publiée devient un prix que le visiteur s'attend
- *    à payer. Le site n'a qu'un prix de départ, jamais de borne haute.
+ *  - le délai affiché. La date se fixe au devis.
  *
  * CE QUI LES REMPLACE : ce qui est compris (`inclus`) et ce qui fait varier le
  * prix (`faitMonter`). Règle d'Eliott du 2026-09-01, toujours en vigueur : une
@@ -58,8 +52,7 @@ export interface Prestation extends Offre {
   readonly resume: string;
   /**
    * Prix de départ HT, en euros, affiché « à partir de » sur la page de la
-   * prestation et nulle part ailleurs. ABSENT pour une prestation sur devis :
-   * le logiciel métier n'en porte pas.
+   * prestation. Les fourchettes par exemple vivent dans `prix.ts`.
    */
   readonly plancher?: number;
 }
@@ -91,10 +84,17 @@ export const PRIX_AU_DEVIS =
   "Le prix dépend du projet : je le fixe au devis, avant de commencer, et il ne bouge plus.";
 
 /**
- * Prix de départ d'un site, en euros HT : « à partir de 3 000 € HT », décision
- * d'Eliott du 2026-12-09. Le devis ne descend jamais dessous.
+ * Prix de départ d'un site de plusieurs pages, en euros HT : « à partir de
+ * 3 000 € HT », décision d'Eliott du 2026-12-09. Une page seule a sa propre
+ * fourchette, plus basse, dans `prix.ts`.
  */
 export const PLANCHER_SITE = 3000;
+
+/**
+ * Prix de départ d'un logiciel qui relie 2 ou 3 étapes, en euros HT : le bas du
+ * premier exemple de logiciel de `prix.ts`, décision d'Eliott du 2026-12-26.
+ */
+export const PLANCHER_LOGICIEL = 4000;
 
 /*
  * VOUVOIEMENT depuis le 2026-10-15, décision d'Eliott. Eliott dit « je » : il
@@ -105,6 +105,7 @@ export const prestations: readonly Prestation[] = [
     id: "logiciel",
     nom: "Logiciel métier",
     slug: "logiciel-metier",
+    plancher: PLANCHER_LOGICIEL,
     resume:
       "Le logiciel fait pour votre métier : la contrainte qui vous bloque disparaît, et votre équipe reprend le temps qu’elle y perdait. L’IA fait le sale boulot, le recopiage, les factures, les relances, et les humains reviennent à ce qui les rend indispensables.",
     inclus: [
@@ -160,7 +161,7 @@ export const prestations: readonly Prestation[] = [
       "Le nom de domaine à votre nom, le code dans votre dépôt",
     ],
     faitMonter: [
-      "Le nombre de pages, d’une page longue à un site complet",
+      "Le nombre de pages",
       "Une page par service ou par ville quand votre clientèle est locale",
       "Un module de prise de rendez-vous, ou une demande de devis guidée",
       "Une boutique courte, avec paiement en ligne",

@@ -26,11 +26,16 @@ import {
   pagesSecteur,
   type SectionSecteur,
 } from "./pages-secteur";
+import { famillePrix, fourchetteHT, MAINTENANCE_LOGICIEL } from "./prix";
 import { lienRendezVous } from "./rendez-vous";
 
 const LOGICIEL = prestation("logiciel");
 const CHEMIN_PILIER = `/services/${LOGICIEL.slug}`;
 const AGENCE = repereAgenceLogiciel;
+
+/* Les mêmes fourchettes que l'accueil (`prix.ts`), depuis le 2026-12-26. */
+const [PETIT_OUTIL, TACHE_ENTIERE, OUTIL_EQUIPE] = famillePrix("outil").exemples.map(fourchetteHT);
+const [TROIS_ETAPES, CINQ_ETAPES, ENTREPRISE] = famillePrix("logiciel").exemples.map(fourchetteHT);
 
 /*
  * HYPOTHÈSES DE LA COMPARAISON : 20 utilisateurs, un abonnement à 40 € HT par
@@ -94,7 +99,7 @@ export const pagePrixLogiciel: PagePrix = {
   h1: "Prix d’un logiciel sur mesure",
   /* RÉPONSE DIRECTE EN TÊTE (carte SEO du 2026-10-15) : ce dont dépend le prix,
      puis le repère d'agence sourcé. */
-  resume: `Le prix d’un logiciel sur mesure, pour une PME, dépend des modules, des outils à relier et de votre historique, jamais du nombre d’utilisateurs. Je le fixe au devis, avant de commencer, et il ne bouge plus. En agence, ${AGENCE.source.nom} relève un premier outil entre ${euros(AGENCE.premierOutilMin)} et ${euros(AGENCE.premierOutilMax)} (${AGENCE.source.releve}).`,
+  resume: `Un logiciel qui relie 2 ou 3 étapes de votre travail coûte ${TROIS_ETAPES}, ${CINQ_ETAPES} pour 4 ou 5 étapes. Un outil pour une seule tâche coûte ${TACHE_ENTIERE}. Je fixe le montant exact au devis, avant de commencer, et il ne bouge plus. En agence, ${AGENCE.source.nom} relève un premier outil entre ${euros(AGENCE.premierOutilMin)} et ${euros(AGENCE.premierOutilMax)} (${AGENCE.source.releve}).`,
   marcheFilAriane: "Prix",
   libelleLien: "prix d’un logiciel sur mesure",
   noteLlms:
@@ -117,17 +122,17 @@ export const pagePrixLogiciel: PagePrix = {
       },
       points: [
         {
-          titre: "1 module, 1 raccordement",
+          titre: `Une tâche · ${TACHE_ENTIERE}`,
           corps:
-            "Le point de départ. Exemples : l’état des lieux photo d’un loueur, l’import des ordres d’un chargeur, le pointage mobile d’une entreprise du BTP.",
+            `Un petit outil démarre plus bas, de ${PETIT_OUTIL}, et un outil pour toute une équipe coûte ${OUTIL_EQUIPE}. Exemples : l’état des lieux photo d’un loueur, l’import des ordres d’un chargeur, le pointage mobile d’une entreprise du BTP.`,
         },
         {
-          titre: "Plusieurs modules",
+          titre: `2 à 5 étapes · ${TROIS_ETAPES}, puis ${CINQ_ETAPES}`,
           corps:
             "Plusieurs modules et raccordements, un compte par personne et la reprise de votre historique. Exemple : tarifs clients, commandes et stock chez un négociant.",
         },
         {
-          titre: "Plusieurs systèmes",
+          titre: `Toute l’entreprise · ${ENTREPRISE}`,
           corps:
             "Autant de modules que votre activité en demande, et des systèmes qui échangent dans les 2 sens. Le montant se fixe au devis, après un cadrage.",
         },
@@ -295,7 +300,7 @@ export const pagePrixLogiciel: PagePrix = {
       {
         question: "Combien coûte un logiciel sur mesure ?",
         answer:
-          "Le prix suit le nombre de modules, les outils à relier, la reprise de votre historique et les cas particuliers de votre métier. Je le fixe au devis, après un premier échange, et le montant signé ne change plus.",
+          `${TROIS_ETAPES} pour 2 ou 3 étapes reliées, ${CINQ_ETAPES} pour 4 ou 5, ${ENTREPRISE} pour toute l’entreprise. Je fixe le montant au devis, après un premier échange, et il ne change plus.`,
       },
       {
         question: "Et si le projet vous prend plus de temps que prévu ?",
@@ -305,7 +310,7 @@ export const pagePrixLogiciel: PagePrix = {
       {
         question: "Combien coûte la maintenance d’un logiciel sur mesure ?",
         answer:
-          "Le suivi mensuel se chiffre au devis, avec le projet. Il couvre les mises à jour, les sauvegardes vérifiées et les corrections. Il reste facultatif : le logiciel livré fonctionne sans lui. L’hébergement, lui, est à votre nom et se paie directement à l’hébergeur, selon la charge.",
+          `Le suivi mensuel démarre à ${euros(MAINTENANCE_LOGICIEL)} HT et se fixe au devis, avec le projet. Il couvre les mises à jour, les sauvegardes vérifiées et les corrections. Il reste facultatif : le logiciel livré fonctionne sans lui. L’hébergement, lui, est à votre nom et se paie directement à l’hébergeur, selon la charge.`,
       },
       {
         question: "Le prix dépend-il du nombre d’utilisateurs ?",

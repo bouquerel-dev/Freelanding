@@ -226,10 +226,9 @@ export const RECOMMENDED_FUNNELS: readonly FunnelDefinition[] = [
   },
   {
     id: "prix",
-    label: "Accueil → ouverture d'une prestation → prix → CTA → envoi",
+    label: "Accueil → prix → CTA → envoi",
     steps: [
       ANALYTICS_EVENTS.homeViewed,
-      ANALYTICS_EVENTS.serviceExpanded,
       ANALYTICS_EVENTS.pricingViewed,
       ANALYTICS_EVENTS.ctaClicked,
       ANALYTICS_EVENTS.formSubmitted,

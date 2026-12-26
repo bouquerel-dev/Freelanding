@@ -7,6 +7,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { LogicielSection } from "@/components/sections/LogicielSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { PrixSection } from "@/components/sections/PrixSection";
 import { SchemaSection } from "@/components/sections/SchemaSection";
 import { schemaAccueil } from "@/content/schema";
 import { AplatChiffres } from "@/components/sections/fin/AplatChiffres";
@@ -44,6 +45,7 @@ export async function HomePage() {
        `logoBand` remis dans l'ordre les afficherait deux fois. */
     hero: <HeroSection hero={home.hero} />,
     schema: <SchemaSection schema={schemaAccueil} />,
+    prix: <PrixSection />,
     about: <MoiSection about={home.about} />,
     works: <WorksSection works={works} />,
     whyUs: <WhyUsSection whyUs={home.whyUs} />,

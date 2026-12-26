@@ -184,10 +184,9 @@ describe("ServicePage du site internet", async () => {
     for (const lien of liens) expect(lien).toBe("/rdv?sujet=site");
   });
 
-  it("laisse le logiciel sur devis, sans aucune section ni aucun prix du site", () => {
-    expect(mainLogiciel).toContain(servicePageLabels.chapoPrix);
-    expect(mainLogiciel).toContain(servicePageLabels.prixOffre);
-    expect(mainLogiciel).not.toMatch(/€ HT/u);
+  it("donne au logiciel son prix de départ, sans aucune section ni formule du site", () => {
+    expect(mainLogiciel).toContain(prixAffiche(prestation("logiciel")));
+    expect(mainLogiciel).not.toContain(servicePageLabels.chapoPrix);
     expect(mainLogiciel).not.toContain('data-section="secteur-objectif"');
     for (const a of accompagnementsSite) expect(mainLogiciel).not.toContain(prixMensuel(a));
     const liens = [...mainLogiciel.matchAll(/href="(\/rdv[^"]*)"/g)].map((m) => m[1]);

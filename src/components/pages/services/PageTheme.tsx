@@ -7,6 +7,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { Reveal } from "@/components/motion/Reveal";
 import { GradientWaveBackdrop } from "@/components/effects/GradientWaveBackdrop";
 import { Grain } from "@/components/effects/Grain";
+import { prestation } from "@/content/offre";
 import {
   FilAriane,
   OffreDetail,
@@ -22,7 +23,7 @@ import type {
   PageTheme as ContenuPageTheme,
 } from "@/content/page-theme";
 import { RDV_PAR_PRESTATION } from "@/content/rendez-vous";
-import { servicePageLabels } from "@/content/service-pages";
+import { prixAffiche, servicePageLabels } from "@/content/service-pages";
 import type { SiteConfig } from "@/lib/content/types";
 import { lienRendezVous } from "@/content/rendez-vous";
 
@@ -298,6 +299,7 @@ export function PageTheme({
   /** Liens vers les pages voisines, entre l'offre et la FAQ. */
   maillage?: ReactNode;
 }) {
+  const prix = page.prix ?? prixAffiche(prestation(page.prestation));
   return (
     <>
       <SvgSprite />
@@ -341,7 +343,7 @@ export function PageTheme({
               {page.resume}
             </p>
             <p className="text-[12px] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-white/50 tablet:col-start-2 tablet:row-start-3 tablet:pl-[30px] desktop:pl-[40px]">
-              {servicePageLabels.chapoPrix}
+              {prix}
             </p>
           </div>
         </section>
@@ -369,7 +371,7 @@ export function PageTheme({
                 {page.reassurance ?? servicePageLabels.reassurance}
               </p>
             </div>
-            <OffreDetail offre={page.offre} href={lienRendezVous("logiciel")} />
+            <OffreDetail offre={page.offre} href={lienRendezVous("logiciel")} prix={prix} />
           </div>
         </section>
 

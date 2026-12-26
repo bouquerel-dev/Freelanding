@@ -723,3 +723,14 @@ Demande d'Eliott : fin de page moins linéaire, plus schématique, fonds variés
 | Copy : pas de chiffre qu'on pourrait reprocher (Eliott) | « 1 projet à la fois », « 24 h » et « −92 % Würth » sortent ; plus aucun délai chiffré au pied de page ni sur la page contact | `fin-accueil.test.mjs`, « aucun délai de réponse chiffré » |
 | Un chiffre public cite sa source (taste-skill, copy.md) | ×3 demandes (Portent 2022) et +34 % (Stanford et MIT, NBER 2023), source en petit sous le libellé ; « 100 % de clarté » reste un engagement, sans source | captures `stats3b-desk.png`, `stats3b-mob.png` |
 | Un dessin par chiffre, joué au défilement (emil-design-eng) | barres de chargement 1 s / 5 s, six feuilles qui se rangent en tableau, barre IA qui gagne 34 % ; état final sans JavaScript et en mouvement réduit | `fin-mouvement.dom.test.mjs` |
+
+# Prix par exemple sur l'accueil, 2026-12-26
+
+Décision d'Eliott (« Oui, tout ») : une fourchette par exemple pour une page, un site, un outil, une IA et un logiciel. Source unique : `src/content/prix.ts`.
+
+| Guide | Ce qui a été décidé |
+|---|---|
+| design · librairie d'abord | Aucune pièce neuve : `TitreDemi`, `EtiquetteDemi`, `BoutonAppel` et le sélecteur du schéma de l'accueil, retourné sur papier |
+| impeccable · layout | Section posée juste après « Ce que je construis ». Fond papier d'un bloc : `Ouverture` rogne le texte sombre des bords pendant le défilement |
+
+Retiré : l'accès à l'outil `/estimation` (redirigé vers `/#prix` en 307). Son code reste en place.

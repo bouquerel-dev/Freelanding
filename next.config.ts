@@ -113,7 +113,11 @@ const nextConfig: NextConfig = {
       { source: "/rdv/point-d-etape", destination: "/rdv/client?sujet=point-d-etape", statusCode: 307 },
       { source: "/agent", destination: "/", statusCode: 301 },
       /* Simulateur de prix, retiré le 2026-10-05. */
-      { source: "/simulateur-prix", destination: "/#services", statusCode: 301 },
+      { source: "/simulateur-prix", destination: "/#prix", statusCode: 301 },
+      /* Outil de chiffrage, retiré le 2026-12-26 : il annonçait trop cher six fois
+         sur dix. Les prix par exemple de l'accueil le remplacent. Temporaire
+         (307) : l'outil peut revenir recalé. */
+      { source: "/estimation", destination: "/#prix", statusCode: 307 },
       /* Ancien site : les études de cas, dans les deux langues d'URL.
          Elles visent la destination FINALE, pas `/work/kpsull` : enchaîner
          deux 301 dilue le signal transféré et rallonge le trajet du visiteur. */

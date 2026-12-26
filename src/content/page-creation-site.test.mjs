@@ -82,10 +82,11 @@ describe("la page du site internet", () => {
 });
 
 describe("le prix affiché d'une prestation", () => {
-  test("le site part de 3 000 € HT, le logiciel reste sur devis", () => {
+  test("le site part de 3 000 € HT, une prestation sans plancher est sur devis", () => {
     expect(prixAffiche(SITE)).toBe("À partir de 3 000 € HT");
-    expect(prixAffiche(prestation("logiciel"))).toBe(servicePageLabels.prixOffre);
-    expect(prixAffiche(prestation("logiciel"), servicePageLabels.chapoPrix)).toBe("Prix sur devis");
+    const sansPlancher = { ...SITE, plancher: undefined };
+    expect(prixAffiche(sansPlancher)).toBe(servicePageLabels.prixOffre);
+    expect(prixAffiche(sansPlancher, servicePageLabels.chapoPrix)).toBe("Prix sur devis");
     expect(prixAffiche(SITE, servicePageLabels.chapoPrix)).toBe(prixAffiche(SITE));
   });
 
