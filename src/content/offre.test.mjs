@@ -17,6 +17,7 @@ import {
   repereAgenceLogiciel,
   SUR_DEVIS,
 } from "./offre.ts";
+import { famillePrix, famillesPrix, fourchetteHT, prixEnUnePhrase, sectionPrix } from "./prix.ts";
 import { services } from "./services.ts";
 import { lienDevis } from "./tarifs.ts";
 import { contentRoutes as routesTarifs } from "./routes.ts";
@@ -38,12 +39,15 @@ const OFFRES = [...prestations];
 const OFFRES_ACCORDEON = OFFRES.filter((p) => services.some((s) => s.title === p.nom));
 
 /**
- * AUCUN PRIX D'ELIOTT SUR LE LOGICIEL, décision du 2026-11-01 : « les prix c'est
- * uniquement sur devis ». Une seule exception depuis le 2026-12-09 : le site,
- * « à partir de 3 000 € HT », et ses formules au mois, sur sa seule page.
+ * LES PRIX VIENNENT DE DEUX MODULES, depuis le 2026-12-26 (Eliott : « Oui,
+ * tout ») : `prix.ts` pour les fourchettes par exemple, `offre.ts` pour le prix
+ * de départ du site et ses formules au mois. Aucun autre fichier n'en écrit.
  *
  * Les paliers à prix ferme du 2026-09-23 sont supprimés depuis le 2026-10-05.
  */
+
+/** Le prix de départ de l'accordéon : le premier exemple de logiciel. */
+const DEPART_LOGICIEL = aPartirDeHT(famillePrix("logiciel").exemples[0].bas);
 
 /** Les noms des neuf paliers supprimés le 2026-10-05. */
 const PALIERS_SUPPRIMES = [
@@ -59,7 +63,7 @@ const PALIERS_SUPPRIMES = [
   "L’Automatisation",
 ];
 
-describe("seul le site porte un montant", () => {
+describe("l'offre porte le prix de départ du site", () => {
   test("deux prestations, le logiciel métier et le site, aux slugs uniques", () => {
     // Une seule offre du 2026-10-31 au 2026-12-09, puis le site revient
     // (décision d'Eliott). L'intégration IA et le CTO n'existent toujours pas.
@@ -71,10 +75,10 @@ describe("seul le site porte un montant", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  test("le logiciel reste sur devis, le site part de 3 000 € HT", () => {
-    // Décision d'Eliott du 2026-11-01 pour le logiciel, du 2026-12-09 pour le site.
-    expect("plancher" in prestation("logiciel")).toBe(false);
-    expect(prixDEntree(prestation("logiciel"))).toBeUndefined();
+  test("le logiciel part de 4 000 € HT, le site de 3 000 € HT", () => {
+    // Décisions d'Eliott du 2026-12-26 pour le logiciel, du 2026-12-09 pour le site.
+    expect(prixDEntree(prestation("logiciel"))).toBe(DEPART_LOGICIEL);
+    expect(prixDEntree({ ...prestation("site"), plancher: undefined })).toBeUndefined();
     expect(PLANCHER_SITE).toBe(3000);
     expect(prestation("site").plancher).toBe(PLANCHER_SITE);
     expect(prixDEntree(prestation("site"))).toBe("à partir de 3\u00A0000\u00A0€\u00A0HT");
@@ -260,11 +264,11 @@ describe("aucun nom de palier ne reste dans src/", () => {
   });
 });
 
-describe("le site dit « sur devis » partout où il parle de prix, hors la page du site", () => {
-  test("l'accordéon porte le logiciel « sur devis », et pas le site", () => {
+describe("le site dit partout les mêmes prix, et que le devis les fixe", () => {
+  test("l'accordéon porte le logiciel à son prix de départ, et pas le site", () => {
     expect(OFFRES_ACCORDEON.map((p) => p.id)).toEqual(["logiciel"]);
     for (const p of OFFRES_ACCORDEON) {
-      expect(services.find((s) => s.title === p.nom).price).toBe(SUR_DEVIS);
+      expect(services.find((s) => s.title === p.nom).price).toBe(DEPART_LOGICIEL);
     }
     // Le prix du site ne se lit que sur sa page : l'accordéon ne le porte pas.
     expect(services.some((s) => s.title === prestation("site").nom)).toBe(false);
@@ -330,18 +334,17 @@ describe("le site dit « sur devis » partout où il parle de prix, hors la page
     expect([...IDS_RENDEZ_VOUS]).toEqual(["logiciel", "site", "ia", "decouverte", "point-rapide", "demonstration", "proposition", "point-d-etape"]);
   });
 
-  test("aucun préfixe de prix ne revient dans le libellé ni dans la donnée", () => {
+  test("le libellé ne double pas le préfixe du prix", () => {
     expect(uiLabels.services.priceLabel).not.toMatch(/(à partir de|dès|from)\s*$/i);
     for (const s of services) {
-      // Sans montant depuis le 2026-11-01 : le libellé « Prix : » précède
-      // « sur devis », et aucun préfixe de prix ne doit revenir.
-      expect(s.price, `« ${s.title} » doit dire « sur devis »`).toBe(SUR_DEVIS);
-      expect(s.price).not.toMatch(/\d|à partir de|dès/iu);
+      // Le libellé « Prix : » précède « à partir de 4 000 € HT ».
+      expect(s.price.match(/à partir de/giu), s.title).toHaveLength(1);
     }
   });
 
-  test("la réponse prix de la FAQ dit que le prix se fixe au devis", () => {
+  test("la réponse prix de la FAQ donne les étendues et dit que le devis fixe le prix", () => {
     const reponse = faqItems.find((f) => /Combien coûte un projet/u.test(f.question))?.answer;
+    expect(reponse).toContain(prixEnUnePhrase());
     expect(reponse).toContain(PRIX_AU_DEVIS);
   });
 
@@ -371,7 +374,7 @@ describe("le site dit « sur devis » partout où il parle de prix, hors la page
     expect(
       trouves,
       `un montant en euros est écrit à la main dans faq.ts : ${trouves.join(", ")}. ` +
-        "Aucun prix d'Eliott ne se publie, et un repère de marché vient d'`offre.ts`.",
+        "Un prix d'Eliott vient de `prix.ts`, un repère de marché d'`offre.ts`.",
     ).toEqual([]);
   });
 
@@ -449,9 +452,7 @@ describe("le site dit « sur devis » partout où il parle de prix, hors la page
     }
   });
 
-  test("aucune fourchette ni « et plus » ne reste dans l'offre publiée", () => {
-    // La fourchette « de X à Y et plus » a quitté le site le 2026-10-05. Une
-    // borne haute publiée devenait le prix attendu par le visiteur.
+  test("aucun « et plus » ni forfait ne reste dans l'offre publiée", () => {
     for (const p of OFFRES_ACCORDEON) {
       const presta = services.find((s) => s.title === p.nom);
       expect(presta.price).not.toMatch(/ et plus$/u);
@@ -529,13 +530,14 @@ describe("l'accordéon porte le logiciel seul", () => {
     }
   });
 
-  test("le prix de l'accordéon se lit « sur devis », sans période", () => {
-    expect(services[0].price).toBe(SUR_DEVIS);
+  test("le prix de l'accordéon est celui du premier exemple de logiciel, sans période", () => {
+    expect(services[0].price).toBe(DEPART_LOGICIEL);
   });
 });
 
 /**
- * LA GARDE DE LA DÉCISION DU 2026-11-01. Elle parcourt tout `src/content`, ts,
+ * AUCUN PRIX D'ELIOTT ÉCRIT À LA MAIN : seul `prix.ts` porte ses fourchettes
+ * (décision du 2026-12-26, qui remplace celle du 2026-11-01). La garde parcourt tout `src/content`, ts,
  * json et mdx, commentaires des ts retirés, et refuse phrase par phrase le retour
  * d'un prix d'Eliott : son ancien plancher et ses formes, le minimum et le taux
  * du suivi. Une phrase qui cite un repère d'agence reste permise : La Fabrique
@@ -545,11 +547,11 @@ describe("l'accordéon porte le logiciel seul", () => {
  *
  * `legal.ts` en sort : les CGV ne se réécrivent pas ici.
  */
-describe("aucun prix d'Eliott dans src/content", () => {
+describe("aucun prix d'Eliott écrit hors de prix.ts et d'offre.ts", () => {
   const racine = fileURLToPath(new URL("./", import.meta.url));
   const fichiers = readdirSync(racine, { recursive: true })
     .map(String)
-    .filter((f) => /\.(ts|json|mdx)$/u.test(f) && f !== "legal.ts");
+    .filter((f) => /\.(ts|json|mdx)$/u.test(f) && f !== "legal.ts" && f !== "prix.ts");
 
   const PLANCHER = /(?<!\d)(?<!\d[\s\u00A0\u202F])6[\s\u00A0\u202F]?000(?:[\s\u00A0\u202F]?(?:€|euros))?(?!\d)/u;
   const SUIVI = /(?<![\d])125[\s\u00A0\u202F]?€|(?<![\d,])18[\s\u00A0\u202F]?%\s+du prix/u;
@@ -595,25 +597,30 @@ describe("aucun prix d'Eliott dans src/content", () => {
     expect(prixEliott("Comptez 6 000 € pour votre logiciel, suivi à 125 € par mois.")).toBe(true);
   });
 
-  test("le texte rendu ne les porte pas non plus", () => {
+  test("le texte rendu ne porte que des montants connus", () => {
+    const connus = new Set([
+      ...famillesPrix.flatMap((f) => f.exemples.flatMap((e) => [e.bas, e.haut])),
+      repereAgenceLogiciel.premierOutilMin,
+      repereAgenceLogiciel.premierOutilMax,
+    ].filter((m) => m !== undefined).map(euros));
     const rendu = JSON.stringify([faqItems, services, homeContent]);
-    expect(rendu).not.toMatch(/\b6[\s\u00A0\u202F]000[\s\u00A0\u202F]€|125[\s\u00A0\u202F]€/u);
+    const montants = rendu.match(/\d[\d\u00A0\u202F]*€/gu) ?? [];
+    expect(montants.length).toBeGreaterThan(0);
+    for (const m of montants) expect([...connus], m).toContain(m);
   });
 });
 
 /**
- * LE PRIX DU SITE NE SORT PAS DE SA PAGE (décision d'Eliott du 2026-12-09).
- *
- * « À partir de 3 000 € HT » et les formules au mois se lisent sur
- * `/services/creation-site-internet`, et nulle part ailleurs : ni sur
- * l'accueil, ni dans la FAQ commune, ni dans l'accordéon, ni sur le logiciel.
- * La garde lit le code : seuls les modules qui composent cette page ont le
- * droit de toucher aux montants d'`offre.ts`.
+ * QUI LIT LES MONTANTS D'`offre.ts` EST NOMMÉ ICI. Les formules au mois
+ * (référencement, Google Ads, croissance) restent sur la page du site ; la
+ * maintenance se dit aussi sous les prix par exemple (`prix.ts`, 2026-12-26).
  */
-describe("le prix du site ne sort pas de sa page", () => {
+describe("les montants d'offre.ts ont des lecteurs connus", () => {
   const racine = fileURLToPath(new URL("../", import.meta.url));
   const AUTORISES = [
     join("content", "offre.ts"),
+    join("content", "prix.ts"),
+    join("content", "services.ts"),
     join("content", "page-creation-site.ts"),
     join("content", "service-pages.ts"),
     join("components", "pages", "services", "ServicePage.tsx"),
@@ -626,7 +633,7 @@ describe("le prix du site ne sort pas de sa page", () => {
     .map(String)
     .filter((f) => /\.(ts|tsx)$/u.test(f));
 
-  test("seuls les modules de la page du site lisent ses montants", () => {
+  test("seuls les modules nommés les lisent", () => {
     const lecteurs = fichiers.filter((f) => {
       const source = readFileSync(join(racine, f), "utf8")
         .replace(/\/\*[\s\S]*?\*\//g, " ")
@@ -637,10 +644,50 @@ describe("le prix du site ne sort pas de sa page", () => {
     for (const f of lecteurs) expect(AUTORISES, `${f} lit un prix du site`).toContain(f);
   });
 
-  test("ni l'accueil, ni la FAQ commune, ni l'accordéon, ni le logiciel ne le portent", () => {
+  test("les formules au mois ne sortent pas de la page du site", () => {
     const rendu = JSON.stringify([faqItems, services, homeContent, prestation("logiciel")]);
-    const montants = [euros(PLANCHER_SITE), ...accompagnementsSite.map((a) => prixMensuel(a))];
+    const montants = accompagnementsSite.map((a) => prixMensuel(a));
     for (const montant of montants) expect(rendu).not.toContain(montant);
-    expect(rendu).not.toMatch(/à partir de \d/iu);
+  });
+});
+
+/** LES PRIX PAR EXEMPLE (2026-12-26) : cinq familles, des fourchettes qui se suivent. */
+describe("les prix par exemple", () => {
+  test("cinq familles, deux ou trois exemples, du moins cher au plus cher", () => {
+    expect(famillesPrix.map((f) => f.id)).toEqual(["page", "site", "outil", "ia", "logiciel"]);
+    for (const f of famillesPrix) {
+      expect(f.exemples.length).toBeGreaterThanOrEqual(2);
+      expect(f.exemples.length).toBeLessThanOrEqual(3);
+      const bas = f.exemples.map((e) => e.bas);
+      expect(bas).toEqual([...bas].sort((a, b) => a - b));
+      for (const e of f.exemples) if (e.haut !== undefined) expect(e.haut).toBeGreaterThan(e.bas);
+    }
+  });
+
+  test("les montants décidés par Eliott, et le site part de son plancher", () => {
+    expect(famillesPrix.map((f) => f.exemples.map((e) => [e.bas, e.haut ?? null]))).toEqual([
+      [[1500, 2500], [2500, 5000]],
+      [[3000, 6000], [6000, 10000]],
+      [[1500, 3000], [2500, 7000], [7000, 11000]],
+      [[1500, 3500], [3500, 7500], [8000, 12000]],
+      [[4000, 7000], [7000, 14000], [15000, null]],
+    ]);
+    expect(famillePrix("site").exemples[0].bas).toBe(PLANCHER_SITE);
+    expect(() => famillePrix("inexistante")).toThrow();
+  });
+
+  test("une fourchette s'écrit avec ses insécables, sans borne haute elle dit « à partir de »", () => {
+    expect(fourchetteHT({ bas: 3000, haut: 6000 })).toBe("3\u00A0000 à 6\u00A0000\u00A0€\u00A0HT");
+    expect(fourchetteHT({ bas: 15000 })).toBe(aPartirDeHT(15000));
+  });
+
+  test("chaque lien mène à une page servie, et l'accueil porte l'ancre", () => {
+    const chemins = contentRoutes.map((r) => r.pathname);
+    for (const f of famillesPrix) {
+      expect(chemins, f.detail.href).toContain(f.detail.href);
+      expect(IDS_RENDEZ_VOUS).toContain(new URL(f.rendezVous, "https://exemple.fr").searchParams.get(PARAM_SUJET));
+    }
+    expect(sectionPrix.ancre).toBe("prix");
+    expect(homeContent.sectionOrder).toContain("prix");
   });
 });

@@ -1,4 +1,5 @@
 import { euros, PRIX_AU_DEVIS, repereAgenceLogiciel } from "@/content/offre";
+import { prixEnUnePhrase } from "@/content/prix";
 import type { FaqItem } from "@/lib/content/types";
 
 /**
@@ -75,8 +76,7 @@ export const faqItems: FaqItem[] = [
   /*
    * LES TROIS MÉTIERS D'ELIOTT, entrés le 2026-11-27 (demande d'Eliott : la
    * FAQ doit dire ce qu'il fait aujourd'hui, sites, logiciels métier et
-   * intégration d'IA, plus seulement le logiciel). Aucun prix d'Eliott : tout
-   * est sur devis depuis le 2026-11-12.
+   * intégration d'IA, plus seulement le logiciel).
    */
   {
     question: "Qu’est-ce que vous construisez, concrètement ?",
@@ -85,14 +85,14 @@ export const faqItems: FaqItem[] = [
   },
   {
     question: "Combien coûte un projet, et comment c’est facturé ?",
-    /* Aucun prix d'Eliott depuis le 2026-11-01 : il se fixe au devis. L'échéancier se dit sans ses
+    /* Les fourchettes viennent de `prix.ts` depuis le 2026-12-26. L'échéancier se dit sans ses
        pourcentages depuis le 2026-10-26, décision d'Eliott : un paiement en
        trois fois affiché devient la norme attendue, alors qu'Eliott le propose
        lui-même au devis. Les CGV gardent le défaut.
 
        LE REPÈRE D'AGENCE vient lui aussi d'`offre.ts`, avec sa source et sa
        date. */
-    answer: `${PRIX_AU_DEVIS} Il suit ce qu’il faut construire : les pages ou les écrans, les outils à relier, la reprise de vos données. En agence, un premier outil logiciel se facture ${euros(repereAgenceLogiciel.premierOutilMin)} à ${euros(repereAgenceLogiciel.premierOutilMax)} selon ${repereAgenceLogiciel.source.nom} (${repereAgenceLogiciel.source.releve}). Je conçois et je code moi-même, sans chef de projet ni structure à payer. Vous réglez le montant selon un échéancier écrit au devis et étalé jusqu’à la livraison : vous ne payez jamais tout d’avance.`,
+    answer: `${prixEnUnePhrase()} ${PRIX_AU_DEVIS} Il suit les pages ou les écrans à construire, les outils à relier et la reprise de vos données. En agence, un premier outil logiciel se facture ${euros(repereAgenceLogiciel.premierOutilMin)} à ${euros(repereAgenceLogiciel.premierOutilMax)} selon ${repereAgenceLogiciel.source.nom} (${repereAgenceLogiciel.source.releve}). Je conçois et je code moi-même, sans chef de projet ni structure à payer. Vous réglez le montant selon un échéancier écrit au devis et étalé jusqu’à la livraison : vous ne payez jamais tout d’avance.`,
   },
   {
     question: "L’IA, je ne vois pas ce qu’elle ferait chez moi.",

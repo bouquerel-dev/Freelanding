@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { sectionPrix } from "./prix.ts";
 import { contentRoutes } from "./routes.ts";
 
 /**
@@ -85,4 +86,13 @@ describe("les redirections de next.config.ts", () => {
       });
     }
   });
+});
+
+describe("l'outil de chiffrage retiré mène aux prix par exemple (2026-12-26)", () => {
+  for (const origine of ["/estimation", "/simulateur-prix"]) {
+    test(`${origine} mène à l'ancre des prix de l'accueil`, () => {
+      expect(regles.find((r) => r.origine === origine)?.destination).toBe(`/#${sectionPrix.ancre}`);
+      expect(contentRoutes.some((r) => r.pathname === origine)).toBe(false);
+    });
+  }
 });

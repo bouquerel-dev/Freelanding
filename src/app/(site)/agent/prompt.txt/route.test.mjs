@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
+import { lignesPrix } from "@/content/prix";
 import { vueAgentContent } from "@/content/vue-agent";
 import {
   consignesDuPrompt,
@@ -44,13 +45,14 @@ describe("GET /agent/prompt.txt", () => {
     const consignes = JSON.stringify(vueAgentContent);
     expect(consignes).not.toContain("ne publie aucun prix");
     expect(consignes).toContain("La création de site internet démarre à partir de 3");
-    expect(consignes).toContain("Le logiciel métier n’a pas de prix publié");
+    expect(consignes).toContain("Il donne des prix par exemple");
   });
 
-  it("le prompt servi donne au site le même prix que sa page, et laisse le logiciel au devis", async () => {
+  it("le prompt servi donne au site le même prix que sa page, et les fourchettes par exemple", async () => {
     const corps = await (await GET()).text();
     expect(corps).not.toContain("Le suivi et la maintenance se chiffrent aussi au devis");
     expect(corps).toContain("Création de site internet\u00a0: à partir de 3\u00a0000\u00a0€");
-    expect(corps).toContain("Logiciel métier\u00a0: le prix dépend de chaque projet");
+    expect(corps).toContain("Voici mes prix par exemple");
+    for (const ligne of lignesPrix()) expect(corps).toContain(ligne);
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { famillePrix, fourchetteHT, MAINTENANCE_LOGICIEL } from "./prix.ts";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { euros, prestation, repereAgenceLogiciel } from "./offre.ts";
@@ -108,26 +109,35 @@ describe("la page de prix est cherchable", () => {
   });
 });
 
-describe("la page ne porte aucun prix d'Eliott", () => {
+describe("la page porte les fourchettes de prix.ts, et aucune autre", () => {
   test("la réponse directe renvoie au devis et cite le repère d'agence", () => {
     expect(page.resume).toMatch(/au devis/u);
     expect(page.resume).toContain(euros(repereAgenceLogiciel.premierOutilMin));
     expect(page.seo.description).not.toMatch(/\d\s*\u20AC|à partir de/u);
   });
 
-  test("aucun forfait, aucune fourchette, aucun délai chiffré", () => {
+  test("aucun forfait, aucun délai chiffré", () => {
     for (const texte of textes()) {
       expect(/\bforfaits?\b|\bpaliers?\b/iu.test(texte), texte).toBe(false);
-      expect(/de \d[\d\u00A0\u202F ]*\u20AC à \d/u.test(texte), texte).toBe(false);
       expect(/\d\s*(?:jours?|semaines?)\b/iu.test(texte), texte).toBe(false);
     }
   });
 
-  test("le suivi se chiffre au devis, sans taux ni minimum", () => {
+  test("le suivi démarre au minimum publié et se fixe au devis, sans taux", () => {
     const reponse = page.faq.items.find((i) => /maintenance/u.test(i.question))?.answer;
     expect(reponse).toMatch(/au devis/u);
-    expect(reponse).not.toMatch(/\d/u);
+    expect(reponse).toContain(euros(MAINTENANCE_LOGICIEL));
     expect(textes().join("\n")).not.toMatch(/\d\s*%/u);
+  });
+
+  test("la réponse directe et la FAQ citent les exemples de l'accueil", () => {
+    const [troisEtapes, cinqEtapes, entreprise] = famillePrix("logiciel").exemples.map(fourchetteHT);
+    const combien = page.faq.items.find((i) => /Combien coûte un logiciel/u.test(i.question))?.answer;
+    for (const prix of [troisEtapes, cinqEtapes]) {
+      expect(page.resume).toContain(prix);
+      expect(combien).toContain(prix);
+    }
+    expect(combien).toContain(entreprise);
   });
 
   test("aucun montant en euros n'est écrit à la main dans page-prix-logiciel.ts", () => {

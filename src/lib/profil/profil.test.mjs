@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { lignesPrix } from "@/content/prix";
 import { prestation, prestations } from "@/content/offre";
 import { services } from "@/content/services";
 import { IDS_CLIENT, IDS_RENDEZ_VOUS, lienRendezVous } from "@/content/rendez-vous";
@@ -18,11 +19,11 @@ const markdown = profilEnMarkdown(profil);
 const prompt = construirePrompt(profil);
 
 describe("profil complet de la vue Agent", () => {
-  it("dit que le logiciel se fixe au devis, le prix de départ du site, ce qui est compris, sans durée", () => {
+  it("donne les prix par exemple, dit que le devis fixe le montant, le prix de départ du site, ce qui est compris, sans durée", () => {
     expect(markdown).toContain("Prix fixé au devis.");
-    expect(markdown).not.toMatch(/\b6\s000|prix de départ/iu);
-    // Un seul montant : le prix de départ du site, le même que sur sa page.
-    expect(markdown.match(/à partir de \d/giu) ?? []).toHaveLength(1);
+    expect(markdown).not.toMatch(/prix de départ/iu);
+    // Les fourchettes de `prix.ts`, les mêmes que sur l'accueil (2026-12-26).
+    for (const ligne of lignesPrix()) expect(markdown).toContain(ligne);
     expect(markdown).toContain("Création de site internet\u00a0: à partir de 3\u00a0000\u00a0€");
     expect(consignesDuPrompt()).not.toMatch(/prix de départ/iu);
     // Le profil décrit les offres de l'accordéon, qui porte le logiciel seul.
@@ -47,7 +48,7 @@ describe("profil complet de la vue Agent", () => {
     expect(consignesDuPrompt()).not.toMatch(/repères|30 minutes/u);
   });
 
-  it("n'annonce plus de fourchette : ni « et plus », ni « de X à Y »", () => {
+  it("n'annonce plus de fourchette ouverte : ni « et plus », ni « de X à Y »", () => {
     expect(markdown).not.toMatch(/et plus\u00A0HT|et plus HT| et plus\)/u);
     expect(markdown).not.toMatch(/de \d[\d\u00A0\u202F ]*\u20AC à \d/u);
   });

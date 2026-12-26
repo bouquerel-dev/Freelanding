@@ -2,6 +2,7 @@ import { content } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site-url";
 import { blogPosts } from "@/content/blog";
 import { PLANCHER_SITE, aPartirDeHT, prestations as offre } from "@/content/offre";
+import { lignesPrix } from "@/content/prix";
 import { CHEMIN_HUB_METIERS, hubMetiers, pagesMetier } from "@/content/metiers";
 import { pageLogicielCaen } from "@/content/page-logiciel-caen";
 import { pagePrixLogiciel } from "@/content/page-prix-logiciel";
@@ -68,7 +69,11 @@ export async function GET(): Promise<Response> {
     "",
     ...prestations,
     "",
-    `Logiciel métier : le prix dépend du projet. Il se fixe au devis, avant le début du projet ; une fois signé, il ne varie plus. Création de site internet : ${aPartirDeHT(PLANCHER_SITE)}, montant exact au devis ; la maintenance, le référencement local et la gestion Google Ads sont des formules mensuelles, avec leur prix sur la page de la prestation.`,
+    `Le prix dépend du projet. Il se fixe au devis, avant de commencer ; une fois signé, il ne varie plus. Création de site internet : ${aPartirDeHT(PLANCHER_SITE)}, montant exact au devis ; la maintenance, le référencement local et la gestion Google Ads sont des formules mensuelles, avec leur prix sur la page de la prestation.`,
+    "",
+    "## Prix par exemple",
+    "",
+    ...lignesPrix().map((l) => `- ${l}`),
     "",
     "## Réalisations",
     "",
@@ -79,15 +84,14 @@ export async function GET(): Promise<Response> {
     ligne("Accueil", "/", "présentation de l’offre"),
     /*
      * PAGES DE PRESTATION : elles disent ce qui est compris et ce qui fait
-     * varier le prix. Seul le site affiche un prix de départ et ses formules
-     * mensuelles ; le logiciel se chiffre au devis.
+     * varier le prix. Les fourchettes par exemple viennent de `prix.ts`.
      */
     ...offre.map((p) =>
       ligne(
         p.nom,
         `/services/${p.slug}`,
-        p.plancher === undefined
-          ? "ce qui est compris, et ce qui fait varier le prix du devis"
+        p.id === "logiciel"
+          ? "ce qui est compris, le prix de départ et ce qui le fait varier"
           : "ce qui est compris, le prix de départ et les formules mensuelles après la mise en ligne",
       ),
     ),

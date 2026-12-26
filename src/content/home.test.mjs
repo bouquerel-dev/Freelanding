@@ -22,6 +22,8 @@ describe("accueil", () => {
     expect(ordre).toEqual([
       "hero",
       "schema",
+      // Les prix par exemple, 2026-12-26 (Eliott : « Oui, tout »).
+      "prix",
       "about",
       "works",
       "whyUs",
@@ -30,8 +32,9 @@ describe("accueil", () => {
       "faq",
     ]);
     expect(new Set(ordre).size).toBe(ordre.length);
-    // « works » se rend depuis `featuredWorkSlugs`, « schema » depuis `schema.ts`.
-    for (const section of ordre.filter((nom) => nom !== "works" && nom !== "schema")) {
+    // « works » se rend depuis `featuredWorkSlugs`, « schema » depuis `schema.ts`,
+    // « prix » depuis `prix.ts`.
+    for (const section of ordre.filter((nom) => nom !== "works" && nom !== "schema" && nom !== "prix")) {
       expect(homeContent[section], `la section « ${section} » n'a pas de contenu`).toBeDefined();
     }
     expect(homeContent.featuredWorkSlugs.length).toBeGreaterThan(0);

@@ -415,6 +415,9 @@ export const homeContent: HomeContent = {
   sectionOrder: [
     "hero",
     "schema",
+    // Les prix juste sous ce qu'il construit (2026-12-26) : sur leur page, quatre
+    // visiteurs les avaient vus en 45 jours.
+    "prix",
     "about",
     "works",
     "whyUs",

@@ -11,8 +11,8 @@
  * ce qui est propre au site : pour quoi il est construit, le déroulé, les
  * formules au mois qui le suivent, et sa FAQ.
  *
- * AUCUN MONTANT N'EST ÉCRIT ICI : ils viennent d'`offre.ts`, seule source des
- * prix, et `offre.test.mjs` refuse qu'ils sortent de cette page.
+ * AUCUN MONTANT N'EST ÉCRIT ICI : ils viennent d'`offre.ts` et de `prix.ts`,
+ * et `offre.test.mjs` refuse un prix écrit ailleurs.
  */
 import type { FaqItem } from "@/lib/content/types";
 import { blogPosts } from "./blog";
@@ -28,6 +28,7 @@ import {
   prixMensuel,
   type Accompagnement,
 } from "./offre";
+import { famillePrix, fourchetteHT } from "./prix";
 import type { LienLocal } from "./page-caen";
 import type { SectionSecteur } from "./pages-secteur";
 
@@ -55,6 +56,8 @@ export function lienArticle(slug: string, description: string): LienLocal {
 
 /** Le prix de départ du site, tel qu'il s'écrit dans une phrase. */
 const PRIX_SITE = aPartirDeHT(PLANCHER_SITE);
+const [PAGE_SIMPLE, PAGE_OUTIL] = famillePrix("page").exemples.map(fourchetteHT);
+const [SITE_COURANT, GRAND_SITE] = famillePrix("site").exemples.map(fourchetteHT);
 
 /** Ce qui suit le prix d'une formule qui achète des annonces. */
 const BUDGET_EN_PLUS = " Le budget d’annonces se paie à Google, en plus.";
@@ -164,7 +167,7 @@ export const pageCreationSite: ContenuPrestation = {
   ],
 
   reassurance:
-    "Ce prix couvre un site simple, avec ce qu’il faut pour l’action choisie. Je fixe le montant exact au devis, avant de commencer, et il ne bouge plus. Le site, son code et le nom de domaine sont à votre nom.",
+    "Ce prix est celui d’un site de plusieurs pages, avec ce qu’il faut pour l’action choisie. Je fixe le montant exact au devis, avant de commencer, et il ne bouge plus. Le site, son code et le nom de domaine sont à votre nom.",
 
   faq: {
     eyebrow: "FAQ",
@@ -172,7 +175,7 @@ export const pageCreationSite: ContenuPrestation = {
     items: [
       {
         question: "Combien coûte un site internet chez vous ?",
-        answer: `${capitale(PRIX_SITE)}, pour un site simple construit autour d’une action. Le nombre de pages, un module de rendez-vous, une boutique ou la refonte d’un ancien site font monter le montant. Je le fixe au devis, avant de commencer, et vous le réglez selon un échéancier écrit dedans.`,
+        answer: `${capitale(PRIX_SITE)}. Un site de 3 à 12 pages coûte ${SITE_COURANT}, un grand site ou une boutique ${GRAND_SITE}. Une page seule coûte ${PAGE_SIMPLE}, ou ${PAGE_OUTIL} avec un simulateur, un paiement ou plusieurs langues. Je fixe le montant exact au devis, avant de commencer, et vous le réglez selon un échéancier écrit dedans.`,
       },
       {
         question: "Faut-il payer quelque chose chaque mois ?",

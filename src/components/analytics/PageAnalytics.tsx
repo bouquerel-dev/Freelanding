@@ -36,7 +36,7 @@ const DEPTH_MARKS = [25, 50, 75, 100] as const;
  * l'événement le plus intéressant du site : c'est le moment où le visiteur
  * confronte son budget au chiffre.
  */
-const PRICING_SECTIONS = new Set(["services", "packs"]);
+const PRICING_SECTIONS = new Set(["services", "packs", "prix"]);
 
 function PageAnalyticsInner({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
