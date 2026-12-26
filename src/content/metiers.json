@@ -30,7 +30,7 @@
     "image": {
       "alt": "Dessin au trait d’une façade d’échafaudage, une travée surlignée"
     },
-    "titreOffre": "Votre logiciel d’échafaudage, sur devis",
+    "titreOffre": "Votre logiciel d’échafaudage, prix au devis",
     "blocs": [
       {
         "type": "tableau",
@@ -230,7 +230,7 @@
     "image": {
       "alt": "Dessin au trait de la sculpture d’un pneu vue de face, un pain de gomme surligné"
     },
-    "titreOffre": "Votre logiciel pour centre de pneus, sur devis",
+    "titreOffre": "Votre logiciel pour centre de pneus, prix au devis",
     "blocs": [
       {
         "type": "section",
@@ -424,7 +424,7 @@
     "image": {
       "alt": "Dessin au trait d’un réseau de points de livraison, une tournée surlignée"
     },
-    "titreOffre": "Votre logiciel de transport, sur devis",
+    "titreOffre": "Votre logiciel de transport, prix au devis",
     "blocs": [
       {
         "type": "tableau",
