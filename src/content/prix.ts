@@ -202,7 +202,7 @@ export function prixEnUnePhrase(): string {
   const etendue = (id: FamillePrix["id"]): string => {
     const { exemples } = famillePrix(id);
     const bas = Math.min(...exemples.map((e) => e.bas));
-    return fourchetteHT({ bas, haut: Math.max(...exemples.map((e) => e.haut ?? e.bas)) });
+    return fourchetteHT({ bas, haut: Math.max(...exemples.map((e) => e.haut).filter((h) => h !== undefined)) });
   };
   return `Une page coûte ${etendue("page")}, un site ${etendue("site")}, un outil sur mesure ${etendue("outil")}, une IA branchée sur vos outils ${etendue("ia")}. Un logiciel qui relie plusieurs étapes démarre à ${euros(PLANCHER_LOGICIEL)} HT.`;
 }
