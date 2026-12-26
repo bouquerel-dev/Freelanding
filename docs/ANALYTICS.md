@@ -185,7 +185,7 @@ désintérêt alors qu'elle vient d'une panne.
 2. **Appel direct** — fenêtre 1 jour
    `$pageview` → `contact_phone_clicked`
 3. **Effet du prix** — fenêtre 7 jours
-   `home_viewed` → `service_expanded` → `pricing_viewed` → `cta_clicked` → `form_submitted`
+   `home_viewed` → `pricing_viewed` → `cta_clicked` → `form_submitted`
 4. **Blog vers contact** — fenêtre 7 jours
    `article_viewed` → `article_read_progress` (filtrer `depth = 75`) → `cta_clicked` → `form_submitted`
 5. **La preuve convertit-elle** — fenêtre 7 jours
