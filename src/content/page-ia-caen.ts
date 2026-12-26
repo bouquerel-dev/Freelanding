@@ -18,6 +18,10 @@
 import { prestation } from "./offre";
 import { CHEMIN_PAGE_LOGICIEL_CAEN } from "./page-caen";
 import { CHEMIN_AUTOMATISATION, CHEMIN_IA_CAEN, type PageTheme } from "./page-theme";
+import { departFamille, famillePrix, fourchetteHT } from "./prix";
+
+/* Les fourchettes de l'accueil (`prix.ts`), depuis le 2026-12-26. */
+const [REDIGE, TRIE, TRAITE] = famillePrix("ia").exemples.map(fourchetteHT);
 
 const LOGICIEL = prestation("logiciel");
 
@@ -130,14 +134,15 @@ export const pageIaCaen: PageTheme = {
       ],
     },
   ],
-  titreOffre: "Une automatisation IA à Caen, sur devis",
+  prix: departFamille("ia"),
+  titreOffre: "Une automatisation IA à Caen, prix au devis",
   faq: {
     eyebrow: "FAQ",
     titleLines: ["L’IA à Caen", "et en Normandie."],
     items: [
       {
         question: "Combien coûte une automatisation IA pour une PME caennaise ?",
-        answer: `Le prix suit le nombre d’usages et d’outils à relier, et se fixe au devis. Être à Caen ne change pas le calcul.`,
+        answer: `${REDIGE} pour une IA qui rédige, ${TRIE} pour une IA qui lit et trie, ${TRAITE} pour une IA qui traite une demande entière. Le montant exact se fixe au devis. Être à Caen ne change pas le calcul.`,
       },
       {
         question: "Vous déplacez-vous dans nos locaux ?",

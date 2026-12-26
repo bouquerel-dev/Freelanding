@@ -1,4 +1,4 @@
-import { accompagnement, aPartirDeHT, euros, PLANCHER_LOGICIEL, PLANCHER_SITE, prixMensuel } from "@/content/offre";
+import { accompagnement, aPartirDeHT, capitale, euros, PLANCHER_LOGICIEL, PLANCHER_SITE, prixMensuel } from "@/content/offre";
 import { lienRendezVous } from "@/content/rendez-vous";
 
 /**
@@ -186,6 +186,10 @@ export function fourchetteHT({ bas, haut }: Pick<ExemplePrix, "bas" | "haut">): 
   return `${euros(bas).replace(/\u00A0€$/u, "")} à ${euros(haut)}\u00A0HT`;
 }
 
+/** « À partir de 1 500 € HT » : le prix de départ d'une famille, en tête de page. */
+export const departFamille = (id: FamillePrix["id"]): string =>
+  capitale(aPartirDeHT(Math.min(...famillePrix(id).exemples.map((e) => e.bas))));
+
 /** Une ligne de texte par exemple, pour les fichiers lus par les IA. */
 export const lignesPrix = (): string[] =>
   famillesPrix.flatMap((f) => f.exemples.map((e) => `${f.onglet}, ${e.titre.charAt(0).toLocaleLowerCase("fr")}${e.titre.slice(1)} : ${fourchetteHT(e)}`));
@@ -200,7 +204,7 @@ export function prixEnUnePhrase(): string {
     const bas = Math.min(...exemples.map((e) => e.bas));
     return fourchetteHT({ bas, haut: Math.max(...exemples.map((e) => e.haut ?? e.bas)) });
   };
-  return `Une page coûte ${etendue("page")}, un site ${etendue("site")}, un outil pour une seule tâche ${etendue("outil")}, une IA branchée sur vos outils ${etendue("ia")}. Un logiciel qui relie plusieurs étapes démarre à ${euros(PLANCHER_LOGICIEL)} HT.`;
+  return `Une page coûte ${etendue("page")}, un site ${etendue("site")}, un outil sur mesure ${etendue("outil")}, une IA branchée sur vos outils ${etendue("ia")}. Un logiciel qui relie plusieurs étapes démarre à ${euros(PLANCHER_LOGICIEL)} HT.`;
 }
 
 export const sectionPrix = {

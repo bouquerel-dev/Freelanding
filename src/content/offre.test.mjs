@@ -624,6 +624,7 @@ describe("les montants d'offre.ts ont des lecteurs connus", () => {
     join("content", "page-creation-site.ts"),
     join("content", "service-pages.ts"),
     join("components", "pages", "services", "ServicePage.tsx"),
+    join("components", "pages", "services", "PageTheme.tsx"),
     /* Ce que lisent les IA externes : elles doivent citer le même prix que la page. */
     join("app", "llms.txt", "route.ts"),
     join("content", "vue-agent.ts"),

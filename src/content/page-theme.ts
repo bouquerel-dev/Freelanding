@@ -138,6 +138,8 @@ export interface PageTheme {
   readonly noteLlms: string;
   readonly blocs: readonly BlocTheme[];
   readonly titreOffre: string;
+  /** Prix de départ affiché, quand il n'est pas celui de la prestation (l'IA). */
+  readonly prix?: string;
   readonly faq: {
     readonly eyebrow: string;
     readonly titleLines: readonly string[];
