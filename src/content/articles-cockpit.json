@@ -1,5 +1,22 @@
 [
   {
+    "slug": "audit-ia-pme",
+    "title": "L’audit IA d’une PME tient sur une grille à six colonnes",
+    "date": "2026-12-27",
+    "category": "Méthode",
+    "description": "Avant de payer un audit IA, triez les tâches de votre PME en trois : IA, logiciel ou rien. Voici la grille à remplir et les prix relevés sur le marché en 2026.",
+    "readingTime": "10 min de lecture",
+    "tags": [
+      "audit ia pme",
+      "audit ia entreprise",
+      "audit ia pour pme",
+      "diagnostic ia entreprise",
+      "diag data ia bpifrance"
+    ],
+    "alt": "Trois tamis empilés : le premier retient de grandes fiches, le deuxième, à maille fine, des carrés réguliers, et le dernier, cerclé de vert, recueille des fragments de texte",
+    "validationId": "23b782d2-12c8-4ccd-8dc4-5f30c5361c2d"
+  },
+  {
     "slug": "site-internet-artisan",
     "title": "Le prix d’un site internet pour artisan, ligne par ligne",
     "date": "2026-12-26",
