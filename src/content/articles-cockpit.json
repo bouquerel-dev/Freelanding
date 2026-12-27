@@ -640,11 +640,11 @@
   },
   {
     "slug": "logiciel-gestion-des-contrats",
-    "title": "Logiciel de suivi des contrats : alertes d’échéance et prix",
+    "title": "Logiciel d’alerte d’échéances : suivi des contrats et prix",
     "date": "2026-11-05",
-    "updated": "2026-11-24",
+    "updated": "2026-12-27",
     "category": "Outils métier",
-    "description": "Alertes d’échéance par e-mail ou SMS, préavis, loi Chatel, prix 2026 de huit logiciels et limites d’Excel : suivez vos contrats sans subir de reconduction.",
+    "description": "Préavis, reconduction, révision de prix : soyez prévenu avant la date limite. Alertes par e-mail ou SMS, prix 2026 de huit offres, limites d’Excel.",
     "readingTime": "13 min de lecture",
     "tags": [
       "logiciel gestion des contrats",
