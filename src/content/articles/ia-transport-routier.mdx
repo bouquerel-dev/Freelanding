@@ -1,0 +1,102 @@
+Dans le transport routier, l’IA change d’abord le bureau. Chez un transporteur de quelques camions, elle lit les demandes de cotation reçues par mail et en sort l’enlèvement, la livraison, la date, le poids et le nombre de palettes ; elle relève les lettres de voiture et les bons de livraison scannés pour préparer la facture ; elle rédige la réponse au client qui demande où en est sa marchandise. Votre grille fixe le prix, vous relisez, vous envoyez. La conduite autonome et le calcul de tournées des grands groupes restent loin d’une entreprise de cinq véhicules, dont l’IA raccourcit surtout les soirées de saisie.
+
+Je branche ce type d’outil sur ce que vous utilisez déjà : boîte mail, tableur de cotation, logiciel de facturation. Pendant [un appel en visio](/rdv?sujet=ia), montrez-moi trois demandes de cotation de la semaine et la lettre de voiture d’une livraison faite : je vous dis ce qui peut se préparer seul.
+
+## Qui fait le bureau chez un transporteur normand ?
+
+J’ai compté les transporteurs de marchandises qui ont leur siège en Normandie dans les listes du registre national publiées par le ministère chargé des Transports ([listes départementales du registre](https://www2.transports.developpement-durable.gouv.fr/registres/marchandises/)), version du 13 décembre 2026. Chaque entreprise y porte le nombre de copies valides de sa licence, et chaque véhicule doit avoir la sienne à bord : c’est la meilleure mesure publique d’une taille de flotte.
+
+**Transporteurs routiers de marchandises ayant leur siège en Normandie, par département et par taille de flotte, au 13/12/2026**
+
+| Département | Entreprises | 1 véhicule | 2 à 5 | 6 à 19 | 20 et plus | Véhicules autorisés | dont légers (LTI) | dont lourds (LC) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Calvados | 412 | 103 | 132 | 89 | 88 | 7 339 | 1 311 | 6 028 |
+| Eure | 380 | 75 | 138 | 94 | 73 | 4 740 | 606 | 4 134 |
+| Manche | 251 | 56 | 97 | 64 | 34 | 2 964 | 423 | 2 541 |
+| Orne | 151 | 32 | 49 | 34 | 36 | 2 664 | 383 | 2 281 |
+| Seine-Maritime | 728 | 128 | 214 | 232 | 154 | 11 073 | 3 119 | 7 954 |
+| Normandie | 1 922 | 394 | 630 | 513 | 385 | 28 780 | 5 842 | 22 938 |
+
+Unité : nombre d’entreprises, puis nombre de copies de licence valides, une par véhicule. Source : registre national des entreprises de transport routier de marchandises, ministère chargé des Transports, listes rafraîchies le 13/12/2026 ; décompte d’Eliott Bouquerel.
+
+Sur 1 922 entreprises, 1 024 font rouler cinq véhicules ou moins, soit 53 %, et 394 n’en ont qu’un. La médiane tombe à cinq véhicules, et les 385 entreprises de vingt véhicules et plus détiennent 73 % des copies. Le transporteur normand le plus courant a la taille d’une TPE : le dirigeant prend le volant quand un conducteur manque, puis il ouvre les mails, chiffre les cotations et tape les factures le soir.
+
+Le décompte garde les lignes « siège : O », établissements regroupés par SIREN. La licence de transport intérieur (LTI) couvre les véhicules de 3,5 tonnes au plus qui restent en France, la licence communautaire (LC) les plus lourds et l’international. Quarante inscrits portent un nom d’ambulance (11) ou de taxi (29) ; ils restent comptés et pèsent 143 copies. Une copie mesure un véhicule autorisé, pas un véhicule qui roule chaque jour.
+
+Les grands du secteur ont commencé. D’après l’Insee, 9 % des entreprises de transports et d’entreposage de 10 salariés ou plus utilisaient l’IA en 2025, contre 18 % tous secteurs confondus, mais 66 % une fois pondéré par l’emploi ([Insee Première n° 2120, juillet 2026](https://www.insee.fr/fr/statistiques/9025878)). Les entreprises de moins de 10 salariés n’entrent même pas dans l’enquête.
+
+## Que fait l’IA d’une demande de cotation reçue par mail ?
+
+Un chargeur écrit trois lignes à 17 h : six palettes, Lisieux, Le Mans, jeudi. Il faut la distance, le poids, savoir s’il faut un hayon, ouvrir la grille, et répondre avant qu’un confrère l’ait fait. Les jours chargés, ces demandes attendent le soir.
+
+<Steps items={[
+  "Le mail est classé à son arrivée : cotation, suivi de livraison, réclamation, facture fournisseur, publicité.",
+  "Le modèle de langage extrait l’enlèvement, la livraison, la date et le créneau, le poids, le nombre et le format des palettes, les contraintes de déchargement.",
+  "Votre grille tarifaire calcule le prix dans le code. Le modèle ne fait aucune addition.",
+  "Ce qui manque pour chiffrer devient une question au chargeur dans le brouillon, au lieu d’une supposition.",
+  "Le brouillon de devis attend dans votre boîte, le mail d’origine à côté. Vous ajustez le prix si un camion rentre à vide du Mans jeudi soir, ce que la grille ignore, puis vous envoyez."
+]} />
+
+L’exemple ci-dessous est inventé pour suivre une demande jusqu’au brouillon.
+
+| Ce que dit le mail | Champ extrait | À vérifier par vous |
+| --- | --- | --- |
+| « 6 palettes 80 × 120 » | 6 palettes Europe | Gerbables ou non |
+| « environ 2,4 t » | 2 400 kg | Poids exact |
+| « enlèvement Lisieux jeudi matin » | Lisieux, jeudi, matin | Adresse et horaires du quai |
+| « livraison Le Mans avant vendredi midi » | Le Mans, vendredi, avant 12 h | Rendez-vous imposé |
+| Rien sur le déchargement | Hayon : inconnu | Question posée dans le brouillon |
+
+<Figure src="/images/blog/corps/ia-transport-routier-1.jpg" alt="Une enveloppe à gauche se divise en cinq petites cases, qui entrent dans une grille grise puis deviennent une feuille ; une barre verticale verte arrête la feuille avant la sortie" caption="La demande est lue, ses champs passent par votre grille tarifaire, et le devis attend votre relecture avant de partir." />
+
+## Ce même montage trie déjà ma boîte mail
+
+Je n’ai pas encore installé cet outil chez un transporteur. J’en utilise la mécanique pour ma propre activité, dans le cockpit où je suis clients et prospects. Chaque mail entrant est classé par un modèle de langage, rattaché à la bonne fiche, et sa réponse est rédigée en brouillon. Les noms et les coordonnées sont masqués avant l’envoi au modèle. La dépense est plafonnée dans le code, à un millième de dollar par mail et cinq centimes par jour : une erreur de programme ne peut pas vider le compte pendant la nuit. Aucun mail ne part sans que je l’aie relu.
+
+Chez vous, les catégories deviennent cotation, suivi, réclamation et facture fournisseur, et le brouillon devient un devis tiré de votre grille. Le masquage, le plafond réglé sur votre volume et la relecture avant envoi se transposent tels quels.
+
+## Lettres de voiture et bons de livraison scannés : que peut lire l’IA ?
+
+Après la livraison, le conducteur rapporte le bon signé ou le photographie. Aujourd’hui, quelqu’un recopie la date, le destinataire, les palettes livrées et les réserves, souvent le dirigeant en fin de semaine.
+
+Un modèle de langage lit le scan ou la photo et remplit les champs ; le code les compare à l’ordre de transport. Une livraison conforme passe en facturation. Un écart, comme cinq palettes livrées sur six ou la mention « deux palettes abîmées », vous est signalé avec l’image du bon à côté, sans correction automatique. L’écriture d’un réceptionnaire pressé se lit mal, pour une machine comme pour vous : l’outil doit dire quand il doute d’un champ, et ce seuil se règle sur vos propres bons.
+
+<Figure src="/images/blog/corps/ia-transport-routier-2.jpg" alt="Une feuille photographiée penchée à gauche ; au centre, deux colonnes de cinq cases reliées deux à deux, une paire cerclée de vert ; à droite, une facture grise" caption="Les champs lus sur le bon signé sont rapprochés de l’ordre de transport : seul l’écart remonte vers vous, le reste part en facture." />
+
+## Pourquoi facturer le soir même de la livraison ?
+
+Dans le transport routier de marchandises, le délai de paiement ne peut pas dépasser trente jours à compter de la date d’émission de la facture (article L. 441-11 du code de commerce). Une course faite le 3 et facturée le 31 avec les autres se paie au plus tard trente jours après le 31. Facturée le soir du 3, elle se paie trente jours après le 3.
+
+Le bon lu le jour même, l’outil prépare la facture dans votre logiciel avec le prix de la cotation acceptée. À l’échéance, la relance part en brouillon avec la preuve de livraison jointe, ce qui coupe court à « avez-vous bien livré ? ». L’article sur [la réduction des délais de paiement](/blog/reduire-delais-de-paiement) détaille le reste du circuit.
+
+<Figure src="/images/blog/corps/ia-transport-routier-3.jpg" alt="Deux lignes de temps : en haut, livraison, long vide, facture, puis une barre grise jusqu’au paiement ; en bas, livraison et facture le même jour, une barre verte, un paiement plus tôt" caption="Le délai de trente jours court depuis la facture : facturer le soir de la livraison avance l’échéance de presque un mois." />
+
+## Le client qui appelle pour savoir où est sa marchandise
+
+L’IA ne répond qu’avec ce que vous savez. Si vos camions sont géolocalisés ou si le conducteur marque la livraison sur son téléphone, le brouillon dit « livré ce matin à 9 h 40, bon signé joint ». Sinon, il reprend votre planning : enlevé jeudi, livraison prévue vendredi matin. Le tri des mails par type est décrit dans l’article sur [les réponses aux mails clients](/blog/ia-repondre-aux-mails), et la page [logiciel de transport routier](/logiciel-metier/transport-routier) montre les rendez-vous de livraison confirmés, qui évitent une partie de ces appels.
+
+## Ce qui reste entre vos mains
+
+Vous gardez le prix et la décision d’accepter une course : vous savez quels camions sont libres jeudi et quel conducteur arrive au bout de ses heures. Les réserves et les litiges passent par vous ; l’IA résume le bon et retrouve l’échange, vous écrivez la réponse au client qui conteste une casse. Une relance à un client qui vous confie la moitié de votre chiffre ne s’envoie pas comme une autre : l’outil la prépare, vous choisissez le jour et les mots.
+
+L’abonnement au modèle est ouvert à votre nom. Un outil comme celui-ci, je le construis et je le branche seul, avec la rigueur d’une agence et sans ses intermédiaires ; il se paie une fois, à un prix fixé au devis. Ce que couvre l’offre est sur la page [Automatisation et IA pour PME](/services/automatisation).
+
+## Par où commencer ?
+
+<Steps items={[
+  "Comptez une semaine de demandes de cotation reçues par mail, et notez combien sont parties le jour même.",
+  "Sortez votre grille tarifaire, même si elle vit dans un tableur ou dans votre tête.",
+  "Mettez de côté dix lettres de voiture ou bons de livraison scannés, dont deux avec des réserves.",
+  "Prenons une heure en visio avec ces documents : vous repartez avec ce qu’une IA peut préparer chez vous, et dans quel ordre."
+]} />
+
+## Questions fréquentes
+
+**Faut-il changer de logiciel de facturation ou de TMS ?**
+Non. Les brouillons arrivent là où vous travaillez déjà : la boîte mail pour les devis, le logiciel de facturation par son import.
+
+**Avec trois camions, l’IA vaut-elle la peine ?**
+Un transporteur normand sur cinq n’a qu’un véhicule. Comptez vos cotations d’une semaine : si elles prennent plusieurs soirées, le tri et les brouillons vous en rendent une partie.
+
+**Mes conducteurs doivent-ils changer leurs habitudes ?**
+Une photo nette du bon signé, prise avant de repartir, suffit. Pour regarder votre cas, [prenez rendez-vous en visio](/rdv?sujet=ia) avec une semaine de mails sous la main.

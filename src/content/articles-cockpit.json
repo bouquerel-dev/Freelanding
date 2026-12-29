@@ -1,5 +1,21 @@
 [
   {
+    "slug": "ia-transport-routier",
+    "title": "Dans le transport routier, l’IA commence par le bureau",
+    "date": "2026-12-29",
+    "category": "Outils métier",
+    "description": "Vous chiffrez les cotations le soir et ressaisissez les lettres de voiture ? Ce que l’IA change au bureau d’un transporteur, et ce qui reste entre vos mains.",
+    "readingTime": "9 min de lecture",
+    "tags": [
+      "ia transport routier",
+      "ia dans le transport routier",
+      "intelligence artificielle transport routier",
+      "ia transporteur"
+    ],
+    "alt": "Une lettre de voiture en trois exemplaires décalés, cases en traits gris ; cinq cases cerclées de vert envoient chacune un fil pointillé vers une colonne de cinq champs alignés",
+    "validationId": "cf3cdad3-1976-4d21-a4d9-92d6866d1813"
+  },
+  {
     "slug": "chatgpt-entreprise-prix",
     "title": "Ce que coûte ChatGPT à une équipe de dix",
     "date": "2026-12-28",
