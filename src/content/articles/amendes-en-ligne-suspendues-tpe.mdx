@@ -1,0 +1,77 @@
+Le paiement en ligne des amendes est suspendu sur amendes.gouv.fr depuis le 24 décembre, après une suspicion de cyberattaque, et les délais légaux continuent de courir. La direction générale des Finances publiques a annoncé le 28 décembre un « délai de tolérance », sans en donner la durée. Si votre entreprise a des véhicules, ne l’attendez pas : payez par un autre moyen, et surtout n’oubliez pas la désignation du conducteur, qui a ses propres 45 jours et coûte plus cher que l’amende elle-même quand on la rate.
+
+Cette semaine : relevez les avis de contravention reçus depuis le 10 décembre, calculez pour chacun trois dates (tarif réduit, désignation, majoration) et réglez ou désignez par un canal qui fonctionne. Un suivi des avis qui calcule ces dates à votre place évite ce genre de course contre la montre. Je construis ce type d’outil pour les TPE et PME : [réservez 30 minutes en visio](/rdv?sujet=logiciel) et montrez-moi comment vous suivez vos avis aujourd’hui.
+
+## Qu’est-ce qui est suspendu, et qu’est-ce qui ne l’est pas ?
+
+Le site de paiement en ligne des amendes affiche une page de maintenance depuis le 24 décembre. D’après [Next](https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/), qui l’a constaté encore fermé le lundi 28 décembre, un message posté sur un forum spécialisé revendique le vol de données sur 2,7 millions de contraventions, ce que personne n’a confirmé. Le ministère de l’Intérieur indique que la suspension est une mesure conservatoire et que les données concernées ne semblent pas venir de ses propres systèmes mais du prestataire qui gère le paiement.
+
+Next ne dit pas si le service de désignation du conducteur est touché. Vérifiez-le avant de compter dessus : si la page ne s’ouvre pas, la lettre recommandée reste possible (article L. 121-6 du code de la route).
+
+Ce qui reste ouvert, selon [Clubic](https://www.clubic.com/actualite-646012-delai-tolerance-paiement-amendes-en-ligne-suspendu.html) : le chèque, le serveur vocal par carte bancaire, le buraliste agréé avec un avis qui porte un code Datamatrix, et les bornes de la Française des Jeux. L’Agence nationale de traitement automatisé des infractions n’envoie jamais ses avis par SMS : un message qui propose un délai contre un clic est une escroquerie.
+
+## Quels délais courent encore ?
+
+Pour une contravention de quatrième classe, Clubic rappelle le barème : 135 € à tarif normal, 90 € à tarif réduit si le paiement arrive dans les 15 jours par chèque ou 30 jours par carte au téléphone, 375 € une fois majorée. Le paiement normal se fait dans les 45 jours, 60 jours par carte au téléphone. Aucune de ces dates n’a bougé tant que le délai de tolérance annoncé n’est pas précisé.
+
+Le tableau ci-dessous applique ce barème à trois avis qu’une entreprise de douze véhicules pourrait avoir reçus en décembre. Les avis et les dates d’envoi sont des hypothèses de calcul, pas des cas réels : lisez la date sur votre propre avis.
+
+**Dates butoirs de trois avis hypothétiques, d’après le barème de la contravention de quatrième classe (Clubic, 28 décembre 2026)**
+
+| Date de l’avis | Tarif réduit par chèque (15 jours) | Tarif réduit par téléphone (30 jours) | Paiement normal et désignation (45 jours) | Paiement normal par téléphone (60 jours) |
+| --- | --- | --- | --- | --- |
+| 14 décembre | 29 décembre | 13 janvier | 28 janvier | 12 février |
+| 20 décembre | 4 janvier | 19 janvier | 3 février | 18 février |
+| 24 décembre | 8 janvier | 23 janvier | 7 février | 22 février |
+
+*Source : barème relevé par Clubic le 28 décembre 2026, dates calculées depuis la date de l’avis. Le point de départ exact figure sur l’avis, vérifiez-le.*
+
+L’avis du 14 décembre est le plus pressé : son tarif réduit par chèque expire aujourd’hui, 29 décembre. Un chèque posté demain ne l’atteint plus, et c’est le serveur vocal par carte qui garde 90 € jusqu’au 13 janvier.
+
+<Figure src="/images/blog/corps/amendes-en-ligne-suspendues-tpe-1.jpg" alt="Trois frises de dates horizontales, une par avis ; sur chacune, quatre repères qui s’éloignent : le premier barré, les autres ouverts ; le premier repère de la première frise est en volt" caption="Chaque avis a quatre dates butoirs échelonnées de 15 à 60 jours : celle du 14 décembre arrive à échéance aujourd’hui, les deux autres laissent de la marge." />
+
+## Pourquoi la désignation du conducteur est le vrai risque
+
+Quand un véhicule est immatriculé au nom de l’entreprise, le représentant légal doit indiquer l’identité du conducteur dans les 45 jours (article L. 121-6 du code de la route). Sans désignation, l’entreprise reçoit une seconde amende pour non-désignation, de 675 € pour une personne morale selon le barème de l’amende forfaitaire, qui s’ajoute à la première. Payer l’amende d’origine ne vaut pas désignation : les deux démarches sont indépendantes.
+
+Rien dans les annonces du 28 décembre ne repousse ce délai de 45 jours. Une entreprise qui a payé son avis du 14 décembre par chèque le croit réglé ; si elle n’a pas désigné son salarié avant le 28 janvier, elle reçoit une facture de 675 € pour une amende à 135 €. C’est cette asymétrie qu’un tableur ne signale pas, parce qu’il lie une date à une ligne et ne sait pas qu’un avis déclenche deux échéances.
+
+<Figure src="/images/blog/corps/amendes-en-ligne-suspendues-tpe-2.jpg" alt="Un avis à gauche, deux flèches qui partent vers deux cases à droite : en haut une petite case de paiement barrée, en bas une grande case de désignation en volt, plus haute" caption="Un seul avis ouvre deux obligations : payer, et désigner le conducteur. La désignation oubliée coûte plus cher que l’amende d’origine." />
+
+## Que faire cette semaine ?
+
+<Steps items={[
+  "Rassemblez tous les avis de contravention reçus depuis le 10 décembre, pour chaque véhicule de l’entreprise, y compris ceux qui dorment dans une boîte aux lettres ou un mail.",
+  "Notez pour chacun la date de l’avis, le tarif et le conducteur probable, d’après le planning ou la feuille de route.",
+  "Payez en priorité les avis dont le tarif réduit expire : chèque posté avant la date limite, ou serveur vocal par carte si vous avez 30 jours.",
+  "Désignez le conducteur sur le site de l’Agence ou par lettre recommandée dans les 45 jours, même si l’avis est déjà payé.",
+  "Gardez la preuve de chaque paiement et de chaque désignation, avec la date : un nouvel avis de majoration peut partir malgré un règlement fait par un autre canal."
+]} />
+
+## Comment ne plus dépendre du site de paiement ?
+
+L’incident montre un point faible simple : le calendrier de vos échéances vit chez vous ou dans l’avis papier, mais le paiement dépend d’un site que vous ne maîtrisez pas. Ce qui vous appartient, c’est la liste des avis, leurs dates et la personne qui conduisait.
+
+Un suivi des avis sur mesure tient cette liste : il lit la date de l’avis, calcule les quatre échéances, rattache l’avis au véhicule puis au salarié d’après votre planning, prépare le courrier de désignation et vous alerte à J-10, pas à J+1. Le principe est décrit sur la page [Logiciel métier](/services/logiciel-metier) : un outil bâti sur vos véhicules, vos plannings et vos règles, qui vous appartient. La même logique d’échéances s’applique aux [contrats](/blog/logiciel-gestion-des-contrats) et aux [relances de factures](/blog/logiciel-relance-client).
+
+<Figure src="/images/blog/corps/amendes-en-ligne-suspendues-tpe-3.jpg" alt="De gauche à droite : une pile d’avis, un entonnoir, puis trois sorties : une ligne de dates, une fiche véhicule et un courrier ; une cloche volt sort de la ligne de dates" caption="Un suivi lit chaque avis une fois, calcule ses échéances, retrouve le conducteur et prévient dix jours avant la date butoir." />
+
+## Ce que j’ai, et ce que je n’ai pas
+
+Je n’ai pas encore livré de suivi d’amendes à une entreprise. J’ai construit pour mon propre usage un cockpit où chaque tâche porte une date butoir et où ce qui approche remonte en haut de la liste. C’est ce mécanisme que j’adapte à vos avis : peu de champs, les bons, et des alertes branchées sur vos règles.
+
+## Questions fréquentes
+
+**Faut-il attendre la fin de la suspension pour payer ?**
+Non. Les délais du barème courent toujours, et le délai de tolérance annoncé le 28 décembre n’a pas de durée connue. Payez par chèque, par serveur vocal ou chez un buraliste agréé, et gardez la preuve.
+
+**Payer l’amende dispense-t-il de désigner le conducteur ?**
+Non. Le paiement règle l’infraction, la désignation répond à l’obligation du titulaire de la carte grise. Si l’entreprise ne désigne personne, elle reçoit une seconde amende.
+
+**Mes données ont-elles pu être volées ?**
+La revendication d’un vol sur 2,7 millions de contraventions n’est pas confirmée. Méfiez-vous en attendant des SMS et des mails qui proposent de régler en ligne : l’Agence nationale de traitement automatisé des infractions ne contacte pas par SMS.
+
+**Peut-on automatiser le suivi sans changer de logiciel ?**
+Oui, si vos avis, vos véhicules et vos plannings sont accessibles quelque part. Un outil sur mesure se branche sur ce que vous avez déjà.
+
+Si vos avis de contravention vivent dans une boîte mail ou un classeur, [prenons 30 minutes en visio](/rdv?sujet=logiciel) : vous me montrez comment vous les suivez, je vous dis ce que l’outil doit calculer à votre place.
