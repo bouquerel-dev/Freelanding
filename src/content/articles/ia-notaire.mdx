@@ -1,0 +1,102 @@
+Un notaire peut confier à l’IA ce qui fait attendre un dossier de vente : vérifier que chaque pièce est arrivée et sera encore valable le jour de la signature, répondre au client qui demande où en est son dossier, trier les mails, préparer les questionnaires, relever les données d’un compromis. L’acte authentique et le conseil restent au notaire, et rien ne part sans la relecture d’un membre de l’étude. Le Conseil supérieur du notariat a posé le cadre en juillet 2026 : une IA chez un hébergeur français, compatible avec le secret professionnel, et une charte pour tout autre outil.
+
+Je construis ces automatisations à Caen, autour des outils d’une étude et sans toucher à son logiciel de rédaction. Apportez à [un rendez-vous en visio](/rdv?sujet=ia) un dossier de vente anonymisé : nous regardons ce qu’un outil aurait vérifié, relancé ou répondu à votre place.
+
+## Que traite une étude notariale en une semaine ?
+
+Le CSN publie ses [chiffres clés du notariat](https://www.csn.notaires.fr/fr/les-chiffres-cles-du-notariat) au 31 décembre 2025 : 17 536 notaires, 55 259 collaborateurs, 7 424 offices, 5,13 millions d’actes dans l’année, dont 950 999 ventes de logements anciens. Je les ai ramenés à l’office le 15 décembre 2026. C’est une moyenne, qui mêle petites études et grands offices.
+
+**Un office notarial moyen en 2025 (calcul d’Eliott Bouquerel du 15 décembre 2026, chiffres clés du CSN au 31 décembre 2025)**
+
+| Indicateur | France entière | Par office et par an | Par office et par semaine |
+| --- | --- | --- | --- |
+| Notaires | 17 536 | 2,4 | sans objet |
+| Collaborateurs | 55 259 | 7,4 | sans objet |
+| Personnes au total | 72 795 | 9,8 | sans objet |
+| Actes établis | 5,13 millions | 691 | 13,3 |
+| Ventes de logements anciens | 950 999 | 128 | 2,5 |
+
+Moins de dix personnes traitent donc deux ventes et demie par semaine, sans compter successions et donations. Chaque vente fait passer deux fois la même collecte, à l’avant-contrat puis à l’acte, et c’est elle qu’un outil reprend le mieux.
+
+## Quelles pièces d’un dossier de vente l’IA peut-elle contrôler ?
+
+Le contrôle de complétude suit des règles écrites : telle pièce, selon tel trait du bien, valable tant de mois. Un outil les applique à chaque pièce reçue en lisant sa date et sa conclusion. Je les ai rassemblées ici depuis service-public.fr, l’ANIL et les articles L721-2 et L721-3 du code de la construction.
+
+**Dossier de vente d’un logement : la règle, ce que l’outil contrôle, ce qui reste à l’étude (au 15 décembre 2026 ; sources : service-public.fr, ANIL, code de la construction)**
+
+| Pièce et qui la fournit | Règle vérifiable | Ce que l’outil contrôle | Ce qui reste à l’étude |
+| --- | --- | --- | --- |
+| Pièce d’identité (chaque partie) | En cours de validité | Date d’expiration, nom identique au titre | La vérification d’identité |
+| Livret de famille, contrat de mariage, PACS (chaque partie) | Selon la situation déclarée | Pièce annoncée et pas reçue | Les effets du régime |
+| Titre de propriété (vendeur ou archives) | Aucune durée | Cadastre, lots, nom du propriétaire | L’origine de propriété |
+| DPE (diagnostiqueur) | 10 ans ; aucun DPE antérieur au 1er juillet 2021 | Date, étiquette ; audit énergétique si maison classée E, F ou G | Le conseil sur l’étiquette |
+| Amiante (diagnostiqueur) | Permis antérieur au 1er juillet 1997 ; sans limite si absence | Date du permis, conclusion | Les suites d’un repérage positif |
+| Plomb (diagnostiqueur) | Bien antérieur à 1949 ; un an si positif, sans limite si négatif | Année de construction, conclusion | L’information de l’acquéreur |
+| Électricité, gaz (diagnostiqueur) | Installation de plus de 15 ans ; moins de 3 ans | Âge de l’installation, date | La lecture des anomalies |
+| Termites, état des risques | Moins de 6 mois à la promesse et à l’acte | Date comparée à la signature prévue | Les risques à signaler |
+| Assainissement individuel (SPANC) | Moins de 3 ans à l’acte | Date du rapport | La mise en conformité |
+| Copropriété (syndic) : fiche synthétique, règlement, procès-verbaux sur trois ans, charges sur deux exercices, sommes dues | Remis à la promesse, sinon le délai de rétractation ne court pas | Liste complète, années couvertes, lots | Les travaux votés |
+| Surface loi Carrez | Lot de copropriété | Même surface au mesurage et au compromis | L’écart éventuel |
+
+L’outil relève aussi le numéro de certification du diagnostiqueur, à vérifier dans l’annuaire public des diagnostiqueurs certifiés, comme le recommande le ministère de la Transition écologique.
+
+Le contrôle qui rend le plus de temps tient à une date, celle de la signature prévue. Si elle glisse de trois semaines, l’outil refait le calcul : un état des risques de cinq mois et demi sera périmé le jour de l’acte, et la demande au vendeur part le jour même, avec la raison.
+
+<Figure src="/images/blog/corps/ia-notaire-1.jpg" alt="Des barres grises horizontales de longueurs inégales coupées par une ligne verticale pointillée ; la seule barre qui s’arrête avant la ligne est verte" caption="L’outil compare la validité de chaque diagnostic à la date de signature prévue et signale celui qui expire avant l’acte." />
+
+## Comment répondre à « où en est mon dossier ? » sans décrocher ?
+
+Le client veut savoir l’étape, la pièce qui manque, la date. Quand le dossier tient son état à jour (pièces reçues, attendues, relances parties, signature visée), la réponse s’écrit depuis cet état. Par mail, l’outil la prépare et un collaborateur la relit ; au téléphone, celui qui décroche lit une ligne au lieu d’ouvrir trois logiciels. À chaque étape franchie, un message part aux parties : « les documents du syndic sont arrivés, il reste l’offre de prêt ».
+
+J’applique ce principe à ma propre activité. J’ai construit mon cockpit, l’outil qui suit chacun de mes prospects et chacune de mes tâches : chaque fiche porte son étape, la dernière action et la date de la prochaine relance. Les mails qui arrivent sont rattachés à la bonne fiche, la réponse attend en brouillon, et rien ne part sans ma validation. Un dossier de vente a la même forme : une fiche, des pièces attendues, des dates.
+
+Sur les 128 ventes d’un office moyen, si chacune vaut six appels ou mails de suivi de cinq minutes, l’étude y passe 64 heures par an, près de deux semaines d’un collaborateur. Ces durées sont une hypothèse à remplacer par les vôtres, et chaque appel coupe aussi une rédaction en cours.
+
+<Figure src="/images/blog/corps/ia-notaire-2.jpg" alt="Six cercles en ligne : trois gris pleins surmontés d’un document, un quatrième cerclé de vert sous un cadre vert en pointillés, relié par un trait vert à une enveloppe" caption="L’étape bloquée dit quelle pièce manque et quand part la relance : de quoi répondre au client." />
+
+## Que reste-t-il à saisir entre les mails, les questionnaires et le compromis ?
+
+L’outil rattache chaque mail entrant au bon dossier, nomme et range les pièces jointes, coche la ligne du tableau de complétude. Un mail sans dossier est signalé à un collaborateur.
+
+Les questionnaires vendeur et acquéreur partent préremplis de ce que l’étude sait déjà : le titre, l’acte d’acquisition, le mail de l’agence. Le client ne remplit que les trous, et les questions suivent le bien : une maison d’avant 1949 appelle le constat plomb, un lot de copropriété les coordonnées du syndic, une fosse septique le rapport du SPANC.
+
+Le compromis rédigé par l’agence arrive souvent en PDF. L’outil en relève les parties, le prix, les lots, les conditions suspensives (montant du prêt, taux maximal, date limite) et la date de réitération, dans une fiche que le collaborateur reporte dans le logiciel de rédaction. Il compare au passage le prix avec l’offre de prêt et la surface avec le mesurage. Côté agence, voyez [l’IA pour un agent immobilier](/blog/ia-agent-immobilier).
+
+## Secret professionnel, données, AI Act : quel cadre pour l’étude ?
+
+L’article 8 du code de déontologie des notaires (décret n° 2023-1297 du 28 décembre 2023) soumet le notaire et toute personne placée sous son autorité à un secret professionnel général et absolu. Sa violation relève de l’article 226-13 du code pénal : un an d’emprisonnement et 15 000 € d’amende. Un compromis collé dans un assistant grand public, sur un compte personnel, sort donc de l’étude.
+
+Le 9 juillet 2026, le CSN a annoncé un partenariat de 18 mois avec Mistral AI, sur l’infrastructure de l’hébergeur français Scaleway, pour que les offices expérimentent l’IA dans un environnement européen qui garantit le secret. Les notaires restent libres de s’en servir ou de retenir d’autres solutions qui respectent la charte IA de la profession.
+
+<Quote author="Bertrand Savouré, alors président du CSN, communiqué du 9 juillet 2026">
+L’intelligence artificielle va modifier une partie des méthodes de travail des notaires et de leurs collaborateurs. Mais elle ne modifiera ni les missions du notaire ni les garanties qu’il apporte à ses clients.
+</Quote>
+
+Pour le RGPD, l’office reste responsable du traitement et le fournisseur du modèle agit en sous-traitant : contrat conforme à l’article 28, hébergement dans l’Union européenne, aucune réutilisation des données pour l’entraînement. Ce qui ne sert pas à la tâche se masque avant l’envoi ; l’article sur [les données à confier à un outil d’IA](/blog/ia-et-rgpd) détaille ces vérifications.
+
+Pour l’AI Act, l’étude est « déployeur ». Depuis le règlement (UE) 2026/1744 du 8 juillet 2026, l’article 4 lui demande de prendre des mesures pour développer la maîtrise de l’IA de ses équipes, sans viser un niveau précis : former ceux qui relisent ce que l’outil prépare. Un assistant qui converse seul avec vos clients doit dire qu’il est une IA dès le premier échange. Le tri des mails et le contrôle de complétude ne figurent pas parmi les usages à haut risque de l’annexe III ([l’AI Act en entreprise](/blog/ai-act-entreprise) donne les dates).
+
+## Ce que l’outil ne fait pas à la place du notaire
+
+Il ne rédige pas l’acte authentique et ne choisit aucune clause. Il ne conseille personne sur un régime matrimonial, une plus-value ou une donation. Il ne vérifie pas l’identité ni le consentement des parties à la signature, et il ne tranche pas sur une pièce douteuse : il la signale.
+
+Le modèle d’IA tourne sur un compte au nom de l’office, hébergé dans l’Union européenne, et l’automatisation se paie une fois, à un prix fixé au devis. Vous parlez à celui qui l’écrit, avec la qualité d’une agence pour environ deux fois moins cher. La page [Automatisation et intégration d’IA](/services/automatisation) décrit la démarche.
+
+## Quel premier chantier pour une étude de 3 à 15 personnes ?
+
+<Steps items={[
+  "Commencez par le contrôle de complétude des ventes : ses règles sont écrites et se vérifient pièce par pièce.",
+  "Sortez dix ventes signées cette année et notez la pièce arrivée en dernier dans chacune.",
+  "Listez les agences, syndics et banques qui écrivent le plus à l’étude : le tri des mails commence par eux.",
+  "Réservez une visio avec un dossier anonymisé : je vous montre ce qu’un outil y aurait signalé."
+]} />
+
+## Questions fréquentes
+
+### Une IA gratuite suffit-elle pour une étude de notaire ?
+
+Pour une question générale, sans donnée de client, oui. Pour une pièce de dossier, non : un compte gratuit laisse en général l’éditeur conserver les conversations, parfois pour entraîner ses modèles.
+
+### Peut-on demander à ChatGPT d’extraire les données d’un compromis ?
+
+Pas depuis un compte personnel. Depuis un compte professionnel au nom de l’office, avec contrat de sous-traitance, hébergement européen et sans entraînement sur vos données, oui, et un collaborateur relit la fiche avant de la reporter.
